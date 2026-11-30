@@ -135,259 +135,146 @@
         </div>
     </section>
 
-    <!-- Consultation Form -->
-<section id="consultation" class="py-16 px-6 bg-white border-t border-black">
-  <div class="max-w-2xl mx-auto">
-    <h2 class="text-3xl font-bold text-center mb-2 text-black">
-      Gửi Thông Tin Tư Vấn Setup
-    </h2>
+    <!-- Direct CRM Consultation Form -->
+    <section id="consultation" class="py-16 px-6 bg-white border-t border-black">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-2 text-black">Gửi Thông Tin Tư Vấn Setup</h2>
+            <p class="text-black text-center mb-8" style="font-size: 14pt;">
+                Chia sẻ mô hình kinh doanh và khung giờ của bạn. Henry Vo Selects sẽ xem xét và liên hệ tư vấn phương án phù hợp.
+            </p>
 
-    <p class="text-black text-center mb-8" style="font-size:14pt">
-      Chia sẻ mô hình kinh doanh và khung giờ của bạn.
-    </p>
+            <form id="hvslotFormVi" class="space-y-6 bg-white p-8 rounded-xl border border-black">
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-black">Họ Tên & Chức Vụ *</label>
+                    <input type="text" id="ownerNameVi" required placeholder="Ví dụ: Trần Lan — Chủ cơ sở" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-black">Điện Thoại / Zalo / WhatsApp *</label>
+                        <input type="text" id="ownerPhoneVi" required placeholder="+84 ..." class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-black">Email *</label>
+                        <input type="email" id="ownerEmailVi" required placeholder="ten@doanhnghiep.com" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-black">Loại Hình Kinh Doanh *</label>
+                    <select id="businessTypeVi" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                        <option value="Spa, Wellness, Gội Đầu Dưỡng Sinh hoặc Salon">Spa, Wellness, Gội Đầu Dưỡng Sinh hoặc Salon</option>
+                        <option value="Nhà Hàng, Quán Ăn, Cafe hoặc F&B">Nhà Hàng, Quán Ăn, Cafe hoặc F&B</option>
+                        <option value="Khách Sạn, Villa, Homestay, Tour hoặc Thuê Xe">Khách Sạn, Villa, Homestay, Tour hoặc Thuê Xe</option>
+                        <option value="Lớp Học, Lịch Hẹn hoặc Khung Giờ Giao Nhận">Lớp Học, Lịch Hẹn hoặc Khung Giờ Giao Nhận</option>
+                        <option value="Thiết Lập Trang HVSlot Riêng Theo Yêu Cầu">Thiết Lập Trang HVSlot Riêng Theo Yêu Cầu</option>
+                    </select>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-black">Khu Vực / Tỉnh Thành *</label>
+                        <input type="text" id="businessLocationVi" value="Đà Nẵng" required class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-black">Loại Trang (Page Type) *</label>
+                        <select id="pageTypeVi" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                            <option value="Single Business Booking Subpage">Trang đặt lịch riêng cho 1 cơ sở</option>
+                            <option value="Service / Package Slot Page">Trang chọn dịch vụ / gói khung giờ</option>
+                            <option value="Multi-Branch Booking Setup">Hệ thống đặt lịch đa chi nhánh</option>
+                            <option value="Custom Branded Subpage">Trang đặt lịch thiết kế riêng</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-black">Dịch Vụ, Khung Giờ & Câu Hỏi</label>
+                    <textarea id="businessNotesVi" rows="4" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none" placeholder="Nhập tên cơ sở, giờ mở cửa, dịch vụ hoặc câu hỏi của bạn..."></textarea>
+                </div>
+                <button type="submit" id="submitBtnVi" class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-3 px-6 rounded transition">
+                    Gửi Yêu Cầu Tư Vấn Miễn Phí
+                </button>
+            </form>
 
-    <form
-      id="hvslotFormVi"
-      class="space-y-6 bg-white p-8 rounded-xl border border-black"
-    >
-      <div>
-        <label for="ownerNameVi" class="block text-sm font-bold mb-2 text-black">
-          Họ Tên &amp; Chức Vụ *
-        </label>
-        <input
-          id="ownerNameVi"
-          name="name"
-          type="text"
-          autocomplete="name"
-          required
-          placeholder="Ví dụ: Trần Lan — Chủ cơ sở"
-          class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none"
-        >
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <label for="ownerPhoneVi" class="block text-sm font-bold mb-2 text-black">
-            Điện Thoại / Zalo / WhatsApp *
-          </label>
-          <input
-            id="ownerPhoneVi"
-            name="phone"
-            type="tel"
-            autocomplete="tel"
-            required
-            placeholder="+84 ..."
-            class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none"
-          >
+            <!-- Instant Thank You Card -->
+            <div id="thankYouCardVi" class="hidden bg-white p-8 rounded-xl border border-black text-center space-y-4">
+                <div class="text-black text-4xl font-bold">✓</div>
+                <h3 class="text-2xl font-bold text-black">Đã Nhận Yêu Cầu Tư Vấn!</h3>
+                <p class="text-black" style="font-size: 14pt;">
+                    Cảm ơn bạn! Chúng tôi đã gửi email xác nhận và lưu thông tin với Mã tham chiếu:
+                </p>
+                <div id="displayRefCodeVi" class="inline-block bg-white border border-black text-black font-bold px-6 py-2 rounded text-xl">
+                    HVS-000000
+                </div>
+                <p class="text-black text-sm pt-2">
+                    Cần phản hồi nhanh? Nhắn ngay qua WhatsApp kèm mã tham chiếu của bạn.
+                </p>
+                <div class="pt-4 flex justify-center gap-4 flex-wrap">
+                    <a id="whatsappConfirmBtnVi" href="https://wa.me/84899945679" target="_blank" class="bg-black text-white font-bold px-6 py-3 rounded hover:bg-neutral-800 transition">
+                        Gửi Mã Qua WhatsApp
+                    </a>
+                    <button onclick="resetHVSlotFormVi()" class="border border-black bg-white text-black font-semibold px-6 py-3 rounded hover:bg-neutral-100 transition">
+                        Gửi Yêu Cầu Khác
+                    </button>
+                </div>
+            </div>
         </div>
-
-        <div>
-          <label for="ownerEmailVi" class="block text-sm font-bold mb-2 text-black">
-            Email *
-          </label>
-          <input
-            id="ownerEmailVi"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            placeholder="ten@doanhnghiep.com"
-            class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none"
-          >
-        </div>
-      </div>
-
-      <div>
-        <label for="businessTypeVi" class="block text-sm font-bold mb-2 text-black">
-          Loại Hình Kinh Doanh *
-        </label>
-        <select
-          id="businessTypeVi"
-          name="service"
-          required
-          class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none"
-        >
-          <option value="">Vui lòng chọn</option>
-          <option>Spa, Wellness, Gội Đầu Dưỡng Sinh hoặc Salon</option>
-          <option>Nhà Hàng, Quán Ăn, Cafe hoặc F&amp;B</option>
-          <option>Khách Sạn, Villa, Homestay, Tour hoặc Thuê Xe</option>
-          <option>Lớp Học, Lịch Hẹn hoặc Khung Giờ Giao Nhận</option>
-          <option>Thiết Lập Trang HVSlot Riêng Theo Yêu Cầu</option>
-        </select>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <label for="businessLocationVi" class="block text-sm font-bold mb-2 text-black">
-            Khu Vực / Tỉnh Thành *
-          </label>
-          <input
-            id="businessLocationVi"
-            name="location"
-            type="text"
-            autocomplete="address-level1"
-            value="Đà Nẵng"
-            required
-            class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none"
-          >
-        </div>
-
-        <div>
-          <label for="pageTypeVi" class="block text-sm font-bold mb-2 text-black">
-            Loại Trang
-          </label>
-          <input
-            id="pageTypeVi"
-            name="pageType"
-            type="text"
-            value="Trang đặt lịch HVSlot"
-            readonly
-            class="w-full bg-white border border-black rounded px-4 py-3 text-black"
-          >
-        </div>
-      </div>
-
-      <div>
-        <label for="businessNotesVi" class="block text-sm font-bold mb-2 text-black">
-          Dịch Vụ, Khung Giờ &amp; Câu Hỏi
-        </label>
-        <textarea
-          id="businessNotesVi"
-          name="notes"
-          rows="4"
-          class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none"
-          placeholder="Nhập tên cơ sở, giờ mở cửa hoặc câu hỏi..."
-        ></textarea>
-      </div>
-
-      <button
-        id="submitBtnVi"
-        type="submit"
-        class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-3 px-6 rounded transition disabled:opacity-50"
-      >
-        Gửi Yêu Cầu Tư Vấn Miễn Trường
-      </button>
-    </form>
-
-    <div
-      id="thankYouCardVi"
-      class="hidden mt-8 bg-white p-8 rounded-xl border border-black text-center"
-      role="status"
-      aria-live="polite"
-    >
-      <h3 class="text-2xl font-bold mb-3">Cảm ơn bạn đã liên hệ</h3>
-      <p class="mb-2">Mã tham chiếu: <strong id="displayRefCodeVi"></strong></p>
-
-      <div class="flex justify-center gap-4 flex-wrap mt-6">
-        <a
-          id="whatsappConfirmBtnVi"
-          href="https://wa.me/84899945679"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="bg-black text-white font-semibold px-5 py-3 rounded"
-        >
-          Tiếp tục qua WhatsApp
-        </a>
-
-        <button
-          type="button"
-          onclick="resetHVSlotFormVi()"
-          class="border border-black bg-white text-black font-semibold px-5 py-3 rounded"
-        >
-          Gửi yêu cầu khác
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script>
-  const WEBHOOK_URL =
-    "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
-
-  const form = document.getElementById("hvslotFormVi");
-  const submitButton = document.getElementById("submitBtnVi");
-  const thankYouCard = document.getElementById("thankYouCardVi");
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    if (!form.reportValidity()) {
-      return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Đang gửi...";
-
-    const formData = new FormData(form);
-
-    const payload = {
-      lang: "vi",
-      name: formData.get("name").trim(),
-      phone: formData.get("phone").trim(),
-      email: formData.get("email").trim(),
-      service: formData.get("service"),
-      location: formData.get("location").trim(),
-      pageType: formData.get("pageType"),
-      notes: formData.get("notes").trim()
-    };
-
-    try {
-      const response = await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        throw new Error(`Webhook returned ${response.status}`);
-      }
-
-      const result = await response.json();
-
-      if (result.status !== "success") {
-        throw new Error(result.message || "Submission failed");
-      }
-
-      document.getElementById("displayRefCodeVi").textContent =
-        result.refCode;
-
-      const whatsappMessage = encodeURIComponent(
-        `Chào HVSlot / Henry Vo Selects! Tôi vừa gửi yêu cầu tư vấn ` +
-        `(Mã: ${result.refCode}) cho ${payload.service}.`
-      );
-
-      document.getElementById("whatsappConfirmBtnVi").href =
-        `https://wa.me/84899945679?text=${whatsappMessage}`;
-
-      form.classList.add("hidden");
-      thankYouCard.classList.remove("hidden");
-      thankYouCard.scrollIntoView({ behavior: "smooth", block: "center" });
-    } catch (error) {
-      console.error(error);
-      alert(
-        "Không thể gửi biểu mẫu. Vui lòng thử lại hoặc nhắn trực tiếp qua " +
-        "WhatsApp (+84 8.999.45679)."
-      );
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = "Gửi Yêu Cầu Tư Vấn Miễn Trường";
-    }
-  });
-
-  function resetHVSlotFormVi() {
-    form.reset();
-    thankYouCard.classList.add("hidden");
-    form.classList.remove("hidden");
-  }
-</script>
+    </section>
 
     <!-- Footer -->
     <footer class="py-8 px-6 text-center border-t border-black bg-white text-black text-xs">
         <p>© 2026 HVSlot — Thuộc Henry Vo Selects. Đà Nẵng, Việt Nam.</p>
     </footer>
 
+    <script>
+        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+        const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
+
+        document.getElementById("hvslotFormVi").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById("submitBtnVi");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Đang gửi...";
+
+            const payload = {
+                lang: "vi",
+                name: document.getElementById("ownerNameVi").value,
+                phone: document.getElementById("ownerPhoneVi").value,
+                email: document.getElementById("ownerEmailVi").value,
+                service: document.getElementById("businessTypeVi").value,
+                location: document.getElementById("businessLocationVi").value,
+                pageType: document.getElementById("pageTypeVi").value,
+                notes: document.getElementById("businessNotesVi").value
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    document.getElementById("hvslotFormVi").classList.add("hidden");
+                    document.getElementById("displayRefCodeVi").innerText = result.refCode;
+
+                    const waText = encodeURIComponent(`Chào HVSlot / Henry Vo Selects! Tôi vừa gửi yêu cầu tư vấn (Mã: ${result.refCode}) cho ${payload.service} (${payload.pageType}).`);
+                    document.getElementById("whatsappConfirmBtnVi").href = `https://wa.me/84899945679?text=${waText}`;
+
+                    document.getElementById("thankYouCardVi").classList.remove("hidden");
+                } else {
+                    alert("Không thể gửi biểu mẫu. Vui lòng nhắn trực tiếp qua WhatsApp (+84 8.999.45679).");
+                }
+            } catch (err) {
+                alert("Lỗi kết nối. Vui lòng thử lại hoặc nhắn WhatsApp (+84 8.999.45679).");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Gửi Yêu Cầu Tư Vấn Miễn Phí";
+            }
+        });
+
+        function resetHVSlotFormVi() {
+            document.getElementById("hvslotFormVi").reset();
+            document.getElementById("thankYouCardVi").classList.add("hidden");
+            document.getElementById("hvslotFormVi").classList.remove("hidden");
+        }
+    </script>
 </body>
 </html>
