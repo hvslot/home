@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HVSlot | Simple Booking Pages for Local Businesses in Vietnam</title>
+    <title>HVSlot | Simple Booking Pages for Local Businesses</title>
     <meta name="description" content="Get your own booking page with HVSlot by Henry Vo Selects. Help local businesses in Da Nang and Vietnam get foreign booking clients with simple time slots and cash on arrival.">
     <link rel="canonical" href="https://www.henryvoselects.com/hvslot">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -135,7 +135,7 @@
         </div>
     </section>
 
-    <!-- Consultation Form -->
+    <!-- Direct CRM Consultation Form -->
     <section id="consultation" class="py-16 px-6 bg-white border-t border-black">
         <div class="max-w-2xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-2 text-black">Ask for Your Free Setup Chat</h2>
@@ -143,49 +143,77 @@
                 Tell us about your business and time slots. Henry Vo Selects will review your request and reply with simple next steps.
             </p>
 
-            <form id="hvslotForm" action="https://docs.google.com/forms/d/e/1FAIpQLSd.../formResponse" method="POST" class="space-y-6 bg-white p-8 rounded-xl border border-black">
+            <form id="hvslotForm" class="space-y-6 bg-white p-8 rounded-xl border border-black">
                 <div>
                     <label class="block text-sm font-bold mb-2 text-black">Your Name & Role *</label>
-                    <input type="text" name="entry.name" required placeholder="e.g. Lan Tran — Owner" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                    <input type="text" id="ownerName" required placeholder="e.g. Lan Tran — Owner" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-bold mb-2 text-black">Phone / WhatsApp / Zalo *</label>
-                        <input type="text" name="entry.phone" required placeholder="+84 ..." class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                        <input type="text" id="ownerPhone" required placeholder="+84 ..." class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-sm font-bold mb-2 text-black">Email *</label>
-                        <input type="email" name="entry.email" required placeholder="name@business.com" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                        <input type="email" id="ownerEmail" required placeholder="name@business.com" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
                     </div>
                 </div>
                 <div>
                     <label class="block text-sm font-bold mb-2 text-black">Business Type *</label>
-                    <select name="entry.service" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                        <option>Spa, Wellness, Scalp Care or Salon</option>
-                        <option>Restaurant, Cafe, Bar or F&B</option>
-                        <option>Hotel, Villa, Homestay, Tour or Rental</option>
-                        <option>Classes, Appointments or Delivery Slots</option>
-                        <option>Custom HVSlot Business Page</option>
+                    <select id="businessType" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                        <option value="Spa, Wellness, Scalp Care or Salon">Spa, Wellness, Scalp Care or Salon</option>
+                        <option value="Restaurant, Cafe, Bar or F&B">Restaurant, Cafe, Bar or F&B</option>
+                        <option value="Hotel, Villa, Homestay, Tour or Rental">Hotel, Villa, Homestay, Tour or Rental</option>
+                        <option value="Classes, Appointments or Delivery Slots">Classes, Appointments or Delivery Slots</option>
+                        <option value="Custom HVSlot Business Page">Custom HVSlot Business Page</option>
                     </select>
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-bold mb-2 text-black">City / Area *</label>
-                        <input type="text" name="entry.location" value="Da Nang" required class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                        <input type="text" id="businessLocation" value="Da Nang" required class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold mb-2 text-black">Page Type</label>
-                        <input type="text" name="entry.pagetype" value="Your Own Domain / Our HVSlot Sub-domain" readonly class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                        <label class="block text-sm font-bold mb-2 text-black">Page Type *</label>
+                        <select id="pageType" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
+                            <option value="Single Business Booking Subpage">Single Business Booking Subpage</option>
+                            <option value="Service / Package Slot Page">Service / Package Slot Page</option>
+                            <option value="Multi-Branch Booking Setup">Multi-Branch Booking Setup</option>
+                            <option value="Custom Branded Subpage">Custom Branded Subpage</option>
+                        </select>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-bold mb-2 text-black">Booking Page Questions</label>
-                    <textarea name="entry.notes" rows="4" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none" placeholder="Share your business name, open hours, services, or questions..."></textarea>
+                    <label class="block text-sm font-bold mb-2 text-black">Your Services, Time Slots & Questions</label>
+                    <textarea id="businessNotes" rows="4" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none" placeholder="Share your business name, open hours, services, or questions..."></textarea>
                 </div>
-                <button type="submit" class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-3 px-6 rounded transition">
+                <button type="submit" id="submitBtn" class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-3 px-6 rounded transition">
                     Submit Inquiry (Free Initial Chat)
                 </button>
             </form>
+
+            <!-- Instant Thank You Card -->
+            <div id="thankYouCard" class="hidden bg-white p-8 rounded-xl border border-black text-center space-y-4">
+                <div class="text-black text-4xl font-bold">✓</div>
+                <h3 class="text-2xl font-bold text-black">Setup Request Received!</h3>
+                <p class="text-black" style="font-size: 14pt;">
+                    Thank you! We sent a confirmation email and saved your request under Reference Code:
+                </p>
+                <div id="displayRefCode" class="inline-block bg-white border border-black text-black font-bold px-6 py-2 rounded text-xl">
+                    HVS-000000
+                </div>
+                <p class="text-black text-sm pt-2">
+                    Want a faster reply? Message Henry Vo Selects on WhatsApp with your reference code.
+                </p>
+                <div class="pt-4 flex justify-center gap-4 flex-wrap">
+                    <a id="whatsappConfirmBtn" href="https://wa.me/84899945679" target="_blank" class="bg-black text-white font-bold px-6 py-3 rounded hover:bg-neutral-800 transition">
+                        Send Reference on WhatsApp
+                    </a>
+                    <button onclick="resetHVSlotForm()" class="border border-black bg-white text-black font-semibold px-6 py-3 rounded hover:bg-neutral-100 transition">
+                        Submit Another Request
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -193,83 +221,60 @@
     <footer class="py-8 px-6 text-center border-t border-black bg-white text-black text-xs">
         <p>© 2026 HVSlot — A sub-brand of Henry Vo Selects. Da Nang, Vietnam.</p>
     </footer>
-<script>
-const WEBHOOK_URL =
-    "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
 
-const form = document.getElementById("hvslotForm");
-const submitBtn = document.getElementById("submitBtn");
-const thankYouCard = document.getElementById("thankYouCard");
+    <script>
+        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+        const WEBHOOK_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
 
-form.addEventListener("submit", async function (event) {
-    event.preventEvent?.();
-    event.preventDefault();
+        document.getElementById("hvslotForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
 
-    const payload = {
-        lang: "en",
-        name: document.getElementById("ownerName").value.trim(),
-        phone: document.getElementById("ownerPhone").value.trim(),
-        email: document.getElementById("ownerEmail").value.trim(),
-        service: document.getElementById("businessType").value,
-        location: document.getElementById("businessLocation").value.trim(),
-        pageType: document.getElementById("pageType").value,
-        notes: document.getElementById("businessNotes").value.trim()
-    };
+            const payload = {
+                lang: "en",
+                name: document.getElementById("ownerName").value,
+                phone: document.getElementById("ownerPhone").value,
+                email: document.getElementById("ownerEmail").value,
+                service: document.getElementById("businessType").value,
+                location: document.getElementById("businessLocation").value,
+                pageType: document.getElementById("pageType").value,
+                notes: document.getElementById("businessNotes").value
+            };
 
-    try {
-        const response = await fetch(WEBHOOK_URL, {
-            method: "POST",
-            mode: "cors",
-            headers: {
-                "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify(payload)
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    document.getElementById("hvslotForm").classList.add("hidden");
+                    document.getElementById("displayRefCode").innerText = result.refCode;
+
+                    const waText = encodeURIComponent(`Hi HVSlot / Henry Vo Selects! I just submitted a setup inquiry (Ref: ${result.refCode}) for ${payload.service} (${payload.pageType}).`);
+                    document.getElementById("whatsappConfirmBtn").href = `https://wa.me/84899945679?text=${waText}`;
+
+                    document.getElementById("thankYouCard").classList.remove("hidden");
+                } else {
+                    alert("Could not submit form. Please message us directly on WhatsApp (+84 8.999.45679).");
+                }
+            } catch (err) {
+                alert("Network error. Please try again or contact us on WhatsApp (+84 8.999.45679).");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Inquiry (Free Initial Chat)";
+            }
         });
 
-        if (!response.ok) {
-            throw new Error(`Submission failed with status ${response.status}`);
+        function resetHVSlotForm() {
+            document.getElementById("hvslotForm").reset();
+            document.getElementById("thankYouCard").classList.add("hidden");
+            document.getElementById("hvslotForm").classList.remove("hidden");
         }
-
-        const result = await response.json();
-
-        if (result.status !== "success") {
-            throw new Error(result.message || "Submission was not successful");
-        }
-
-        document.getElementById("displayRefCode").textContent =
-            String(result.refCode || "Unknown");
-
-        const confirmationText = encodeURIComponent(
-            `Hi HVSlot / Henry Vo Selects! I submitted a setup inquiry ` +
-            `(Ref: ${result.refCode}) for ${payload.service} (${payload.pageType}).`
-        );
-
-        document.getElementById("whatsappConfirmBtn").href =
-            `https://wa.me/84899945679?text=${confirmationText}`;
-
-        form.classList.add("hidden");
-        thankYouCard.classList.remove("hidden");
-    } catch (error) {
-        console.error("HVSlot form submission failed:", error);
-        alert(
-            "Could not submit the form. Please message us directly on WhatsApp " +
-            "(+84 8.999.45679)."
-        );
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Inquiry (Free Initial Chat)";
-    }
-});
-
-function resetHVSlotForm() {
-    form.reset();
-    thankYouCard.classList.add("hidden");
-    form.classList.remove("hidden");
-    document.getElementById("ownerName").focus();
-}
-</script>
+    </script>
 </body>
 </html>
