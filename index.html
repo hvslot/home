@@ -197,22 +197,22 @@
         // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
         const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
 
-        document.getElementById("hvslotFormVi").addEventListener("submit", async function(e) {
+        document.getElementById("hvslotForm").addEventListener("submit", async function(e) {
             e.preventDefault();
 
-            const submitBtn = document.getElementById("submitBtnVi");
+            const submitBtn = document.getElementById("submitBtn");
             submitBtn.disabled = true;
-            submitBtn.innerText = "Đang gửi...";
+            submitBtn.innerText = "Submitting...";
 
             const payload = {
-                lang: "vi",
-                name: document.getElementById("ownerNameVi").value,
-                phone: document.getElementById("ownerPhoneVi").value,
-                email: document.getElementById("ownerEmailVi").value,
-                service: document.getElementById("businessTypeVi").value,
-                location: document.getElementById("businessLocationVi").value,
-                payment: document.getElementById("paymentModeVi").value,
-                notes: document.getElementById("businessNotesVi").value
+                lang: "en",
+                name: document.getElementById("ownerName").value,
+                phone: document.getElementById("ownerPhone").value,
+                email: document.getElementById("ownerEmail").value,
+                service: document.getElementById("businessType").value,
+                location: document.getElementById("businessLocation").value,
+                pageType: document.getElementById("pageType").value,
+                notes: document.getElementById("businessNotes").value
             };
 
             try {
@@ -223,28 +223,28 @@
                 const result = await response.json();
 
                 if (result.status === "success") {
-                    document.getElementById("hvslotFormVi").classList.add("hidden");
-                    document.getElementById("displayRefCodeVi").innerText = result.refCode;
+                    document.getElementById("hvslotForm").classList.add("hidden");
+                    document.getElementById("displayRefCode").innerText = result.refCode;
 
-                    const waText = encodeURIComponent(`Chào HVSlot / Henry Vo Selects! Tôi vừa gửi yêu cầu tư vấn (Mã: ${result.refCode}) cho ${payload.service}.`);
-                    document.getElementById("whatsappConfirmBtnVi").href = `https://wa.me/84899945679?text=${waText}`;
+                    const waText = encodeURIComponent(`Hi HVSlot / Henry Vo Selects! I just submitted a setup inquiry (Ref: ${result.refCode}) for ${payload.service} (${payload.pageType}).`);
+                    document.getElementById("whatsappConfirmBtn").href = `https://wa.me/84899945679?text=${waText}`;
 
-                    document.getElementById("thankYouCardVi").classList.remove("hidden");
+                    document.getElementById("thankYouCard").classList.remove("hidden");
                 } else {
-                    alert("Không thể gửi biểu mẫu. Vui lòng nhắn trực tiếp qua WhatsApp (+84 8.999.45679).");
+                    alert("Could not submit form. Please message us directly on WhatsApp (+84 8.999.45679).");
                 }
             } catch (err) {
-                alert("Lỗi kết nối. Vui lòng thử lại hoặc nhắn WhatsApp (+84 8.999.45679).");
+                alert("Network error. Please try again or contact us on WhatsApp (+84 8.999.45679).");
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerText = "Gửi Yêu Cầu Tư Vấn Miễn Phí";
+                submitBtn.innerText = "Submit Inquiry (Free Initial Chat)";
             }
         });
 
-        function resetHVSlotFormVi() {
-            document.getElementById("hvslotFormVi").reset();
-            document.getElementById("thankYouCardVi").classList.add("hidden");
-            document.getElementById("hvslotFormVi").classList.remove("hidden");
+        function resetHVSlotForm() {
+            document.getElementById("hvslotForm").reset();
+            document.getElementById("thankYouCard").classList.add("hidden");
+            document.getElementById("hvslotForm").classList.remove("hidden");
         }
     </script>
 </body>
