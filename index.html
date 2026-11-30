@@ -194,58 +194,82 @@
         <p>© 2026 HVSlot — A sub-brand of Henry Vo Selects. Da Nang, Vietnam.</p>
     </footer>
 <script>
-        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
-        const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
+const WEBHOOK_URL =
+    "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
 
-        document.getElementById("hvslotForm").addEventListener("submit", async function(e) {
-            e.preventDefault();
+const form = document.getElementById("hvslotForm");
+const submitBtn = document.getElementById("submitBtn");
+const thankYouCard = document.getElementById("thankYouCard");
 
-            const submitBtn = document.getElementById("submitBtn");
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Submitting...";
+form.addEventListener("submit", async function (event) {
+    event.preventEvent?.();
+    event.preventDefault();
 
-            const payload = {
-                lang: "en",
-                name: document.getElementById("ownerName").value,
-                phone: document.getElementById("ownerPhone").value,
-                email: document.getElementById("ownerEmail").value,
-                service: document.getElementById("businessType").value,
-                location: document.getElementById("businessLocation").value,
-                pageType: document.getElementById("pageType").value,
-                notes: document.getElementById("businessNotes").value
-            };
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
 
-            try {
-                const response = await fetch(WEBHOOK_URL, {
-                    method: "POST",
-                    body: JSON.stringify(payload)
-                });
-                const result = await response.json();
+    const payload = {
+        lang: "en",
+        name: document.getElementById("ownerName").value.trim(),
+        phone: document.getElementById("ownerPhone").value.trim(),
+        email: document.getElementById("ownerEmail").value.trim(),
+        service: document.getElementById("businessType").value,
+        location: document.getElementById("businessLocation").value.trim(),
+        pageType: document.getElementById("pageType").value,
+        notes: document.getElementById("businessNotes").value.trim()
+    };
 
-                if (result.status === "success") {
-                    document.getElementById("hvslotForm").classList.add("hidden");
-                    document.getElementById("displayRefCode").innerText = result.refCode;
-
-                    const waText = encodeURIComponent(`Hi HVSlot / Henry Vo Selects! I just submitted a setup inquiry (Ref: ${result.refCode}) for ${payload.service} (${payload.pageType}).`);
-                    document.getElementById("whatsappConfirmBtn").href = `https://wa.me/84899945679?text=${waText}`;
-
-                    document.getElementById("thankYouCard").classList.remove("hidden");
-                } else {
-                    alert("Could not submit form. Please message us directly on WhatsApp (+84 8.999.45679).");
-                }
-            } catch (err) {
-                alert("Network error. Please try again or contact us on WhatsApp (+84 8.999.45679).");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Submit Inquiry (Free Initial Chat)";
-            }
+    try {
+        const response = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
         });
 
-        function resetHVSlotForm() {
-            document.getElementById("hvslotForm").reset();
-            document.getElementById("thankYouCard").classList.add("hidden");
-            document.getElementById("hvslotForm").classList.remove("hidden");
+        if (!response.ok) {
+            throw new Error(`Submission failed with status ${response.status}`);
         }
-    </script>
+
+        const result = await response.json();
+
+        if (result.status !== "success") {
+            throw new Error(result.message || "Submission was not successful");
+        }
+
+        document.getElementById("displayRefCode").textContent =
+            String(result.refCode || "Unknown");
+
+        const confirmationText = encodeURIComponent(
+            `Hi HVSlot / Henry Vo Selects! I submitted a setup inquiry ` +
+            `(Ref: ${result.refCode}) for ${payload.service} (${payload.pageType}).`
+        );
+
+        document.getElementById("whatsappConfirmBtn").href =
+            `https://wa.me/84899945679?text=${confirmationText}`;
+
+        form.classList.add("hidden");
+        thankYouCard.classList.remove("hidden");
+    } catch (error) {
+        console.error("HVSlot form submission failed:", error);
+        alert(
+            "Could not submit the form. Please message us directly on WhatsApp " +
+            "(+84 8.999.45679)."
+        );
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Inquiry (Free Initial Chat)";
+    }
+});
+
+function resetHVSlotForm() {
+    form.reset();
+    thankYouCard.classList.add("hidden");
+    form.classList.remove("hidden");
+    document.getElementById("ownerName").focus();
+}
+</script>
 </body>
 </html>
