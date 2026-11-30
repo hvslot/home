@@ -193,6 +193,59 @@
     <footer class="py-8 px-6 text-center border-t border-black bg-white text-black text-xs">
         <p>© 2026 HVSlot — Thuộc Henry Vo Selects. Đà Nẵng, Việt Nam.</p>
     </footer>
+<script>
+        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
+        const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
 
+        document.getElementById("hvslotFormVi").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById("submitBtnVi");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Đang gửi...";
+
+            const payload = {
+                lang: "vi",
+                name: document.getElementById("ownerNameVi").value,
+                phone: document.getElementById("ownerPhoneVi").value,
+                email: document.getElementById("ownerEmailVi").value,
+                service: document.getElementById("businessTypeVi").value,
+                location: document.getElementById("businessLocationVi").value,
+                pageType: document.getElementById("pageTypeVi").value,
+                notes: document.getElementById("businessNotesVi").value
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    document.getElementById("hvslotFormVi").classList.add("hidden");
+                    document.getElementById("displayRefCodeVi").innerText = result.refCode;
+
+                    const waText = encodeURIComponent(`Chào HVSlot / Henry Vo Selects! Tôi vừa gửi yêu cầu tư vấn (Mã: ${result.refCode}) cho ${payload.service} (${payload.pageType}).`);
+                    document.getElementById("whatsappConfirmBtnVi").href = `https://wa.me/84899945679?text=${waText}`;
+
+                    document.getElementById("thankYouCardVi").classList.remove("hidden");
+                } else {
+                    alert("Không thể gửi biểu mẫu. Vui lòng nhắn trực tiếp qua WhatsApp (+84 8.999.45679).");
+                }
+            } catch (err) {
+                alert("Lỗi kết nối. Vui lòng thử lại hoặc nhắn WhatsApp (+84 8.999.45679).");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Gửi Yêu Cầu Tư Vấn Miễn Phí";
+            }
+        });
+
+        function resetHVSlotFormVi() {
+            document.getElementById("hvslotFormVi").reset();
+            document.getElementById("thankYouCardVi").classList.add("hidden");
+            document.getElementById("hvslotFormVi").classList.remove("hidden");
+        }
+    </script>
 </body>
 </html>
