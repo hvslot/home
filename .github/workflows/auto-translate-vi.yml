@@ -1,0 +1,59 @@
+name: Auto-Translate HVSlot HTML to Vietnamese (/vi/)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "!vi/**"
+      - "!vi.html"
+  workflow_dispatch:
+    inputs:
+      translate_all:
+        description: "Translate all English HTML files in repo"
+        required: true
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Determine HTML files to translate
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "args=--all" >> $GITHUB_OUTPUT
+          else
+            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' ':!vi/**' ':!vi.html' | tr '\n' ' ')
+            echo "args=$FILES" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run Gemini Academic Vietnamese Translation
+        if: steps.target.outputs.args != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node scripts/translate-vi.mjs ${{ steps.target.outputs.args }}
+
+      - name: Commit and push Vietnamese translations
+        if: steps.target.outputs.args != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add vi/ vi.html
+          git diff --staged --quiet || git commit -m "chore: auto-translate HVSlot pages to Vietnamese"
+          git push
