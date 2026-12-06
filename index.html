@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HVSlot (HVS0005) | Simple Online Booking Page & CRM Portal — HenryVoSelects</title>
-  <meta name="description" content="HVSlot by HenryVoSelects: Launch a custom, zero-deposit online booking page with optional CRM integration for local, cross-border, and global businesses. 0% booking commission." />
-  <meta name="keywords" content="HVSlot, HVS0005, online booking page, zero commission booking system, booking page with CRM, HenryVoSelects Da Nang" />
+  <meta name="description" content="HVSlot (HVS0005) by HenryVoSelects: An all-in-one single booking page and CRM portal for local, cross-border, and global service businesses. One clean booking link, zero payment friction, academic-grade translations, and 0% booking commission." />
+  <meta name="keywords" content="HVSlot, HVS0005, online booking page, zero commission booking portal, booking page with CRM, HenryVoSelects Da Nang" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hvslot.github.io/home/" />
   <link rel="alternate" hreflang="en" href="https://hvslot.github.io/home/" />
   <link rel="alternate" hreflang="vi" href="https://hvslot.github.io/home/vi/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="HVSlot — Simple Online Booking Page & CRM Portal" />
-  <meta property="og:description" content="One clean booking link. Zero payment friction. Primary English with academic-grade translations and optional CRM integration." />
+  <meta property="og:title" content="HVSlot (HVS0005) — Simple Online Booking Page & CRM Portal" />
+  <meta property="og:description" content="One clean booking link. Zero payment friction. Primary English with academic-grade translations and optional CRM integration for teams under 10 users." />
   <meta property="og:url" content="https://hvslot.github.io/home/" />
   <meta property="og:site_name" content="HVSlot by HenryVoSelects" />
 
@@ -46,7 +46,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
 
     /* Unified Main Menu Header */
     .site-header {
@@ -96,7 +96,7 @@
     }
 
     /* Hero */
-    .hero { text-align: center; padding: 40px 0 28px; }
+    .hero { text-align: center; padding: 38px 0 26px; }
 
     .hero-badge {
       display: inline-block;
@@ -120,7 +120,7 @@
       margin-bottom: 12px;
     }
 
-    .hero p { max-width: 720px; margin: 0 auto 22px; font-size: 1.02rem; color: var(--slate); }
+    .hero p { max-width: 740px; margin: 0 auto 22px; font-size: 1.02rem; color: var(--slate); }
 
     .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 
@@ -156,14 +156,15 @@
     .trust-pill span { color: var(--gold); margin-right: 4px; }
 
     /* Sections */
-    .section-block { margin: 36px 0; }
+    .section-block { margin: 38px 0; }
     .section-head { margin-bottom: 18px; }
     .section-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
     .section-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 4px; }
     .section-head p { font-size: 0.93rem; color: var(--slate); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
     .card {
       background: var(--white);
@@ -176,7 +177,77 @@
     .card h3 { font-size: 1.06rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 8px; }
     .card p { font-size: 0.88rem; color: var(--slate); }
 
-    /* Consultation Form */
+    /* Portal Menu Highlight Cards (Pricing & Inquiries) */
+    .portal-nav-card {
+      background: var(--white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .portal-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .portal-nav-card h3 { font-size: 1.18rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 6px; }
+    .portal-nav-card p { font-size: 0.89rem; color: var(--slate); }
+
+    /* Trust Pillar Cards */
+    .pillar-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--yellow);
+      font-size: 0.82rem;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    /* Channel Strip */
+    .channel-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .channel-box strong { color: var(--espresso-dark); font-size: 0.95rem; }
+    .channel-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .channel-pill {
+      background: var(--bg-warm);
+      border: 1px solid var(--gold-border);
+      color: var(--espresso-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Quick Consultation Form */
     .form-card {
       background: var(--white);
       border: 1.5px solid var(--gold-border);
@@ -184,6 +255,23 @@
       padding: 26px 24px;
       box-shadow: var(--shadow);
     }
+
+    .form-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--espresso-dark);
+    }
+
+    .form-top-bar a { color: var(--espresso-dark); font-weight: 800; text-decoration: underline; }
 
     .field { margin-bottom: 14px; }
     label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--espresso-dark); margin-bottom: 5px; }
@@ -221,8 +309,12 @@
     footer { text-align: center; padding: 16px 0 34px; font-size: 0.82rem; color: var(--slate); }
     footer a { color: var(--espresso); font-weight: 700; text-decoration: none; }
 
-    @media (max-width: 760px) {
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -248,6 +340,7 @@
       <nav class="main-menu" aria-label="Main Menu">
         <a href="https://hvslot.github.io/home/" class="menu-link active">HVSlot Home</a>
         <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="menu-link">Pricing & Plans</a>
+        <a href="https://hvslot.github.io/home/inquiries.html" class="menu-link">Inquiries</a>
         <a href="https://www.henryvoselects.com/hvslot" target="_top" class="menu-link">Main Overview</a>
         <a href="https://hvslot.github.io/home/vi/" class="menu-link menu-lang">🇻🇳 Tiếng Việt</a>
         <a href="https://wa.me/84899945679" target="_blank" rel="noopener" class="menu-link">WhatsApp: +84 899 945 679</a>
@@ -255,59 +348,138 @@
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero Summary (From henryvoselects.com/hvslot) -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">For Local, Cross-Border & Global Businesses</div>
+      <div class="hero-badge">Product Code: HVS0005 • Local, Cross-Border & Global Businesses</div>
       <h1>Simple Online Booking Page & CRM Portal</h1>
       <p>
-        One clean, mobile-first booking link with zero payment friction. Primary English paired with academic-grade translations and automatic CRM integration—managed directly by <strong>HenryVoSelects</strong>.
+        One clean booking link. Zero payment friction. <strong>HVSlot</strong> is an all-in-one single booking page portal with primary English, academic-grade translations, and optional CRM integration—built and managed directly by <strong>HenryVoSelects</strong>.
       </p>
       <div class="hero-actions">
-        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="btn btn-primary">View 2027 Pricing & Combo Plans →</a>
-        <a href="#consultation" class="btn btn-secondary">Request Free Setup Consultation</a>
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="btn btn-primary">Explore Pricing & Combo Plans →</a>
+        <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-secondary">Open Detailed Inquiry Page →</a>
       </div>
       <div class="trust-strip">
         <div class="trust-pill"><span>✓</span> Book Online, Pay on Arrival</div>
         <div class="trust-pill"><span>✓</span> 0% Booking Commission</div>
-        <div class="trust-pill"><span>✓</span> Academic-Grade Translations</div>
-        <div class="trust-pill"><span>✓</span> Automatic CRM Sync (<10 Users)</div>
+        <div class="trust-pill"><span>✓</span> Optional CRM Sync (<10 Users)</div>
+        <div class="trust-pill"><span>✓</span> 5–10 Working Days Launch</div>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <!-- Core Features -->
-    <section class="section-block" id="how-it-works">
+
+    <!-- Quick Navigation Menu Overview: Pricing & Inquiries Pages -->
+    <section class="section-block" aria-labelledby="portal-sections-heading">
       <div class="section-head">
-        <div class="section-kicker">Core Capabilities</div>
-        <h2>Why Service Businesses Choose HVSlot</h2>
+        <div class="section-kicker">Navigate HVSlot Portal</div>
+        <h2 id="portal-sections-heading">Compare Plans or Submit Your Setup Inquiry</h2>
+        <p>Use the top menu or jump straight into our dedicated Pricing & Plans page or step-by-step Inquiries portal.</p>
       </div>
+
+      <div class="grid-2">
+        <article class="portal-nav-card">
+          <div>
+            <span class="portal-tag">Menu 1 • Pricing & Plans</span>
+            <h3>2027 Standalone Plans & Booking + CRM Combos</h3>
+            <p>
+              Compare our <strong>Subdomain Booking Page (from $110, 5–7 working days)</strong>, <strong>Custom Domain Page (from $330, 10 working days)</strong>, CRM Integration Add-on ($330), and all-in-one 2027 Combo Packages—with your choice of <strong>$11/month</strong> management or <strong>$0/month ($25 per one-time edit)</strong>.
+            </p>
+          </div>
+          <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="btn btn-primary" style="width:100%;">View Pricing & Plans →</a>
+        </article>
+
+        <article class="portal-nav-card">
+          <div>
+            <span class="portal-tag">Menu 2 • Inquiries Portal</span>
+            <h3>Guided Setup Inquiry & Client Preparation Checklist</h3>
+            <p>
+              Ready to launch or need tailored advice for your spa, restaurant, clinic, tour, or pre-order shop? Visit our dedicated <strong>Inquiries Page</strong> with a step-by-step submission guide, preparation checklist, and instant <code>HVS-XXXXXX</code> reference code generator.
+            </p>
+          </div>
+          <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-secondary" style="width:100%;">Go to Inquiries Page →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Built for Local Shops, Cross-Border Brands & Global Teams -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">All-In-One Architecture</div>
+        <h2>Built for Local Shops, Cross-Border Brands & Global Service Teams</h2>
+        <p>You do not need an expensive, complex website just to take appointments or pre-orders.</p>
+      </div>
+
       <div class="grid-3">
         <div class="card">
-          <h3>Zero-Deposit Online Booking</h3>
-          <p>Guests pick their service, date, and time slot in seconds without entering credit card details—paying cash on arrival, bank transfer, or cash on delivery.</p>
+          <h3>Custom Layout for Your Workflow</h3>
+          <p>We tailor your single booking page layout, service menu, time slots, and intake questions to fit how your staff actually operates every day.</p>
         </div>
         <div class="card">
-          <h3>Primary English + Academic Translations</h3>
-          <p>Clear, natural English paired with industry-accurate Vietnamese, Korean, or Japanese pages tailored to spa, dining, medical, and tour terminology.</p>
+          <h3>Subdomain or Custom Domain</h3>
+          <p>Launch fast on an HVSlot link (<code>hvslot.github.io/home/yourbrand</code>) or connect your own custom brand domain (<code>yourbrand.com</code>) with free SSL.</p>
         </div>
         <div class="card">
-          <h3>Automated Booking-to-CRM Sync</h3>
-          <p>Every confirmed booking automatically creates a contact record and saves full reservation details inside your CRM for teams under 10 users.</p>
+          <h3>Optional CRM App Integration</h3>
+          <p>Automatically save every customer contact and booking detail inside a clean CRM workspace built for teams under 10 users—no manual copy-pasting.</p>
+        </div>
+      </div>
+
+      <div class="channel-box">
+        <strong>Share One Booking Link Everywhere:</strong>
+        <div class="channel-pills">
+          <span class="channel-pill">Google Maps</span>
+          <span class="channel-pill">Instagram</span>
+          <span class="channel-pill">Facebook</span>
+          <span class="channel-pill">WhatsApp</span>
+          <span class="channel-pill">Zalo</span>
+          <span class="channel-pill">LinkedIn</span>
+          <span class="channel-pill">Email Signatures</span>
         </div>
       </div>
     </section>
 
-    <!-- Free Consultation Form -->
+    <!-- Why Business Owners Trust HVSlot -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="section-kicker">Reliability & Support</div>
+        <h2>Why Local & Global Business Owners Trust HVSlot</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="pillar-num">1</div>
+          <h3>10+ Years of Real Business Experience</h3>
+          <p>Created and managed by HenryVoSelects in Da Nang, Vietnam, backed by over 10 years of hands-on sales, local proxy, and service operations experience.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-num">2</div>
+          <h3>Real Human Setup & Support</h3>
+          <p>Work directly with Henry Vo and our setup team via WhatsApp and email. When you need changes, you talk to a real person—not an automated ticket bot.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-num">3</div>
+          <h3>Fast, Secure Global Hosting</h3>
+          <p>Runs on reliable cloud infrastructure with free HTTPS SSL encryption, mobile-first design, and fast loading speeds across Asia, Europe, and North America.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Homepage Inquiry Form -->
     <section class="section-block" id="consultation">
       <div class="section-head">
-        <div class="section-kicker">Free Initial Chat</div>
-        <h2>Request Your Custom HVSlot Setup</h2>
-        <p>Tell us about your business and preferred plan. We reply directly via WhatsApp, Zalo, or Email.</p>
+        <div class="section-kicker">Quick Setup Request</div>
+        <h2>Start Your HVSlot Inquiry Right Here</h2>
+        <p>Submit a quick overview below, or open our full <a href="https://hvslot.github.io/home/inquiries.html" style="color:var(--espresso);font-weight:700;">Inquiries Page →</a> for detailed submission guidelines.</p>
       </div>
 
       <form id="hvslot-setup-form" class="form-card">
+        <div class="form-top-bar">
+          <span><strong>Need help preparing your service list or choosing a Combo?</strong> Check our step-by-step client guide first.</span>
+          <a href="https://hvslot.github.io/home/inquiries.html">Open Full Inquiries Guide →</a>
+        </div>
+
         <div class="grid-2">
           <div class="field">
             <label for="owner-name">Your Name & Role *</label>
@@ -346,6 +518,7 @@
             <select id="plan-interest">
               <option value="Subdomain Booking Page (From $110)">Subdomain Booking Page (From $110)</option>
               <option value="Custom Domain Booking Page (From $330)">Custom Domain Booking Page (From $330)</option>
+              <option value="CRM App Integration Add-On ($330)">CRM App Integration Add-On ($330)</option>
               <option value="Combo 1: Subdomain + CRM (From $440)">Combo 1: Subdomain + CRM (From $440)</option>
               <option value="Combo 2: Custom Domain + CRM (From $550)">Combo 2: Custom Domain + CRM (From $550)</option>
               <option value="Combo 3: Multi-Language + CRM (From $490)">Combo 3: Multi-Language + CRM (From $490)</option>
@@ -359,7 +532,7 @@
           <textarea id="services-notes" placeholder="Share your website/Maps link, number of staff, and languages needed..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Setup Inquiry →</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Quick Setup Inquiry →</button>
 
         <div id="setup-confirm" class="confirm-box">
           <strong>✓ Setup Request Ready!</strong><br />
@@ -372,8 +545,9 @@
 
   <footer>
     <div class="container">
-      © 2026–2027 <strong>HVSlot</strong> by <a href="https://www.henryvoselects.com" target="_top">HenryVoSelects</a> • Da Nang, Vietnam •
+      © 2026–2027 <strong>HVSlot (HVS0005)</strong> by <a href="https://www.henryvoselects.com" target="_top">HenryVoSelects</a> • Da Nang, Vietnam •
       <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html">Pricing & Plans</a> •
+      <a href="https://hvslot.github.io/home/inquiries.html">Inquiries</a> •
       <a href="https://hvslot.github.io/home/vi/">Tiếng Việt</a>
     </div>
   </footer>
