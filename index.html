@@ -1,280 +1,412 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HVSlot | Simple Booking Pages for Local Businesses</title>
-    <meta name="description" content="Get your own booking page with HVSlot by Henry Vo Selects. Help local businesses in Da Nang and Vietnam get foreign booking clients with simple time slots and cash on arrival.">
-    <link rel="canonical" href="https://www.henryvoselects.com/hvslot">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body {
-            background-color: #ffffff !important;
-            color: #000000 !important;
-            font-family: Arial, sans-serif !important;
-            font-size: 14pt !important;
-            line-height: 1.6;
-        }
-        h1, h2, h3, h4, h5, h6 {
-            color: #000000 !important;
-            font-family: Arial, sans-serif !important;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVSlot (HVS0005) | Simple Online Booking Page & CRM Portal — HenryVoSelects</title>
+  <meta name="description" content="HVSlot by HenryVoSelects: Launch a custom, zero-deposit online booking page with optional CRM integration for local, cross-border, and global businesses. 0% booking commission." />
+  <meta name="keywords" content="HVSlot, HVS0005, online booking page, zero commission booking system, booking page with CRM, HenryVoSelects Da Nang" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hvslot.github.io/home/" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.github.io/home/" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.github.io/home/vi/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HVSlot — Simple Online Booking Page & CRM Portal" />
+  <meta property="og:description" content="One clean booking link. Zero payment friction. Primary English with academic-grade translations and optional CRM integration." />
+  <meta property="og:url" content="https://hvslot.github.io/home/" />
+  <meta property="og:site_name" content="HVSlot by HenryVoSelects" />
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E4B41E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E5E2DC;
+      --text: #2B241E;
+      --green: #1E7E48;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+    /* Unified Main Menu Header */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .main-menu { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .menu-link {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--espresso);
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .menu-link:hover, .menu-link.active {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+    }
+
+    .menu-lang {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+      color: var(--espresso-dark);
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 40px 0 28px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.55rem);
+      font-weight: 800;
+      color: var(--espresso-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p { max-width: 720px; margin: 0 auto 22px; font-size: 1.02rem; color: var(--slate); }
+
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
+
+    .trust-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .trust-pill {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--espresso-dark);
+    }
+    .trust-pill span { color: var(--gold); margin-right: 4px; }
+
+    /* Sections */
+    .section-block { margin: 36px 0; }
+    .section-head { margin-bottom: 18px; }
+    .section-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
+    .section-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 4px; }
+    .section-head p { font-size: 0.93rem; color: var(--slate); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { font-size: 1.06rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--slate); }
+
+    /* Consultation Form */
+    .form-card {
+      background: var(--white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--espresso-dark); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .confirm-box {
+      display: none;
+      margin-top: 18px;
+      background: #FFFDF7;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .confirm-box.show { display: block; }
+    .ref-tag {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--yellow);
+      font-family: monospace;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    footer { text-align: center; padding: 16px 0 34px; font-size: 0.82rem; color: var(--slate); }
+    footer a { color: var(--espresso); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="bg-white text-black antialiased">
+<body>
 
-    <!-- Header -->
-    <header class="border-b border-black bg-white sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
-            <div>
-                <div class="font-bold text-lg text-black">HVSlot</div>
-                <div class="text-xs text-black">By Henry Vo Selects</div>
-            </div>
-            <nav class="space-x-6 text-sm hidden md:flex">
-                <a href="#how-it-works" class="text-black hover:underline">How It Works</a>
-                <a href="#businesses" class="text-black hover:underline">For Businesses</a>
-                <a href="#consultation" class="text-black hover:underline">Free Setup Chat</a>
-            </nav>
-            <div class="flex items-center gap-3">
-                <a href="vi.html" class="border border-black bg-white text-black font-semibold px-3 py-2 rounded text-sm hover:bg-neutral-100 transition">
-                    Tiếng Việt
-                </a>
-                <a href="https://wa.me/84899945679" target="_blank" class="bg-black text-white font-semibold px-4 py-2 rounded text-sm hover:bg-neutral-800 transition">
-                    WhatsApp
-                </a>
-            </div>
+  <!-- Unified Main Menu -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.github.io/home/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="26" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="23" y="26" fill="#C89D44" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="6" rx="3" fill="#F4C430"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span> <small style="font-size:0.75rem;color:#6E737B;font-weight:700;">HVS0005</small></div>
+          <div class="brand-sub">Booking SaaS & CRM Portal • By HenryVoSelects</div>
         </div>
-    </header>
+      </a>
 
-    <!-- Hero -->
-    <section class="py-16 px-6 text-center max-w-4xl mx-auto">
-        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full border border-black bg-white text-black">
-            Booking SaaS by Henry Vo Selects • Da Nang & Vietnam
-        </span>
-        <h1 class="text-4xl md:text-5xl font-bold mt-6 mb-4 text-black">
-            HVSlot — Your Own Booking Page for Foreign Guests
-        </h1>
-        <p class="text-black mb-4" style="font-size: 14pt;">
-            HVSlot is a booking SaaS under Henry Vo Selects for local business owners in Da Nang and across Vietnam.
-        </p>
-        <p class="text-black mb-8" style="font-size: 14pt;">
-            We combine helpful time-slot and scheduling ideas from Setmore, SimplyBook.me, Fresha, Cal.com, Calendly, and Google Calendar into clean booking pages. Each business gets its own booking page to win more foreign clients with zero card or deposit setup—just cash, cash on arrival, or cash on delivery.
-        </p>
-        <div class="flex justify-center gap-4 flex-wrap">
-            <a href="#consultation" class="bg-black text-white font-bold px-6 py-3 rounded hover:bg-neutral-800 transition">
-                Get Free Setup Consultation
-            </a>
-            <a href="https://wa.me/84899945679" target="_blank" class="border border-black bg-white text-black font-semibold px-6 py-3 rounded hover:bg-neutral-100 transition">
-                Chat on WhatsApp (+84 8.999.45679)
-            </a>
+      <nav class="main-menu" aria-label="Main Menu">
+        <a href="https://hvslot.github.io/home/" class="menu-link active">HVSlot Home</a>
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="menu-link">Pricing & Plans</a>
+        <a href="https://www.henryvoselects.com/hvslot" target="_top" class="menu-link">Main Overview</a>
+        <a href="https://hvslot.github.io/home/vi/" class="menu-link menu-lang">🇻🇳 Tiếng Việt</a>
+        <a href="https://wa.me/84899945679" target="_blank" rel="noopener" class="menu-link">WhatsApp: +84 899 945 679</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">For Local, Cross-Border & Global Businesses</div>
+      <h1>Simple Online Booking Page & CRM Portal</h1>
+      <p>
+        One clean, mobile-first booking link with zero payment friction. Primary English paired with academic-grade translations and automatic CRM integration—managed directly by <strong>HenryVoSelects</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="btn btn-primary">View 2027 Pricing & Combo Plans →</a>
+        <a href="#consultation" class="btn btn-secondary">Request Free Setup Consultation</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-pill"><span>✓</span> Book Online, Pay on Arrival</div>
+        <div class="trust-pill"><span>✓</span> 0% Booking Commission</div>
+        <div class="trust-pill"><span>✓</span> Academic-Grade Translations</div>
+        <div class="trust-pill"><span>✓</span> Automatic CRM Sync (<10 Users)</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Core Features -->
+    <section class="section-block" id="how-it-works">
+      <div class="section-head">
+        <div class="section-kicker">Core Capabilities</div>
+        <h2>Why Service Businesses Choose HVSlot</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Zero-Deposit Online Booking</h3>
+          <p>Guests pick their service, date, and time slot in seconds without entering credit card details—paying cash on arrival, bank transfer, or cash on delivery.</p>
         </div>
+        <div class="card">
+          <h3>Primary English + Academic Translations</h3>
+          <p>Clear, natural English paired with industry-accurate Vietnamese, Korean, or Japanese pages tailored to spa, dining, medical, and tour terminology.</p>
+        </div>
+        <div class="card">
+          <h3>Automated Booking-to-CRM Sync</h3>
+          <p>Every confirmed booking automatically creates a contact record and saves full reservation details inside your CRM for teams under 10 users.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Cash & Service Terms -->
-    <section class="py-10 px-6 bg-white border-y border-black">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-2xl font-bold mb-3 text-black">Cash-Friendly & Simple From Day One</h2>
-            <p class="text-black mb-3" style="font-size: 14pt;">
-                No Visa, credit card, or online deposit is required. Foreign guests pick their time slot and pay by <strong>cash, cash on arrival, or cash on delivery</strong> based on your business rules.
-            </p>
-            <p class="text-black" style="font-size: 14pt;">
-                Initial consultation is free. Paid plans, custom setup work, or travel and arising fees apply only when agreed for equivalent services.
-            </p>
+    <!-- Free Consultation Form -->
+    <section class="section-block" id="consultation">
+      <div class="section-head">
+        <div class="section-kicker">Free Initial Chat</div>
+        <h2>Request Your Custom HVSlot Setup</h2>
+        <p>Tell us about your business and preferred plan. We reply directly via WhatsApp, Zalo, or Email.</p>
+      </div>
+
+      <form id="hvslot-setup-form" class="form-card">
+        <div class="grid-2">
+          <div class="field">
+            <label for="owner-name">Your Name & Role *</label>
+            <input type="text" id="owner-name" placeholder="e.g., Linh Nguyen — Spa Manager" required />
+          </div>
+          <div class="field">
+            <label for="owner-phone">Phone / WhatsApp / Zalo *</label>
+            <input type="text" id="owner-phone" placeholder="e.g., +84 905 123 456" required />
+          </div>
         </div>
-    </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="py-16 px-6 max-w-6xl mx-auto">
-        <h2 class="text-3xl font-bold text-center mb-10 text-black">Why Business Owners Use HVSlot</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-6 rounded-lg border border-black">
-                <h3 class="text-xl font-bold mb-3 text-black">Your Own Booking Page</h3>
-                <p class="text-black" style="font-size: 14pt;">
-                    Get a dedicated booking page for your business. Share one link on Google Maps, Instagram, or WhatsApp so foreign guests can book easily.
-                </p>
-            </div>
-            <div class="bg-white p-6 rounded-lg border border-black">
-                <h3 class="text-xl font-bold mb-3 text-black">Clear Time Slots & Services</h3>
-                <p class="text-black" style="font-size: 14pt;">
-                    Show open time slots, services, packages, or sessions in clear English. Collect guest name, contact, party size, and notes in one place.
-                </p>
-            </div>
-            <div class="bg-white p-6 rounded-lg border border-black">
-                <h3 class="text-xl font-bold mb-3 text-black">Built for Daily Schedules</h3>
-                <p class="text-black" style="font-size: 14pt;">
-                    Designed around practical time-slot and calendar habits so your team can check times, avoid mix-ups, and welcome guests smoothly.
-                </p>
-            </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="owner-email">Work Email *</label>
+            <input type="email" id="owner-email" placeholder="you@yourbusiness.com" required />
+          </div>
+          <div class="field">
+            <label for="business-type">Business Industry *</label>
+            <select id="business-type">
+              <option value="Spa, Wellness, Scalp Care or Salon">Spa, Wellness, Scalp Care or Salon</option>
+              <option value="Restaurant, Cafe, Bar or F&B">Restaurant, Cafe, Bar or F&B</option>
+              <option value="Hotel, Villa, Homestay, Tour or Rental">Hotel, Villa, Homestay, Tour or Rental</option>
+              <option value="Clinic, Dental or Private Consultation">Clinic, Dental or Private Consultation</option>
+              <option value="Custom Pre-Order / Product Delivery Slots">Custom Pre-Order / Product Delivery Slots</option>
+            </select>
+          </div>
         </div>
-    </section>
 
-    <!-- Target Businesses -->
-    <section id="businesses" class="py-16 px-6 bg-white border-t border-black">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-10 text-black">Made for Local Time-Slot Businesses</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-6 rounded-lg border border-black">
-                    <h3 class="text-xl font-bold mb-3 text-black">Spas, Salons & Wellness</h3>
-                    <p class="text-black" style="font-size: 14pt;">
-                        Let foreign visitors book massage, scalp care, nail, or beauty slots ahead of time and pay cash when they arrive.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border border-black">
-                    <h3 class="text-xl font-bold mb-3 text-black">Restaurants, Cafes & Stays</h3>
-                    <p class="text-black" style="font-size: 14pt;">
-                        Help diners, hotels, homestays, tours, and bike or car rentals confirm time slots and arrival details without language stress.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border border-black">
-                    <h3 class="text-xl font-bold mb-3 text-black">Classes, Clinics & Rentals</h3>
-                    <p class="text-black" style="font-size: 14pt;">
-                        Manage appointments, classes, or delivery windows for growing local businesses in Da Nang and across Vietnam.
-                    </p>
-                </div>
-            </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="city-area">City / Country *</label>
+            <input type="text" id="city-area" value="Da Nang, Vietnam" required />
+          </div>
+          <div class="field">
+            <label for="plan-interest">Preferred Plan or Combo *</label>
+            <select id="plan-interest">
+              <option value="Subdomain Booking Page (From $110)">Subdomain Booking Page (From $110)</option>
+              <option value="Custom Domain Booking Page (From $330)">Custom Domain Booking Page (From $330)</option>
+              <option value="Combo 1: Subdomain + CRM (From $440)">Combo 1: Subdomain + CRM (From $440)</option>
+              <option value="Combo 2: Custom Domain + CRM (From $550)">Combo 2: Custom Domain + CRM (From $550)</option>
+              <option value="Combo 3: Multi-Language + CRM (From $490)">Combo 3: Multi-Language + CRM (From $490)</option>
+              <option value="Combo 4: Custom Enterprise / Team">Combo 4: Custom Enterprise / Team</option>
+            </select>
+          </div>
         </div>
-    </section>
 
-    <!-- Direct CRM Consultation Form -->
-    <section id="consultation" class="py-16 px-6 bg-white border-t border-black">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-2 text-black">Ask for Your Free Setup Chat</h2>
-            <p class="text-black text-center mb-8" style="font-size: 14pt;">
-                Tell us about your business and time slots. Henry Vo Selects will review your request and reply with simple next steps.
-            </p>
-
-            <form id="hvslotForm" class="space-y-6 bg-white p-8 rounded-xl border border-black">
-                <div>
-                    <label class="block text-sm font-bold mb-2 text-black">Your Name & Role *</label>
-                    <input type="text" id="ownerName" required placeholder="e.g. Lan Tran — Owner" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-bold mb-2 text-black">Phone / WhatsApp / Zalo *</label>
-                        <input type="text" id="ownerPhone" required placeholder="+84 ..." class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold mb-2 text-black">Email *</label>
-                        <input type="email" id="ownerEmail" required placeholder="name@business.com" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-bold mb-2 text-black">Business Type *</label>
-                    <select id="businessType" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                        <option value="Spa, Wellness, Scalp Care or Salon">Spa, Wellness, Scalp Care or Salon</option>
-                        <option value="Restaurant, Cafe, Bar or F&B">Restaurant, Cafe, Bar or F&B</option>
-                        <option value="Hotel, Villa, Homestay, Tour or Rental">Hotel, Villa, Homestay, Tour or Rental</option>
-                        <option value="Classes, Appointments or Delivery Slots">Classes, Appointments or Delivery Slots</option>
-                        <option value="Custom HVSlot Business Page">Custom HVSlot Business Page</option>
-                    </select>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-bold mb-2 text-black">City / Area *</label>
-                        <input type="text" id="businessLocation" value="Da Nang" required class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold mb-2 text-black">Page Type *</label>
-                        <select id="pageType" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none">
-                            <option value="Single Business Booking Subpage">Single Business Booking Subpage</option>
-                            <option value="Service / Package Slot Page">Service / Package Slot Page</option>
-                            <option value="Multi-Branch Booking Setup">Multi-Branch Booking Setup</option>
-                            <option value="Custom Branded Subpage">Custom Branded Subpage</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-bold mb-2 text-black">Your Services, Time Slots & Questions</label>
-                    <textarea id="businessNotes" rows="4" class="w-full bg-white border border-black rounded px-4 py-3 text-black focus:outline-none" placeholder="Share your business name, open hours, services, or questions..."></textarea>
-                </div>
-                <button type="submit" id="submitBtn" class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-3 px-6 rounded transition">
-                    Submit Inquiry (Free Initial Chat)
-                </button>
-            </form>
-
-            <!-- Instant Thank You Card -->
-            <div id="thankYouCard" class="hidden bg-white p-8 rounded-xl border border-black text-center space-y-4">
-                <div class="text-black text-4xl font-bold">✓</div>
-                <h3 class="text-2xl font-bold text-black">Setup Request Received!</h3>
-                <p class="text-black" style="font-size: 14pt;">
-                    Thank you! We sent a confirmation email and saved your request under Reference Code:
-                </p>
-                <div id="displayRefCode" class="inline-block bg-white border border-black text-black font-bold px-6 py-2 rounded text-xl">
-                    HVS-000000
-                </div>
-                <p class="text-black text-sm pt-2">
-                    Want a faster reply? Message Henry Vo Selects on WhatsApp with your reference code.
-                </p>
-                <div class="pt-4 flex justify-center gap-4 flex-wrap">
-                    <a id="whatsappConfirmBtn" href="https://wa.me/84899945679" target="_blank" class="bg-black text-white font-bold px-6 py-3 rounded hover:bg-neutral-800 transition">
-                        Send Reference on WhatsApp
-                    </a>
-                    <button onclick="resetHVSlotForm()" class="border border-black bg-white text-black font-semibold px-6 py-3 rounded hover:bg-neutral-100 transition">
-                        Submit Another Request
-                    </button>
-                </div>
-            </div>
+        <div class="field">
+          <label for="services-notes">Your Services, Time Slots & Questions</label>
+          <textarea id="services-notes" placeholder="Share your website/Maps link, number of staff, and languages needed..."></textarea>
         </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Setup Inquiry →</button>
+
+        <div id="setup-confirm" class="confirm-box">
+          <strong>✓ Setup Request Ready!</strong><br />
+          Reference Code: <span id="setup-ref" class="ref-tag">HVS-000000</span><br />
+          <a id="setup-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:8px;">Send on WhatsApp (+84 899 945 679)</a>
+        </div>
+      </form>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="py-8 px-6 text-center border-t border-black bg-white text-black text-xs">
-        <p>© 2026 HVSlot — A sub-brand of Henry Vo Selects. Da Nang, Vietnam.</p>
-    </footer>
+  <footer>
+    <div class="container">
+      © 2026–2027 <strong>HVSlot</strong> by <a href="https://www.henryvoselects.com" target="_top">HenryVoSelects</a> • Da Nang, Vietnam •
+      <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html">Pricing & Plans</a> •
+      <a href="https://hvslot.github.io/home/vi/">Tiếng Việt</a>
+    </div>
+  </footer>
 
-    <script>
-        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
-        const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzzjlUWPP4vQS9o75YQRNm__nemWskQMI3KH_DFMtqes5iGT5v5l-weDsCxbvKhnXpV/exec";
+  <script>
+    document.getElementById("hvslot-setup-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ref = "HVS-" + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById("owner-name").value.trim();
+      const phone = document.getElementById("owner-phone").value.trim();
+      const email = document.getElementById("owner-email").value.trim();
+      const biz = document.getElementById("business-type").value;
+      const city = document.getElementById("city-area").value.trim();
+      const plan = document.getElementById("plan-interest").value;
+      const notes = document.getElementById("services-notes").value.trim() || "None";
 
-        document.getElementById("hvslotForm").addEventListener("submit", async function(e) {
-            e.preventDefault();
+      const text = encodeURIComponent(
+        "HVSLOT SETUP REQUEST [" + ref + "]\n" +
+        "Name & Role: " + name + "\n" +
+        "Phone / WhatsApp / Zalo: " + phone + "\n" +
+        "Email: " + email + "\n" +
+        "Business Type: " + biz + "\n" +
+        "City / Country: " + city + "\n" +
+        "Preferred Plan: " + plan + "\n" +
+        "Notes: " + notes
+      );
 
-            const submitBtn = document.getElementById("submitBtn");
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Submitting...";
-
-            const payload = {
-                lang: "en",
-                name: document.getElementById("ownerName").value,
-                phone: document.getElementById("ownerPhone").value,
-                email: document.getElementById("ownerEmail").value,
-                service: document.getElementById("businessType").value,
-                location: document.getElementById("businessLocation").value,
-                pageType: document.getElementById("pageType").value,
-                notes: document.getElementById("businessNotes").value
-            };
-
-            try {
-                const response = await fetch(WEBHOOK_URL, {
-                    method: "POST",
-                    body: JSON.stringify(payload)
-                });
-                const result = await response.json();
-
-                if (result.status === "success") {
-                    document.getElementById("hvslotForm").classList.add("hidden");
-                    document.getElementById("displayRefCode").innerText = result.refCode;
-
-                    const waText = encodeURIComponent(`Hi HVSlot / Henry Vo Selects! I just submitted a setup inquiry (Ref: ${result.refCode}) for ${payload.service} (${payload.pageType}).`);
-                    document.getElementById("whatsappConfirmBtn").href = `https://wa.me/84899945679?text=${waText}`;
-
-                    document.getElementById("thankYouCard").classList.remove("hidden");
-                } else {
-                    alert("Could not submit form. Please message us directly on WhatsApp (+84 8.999.45679).");
-                }
-            } catch (err) {
-                alert("Network error. Please try again or contact us on WhatsApp (+84 8.999.45679).");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Submit Inquiry (Free Initial Chat)";
-            }
-        });
-
-        function resetHVSlotForm() {
-            document.getElementById("hvslotForm").reset();
-            document.getElementById("thankYouCard").classList.add("hidden");
-            document.getElementById("hvslotForm").classList.remove("hidden");
-        }
-    </script>
+      const waUrl = "https://wa.me/84899945679?text=" + text;
+      document.getElementById("setup-ref").textContent = ref;
+      document.getElementById("setup-wa-btn").href = waUrl;
+      document.getElementById("setup-confirm").classList.add("show");
+      window.open(waUrl, "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>
