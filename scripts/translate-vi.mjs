@@ -61,6 +61,7 @@ STRICT RULES:
    - Change the language switcher link from "🇻🇳 Tiếng Việt" (pointing to /vi/...) into "🇬🇧 English" pointing to "${englishUrl}".
    - Change href="https://hvslot.github.io/home/" to href="https://hvslot.github.io/home/vi/" (and translate label to "Trang Chủ HVSlot").
    - Change href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" to href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html" (and translate label to "Bảng Giá & Gói Dịch Vụ").
+   - Change href="https://hvslot.github.io/home/inquiries.html" to href="https://hvslot.github.io/home/vi/inquiries.html" (and translate label to "Gửi Yêu Cầu").
    - Change href="https://www.henryvoselects.com/hvslot" to href="https://www.henryvoselects.com/vi/dich-vu-cai-dat-trang-dat-lich-hvslot-hvs0005" (and translate label to "Giới Thiệu Chi Tiết").
    - Change href="https://hvslot.github.io/henryvoselects/?type=booking" to href="https://hvslot.github.io/henryvoselects/vi/?type=booking".
 7. Return ONLY raw, valid HTML with no markdown fences or extra commentary.
