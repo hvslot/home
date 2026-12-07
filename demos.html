@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVSlot Live Demos | Interactive Booking Page Samples by Industry — HenryVoSelects</title>
+  <meta name="description" content="Try live HVSlot booking page demos for Spas, Hair Wash & Wellness, Nail Salons, Restaurants, and Tours. Experience 30-second zero-deposit booking with 0% commission." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hvslot.github.io/home/demos.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.github.io/home/demos.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.github.io/home/vi/demos.html" />
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E4B41E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E5E2DC;
+      --text: #2B241E;
+      --green: #1E7E48;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .header-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--espresso);
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .pill-link:hover, .pill-link.active {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+    }
+    .pill-lang {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+      color: var(--espresso-dark);
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 36px 0 26px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 800;
+      color: var(--espresso-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 18px; font-size: 1rem; color: var(--slate); }
+
+    /* Step Strip */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .flow-step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .flow-step span {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--yellow);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .flow-step h3 { font-size: 0.9rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 3px; }
+    .flow-step p { font-size: 0.8rem; color: var(--slate); }
+
+    /* Demo Grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .demo-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .demo-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .demo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .demo-card h2 { font-size: 1.18rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 6px; }
+    .demo-card p { font-size: 0.88rem; color: var(--slate); margin-bottom: 14px; }
+
+    .mock-preview {
+      background: var(--bg-warm);
+      border: 1px solid var(--gold-border);
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.83rem;
+    }
+    .mock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .mock-head strong { color: var(--espresso-dark); }
+    .mock-lang {
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .mock-slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .slot-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .slot-chip.active { background: var(--espresso); color: var(--yellow); border-color: var(--espresso); }
+
+    .demo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 15px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+      flex: 1;
+      text-align: center;
+    }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
+
+    /* Interactive Sandbox Box */
+    .sandbox {
+      background: var(--white);
+      border: 2px solid var(--espresso);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+    .sandbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sandbox-head h2 { font-size: 1.25rem; color: var(--espresso-dark); }
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--espresso-dark); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--bg-warm);
+    }
+    .sandbox-result {
+      margin-top: 14px;
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--espresso-dark);
+      display: none;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--espresso-dark);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      border: 1px solid var(--gold);
+    }
+    .cta-banner h2 { font-size: 1.38rem; font-weight: 800; margin-bottom: 8px; }
+    .cta-banner p { font-size: 0.92rem; color: #E6DFD5; max-width: 640px; margin: 0 auto 18px; }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .cta-actions .btn { flex: 0 1 auto; padding: 12px 22px; }
+
+    footer { text-align: center; padding: 12px 0 32px; font-size: 0.82rem; color: var(--slate); }
+    footer a { color: var(--espresso); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .flow-strip, .demo-grid, .sandbox-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.github.io/home/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="26" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="23" y="26" fill="#C89D44" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="6" rx="3" fill="#F4C430"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span> <small style="font-size:0.75rem;color:#6E737B;font-weight:700;">HVS0005</small></div>
+          <div class="brand-sub">Live Industry Demos &bull; By HenryVoSelects</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Main Menu">
+        <a href="https://hvslot.github.io/home/" class="pill-link">Home</a>
+        <a href="https://hvslot.github.io/home/demos.html" class="pill-link active">Live Demos</a>
+        <a href="https://hvslot.github.io/home/features.html" class="pill-link">Features &amp; CRM</a>
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="pill-link">Pricing &amp; Plans</a>
+        <a href="https://hvslot.github.io/home/inquiries.html" class="pill-link">Inquiries</a>
+        <a href="https://hvslot.github.io/home/vi/demos.html" class="pill-link pill-lang">🇻🇳 Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Interactive Showcase &bull; Tap &amp; Test on Mobile</div>
+      <h1>HVSlot Live Industry Demos</h1>
+      <p>
+        See exactly how your customers reserve a time slot or pre-order in 30 seconds—with <strong>zero deposit</strong>, <strong>0% booking commission</strong>, and optional <strong>CRM contact syncing</strong>.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 4-Step Customer Flow -->
+    <div class="flow-strip">
+      <div class="flow-step">
+        <span>Step 1</span>
+        <h3>Pick Service</h3>
+        <p>Clear service menu with duration &amp; transparent price.</p>
+      </div>
+      <div class="flow-step">
+        <span>Step 2</span>
+        <h3>Choose Time Slot</h3>
+        <p>Mobile-friendly date and hour selection in one tap.</p>
+      </div>
+      <div class="flow-step">
+        <span>Step 3</span>
+        <h3>Zero-Deposit Confirm</h3>
+        <p>No credit card needed—guests pay on arrival or delivery.</p>
+      </div>
+      <div class="flow-step">
+        <span>Step 4</span>
+        <h3>Auto-Sync to CRM</h3>
+        <p>Instant WhatsApp/Zalo alert + automatic CRM contact card.</p>
+      </div>
+    </div>
+
+    <!-- 4 Industry Demo Cards -->
+    <section class="demo-grid">
+      <!-- Demo 1 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Industry 01 &bull; Wellness &amp; Hospitality</div>
+          <h2>Spa, Massage &amp; Herbal Hair Wash</h2>
+          <p>Ideal for Da Nang and Vietnam spas serving local guests alongside international travelers with academic EN / VI / KO / JA menus.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Sample: An Thuong Herbal Spa</strong>
+              <span class="mock-lang">EN | VI | KO | JA</span>
+            </div>
+            <div>Service: <strong>90-Min Deep Tissue &amp; Herbal Wash ($28)</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip">10:00 AM</span>
+              <span class="slot-chip active">02:30 PM</span>
+              <span class="slot-chip">05:00 PM</span>
+              <span class="slot-chip">07:30 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Spa & Herbal Hair Wash" data-service="90-Min Deep Tissue & Herbal Wash ($28)" data-slot="02:30 PM">Test Live Preview</button>
+          <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-secondary">Request Spa Setup</a>
+        </div>
+      </article>
+
+      <!-- Demo 2 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Industry 02 &bull; Beauty &amp; Grooming</div>
+          <h2>Nail Studio, Hair Salon &amp; Aesthetic Clinic</h2>
+          <p>Eliminate endless Zalo &amp; Instagram DM back-and-forth. Guests pick their treatment, preferred stylist/technician, and arrival hour.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Sample: Golden Lotus Nail &amp; Brow</strong>
+              <span class="mock-lang">0% Commission</span>
+            </div>
+            <div>Service: <strong>Gel Manicure + Spa Pedicure ($22)</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip active">11:00 AM</span>
+              <span class="slot-chip">01:30 PM</span>
+              <span class="slot-chip">04:00 PM</span>
+              <span class="slot-chip">06:30 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Nail Studio & Beauty Salon" data-service="Gel Manicure + Spa Pedicure ($22)" data-slot="11:00 AM">Test Live Preview</button>
+          <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-secondary">Request Salon Setup</a>
+        </div>
+      </article>
+
+      <!-- Demo 3 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Industry 03 &bull; F&amp;B &amp; Pre-Orders</div>
+          <h2>Restaurant Table &amp; Specialty Pre-Order</h2>
+          <p>Capture group table bookings, VIP room requests, or pre-ordered specialty food packs with party size and dietary notes.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Sample: Han River Bistro &amp; Grill</strong>
+              <span class="mock-lang">Pay on Arrival</span>
+            </div>
+            <div>Booking: <strong>Dinner Table (4 Guests) + Set Menu</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip">06:00 PM</span>
+              <span class="slot-chip active">07:00 PM</span>
+              <span class="slot-chip">08:00 PM</span>
+              <span class="slot-chip">VIP Room</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Restaurant & F&B" data-service="Dinner Table (4 Guests) + Set Menu" data-slot="07:00 PM">Test Live Preview</button>
+          <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-secondary">Request F&amp;B Setup</a>
+        </div>
+      </article>
+
+      <!-- Demo 4 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Industry 04 &bull; Travel &amp; Local Services</div>
+          <h2>Airport Transfer, Private Car &amp; Day Tours</h2>
+          <p>Collect flight numbers, hotel pickup addresses, and passenger counts cleanly—without losing commissions to third-party OTAs.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Sample: Da Nang Private Transfer</strong>
+              <span class="mock-lang">Cash / Bank Transfer</span>
+            </div>
+            <div>Route: <strong>DAD Airport &rarr; Hoi An Private SUV ($18)</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip">4-Seat Sedan</span>
+              <span class="slot-chip active">7-Seat SUV</span>
+              <span class="slot-chip">16-Seat Van</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Airport Transfer & Tour" data-service="DAD Airport -> Hoi An Private SUV ($18)" data-slot="Flight Arrival">Test Live Preview</button>
+          <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-secondary">Request Tour Setup</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Mini Sandbox -->
+    <section class="sandbox" id="live-sandbox">
+      <div class="sandbox-head">
+        <h2>Interactive 30-Second Guest Booking Simulator</h2>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--gold);">Click any "Test Live Preview" button above or try below</span>
+      </div>
+      <div class="sandbox-grid">
+        <div class="field">
+          <label for="sim-industry">Business Template</label>
+          <input type="text" id="sim-industry" value="Spa & Herbal Hair Wash" />
+        </div>
+        <div class="field">
+          <label for="sim-service">Selected Service / Package</label>
+          <input type="text" id="sim-service" value="90-Min Deep Tissue & Herbal Wash ($28)" />
+        </div>
+        <div class="field">
+          <label for="sim-slot">Preferred Date &amp; Time Slot</label>
+          <input type="text" id="sim-slot" value="Tomorrow at 02:30 PM" />
+        </div>
+        <div class="field">
+          <label for="sim-guest">Sample Guest Name &amp; Contact</label>
+          <input type="text" id="sim-guest" value="Minh Anh (+84 905 xxx xxx)" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" id="sim-submit" class="btn btn-primary" style="width:100%;">Simulate Guest Booking Confirmation (Zero Deposit)</button>
+      </div>
+      <div class="sandbox-result" id="sim-result"></div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-banner">
+      <h2>Want a Live Demo Built With Your Own Brand Name &amp; Menu?</h2>
+      <p>Send us your service list and prices. We will configure your custom HVSlot booking page in 5–7 working days (10 days with CRM integration).</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/84899945679?text=Hi%20HenryVoSelects!%20I%20tested%20the%20HVSlot%20Live%20Demos%20and%20want%20to%20set%20up%20a%20booking%20page%20for%20my%20business." target="_blank" rel="noopener" class="btn btn-primary">Chat on WhatsApp (+84 899 945 679)</a>
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="btn btn-secondary">View 2027 Pricing &amp; Combos</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026–2027 <strong>HVSlot</strong> by <a href="https://www.henryvoselects.com" target="_top">HenryVoSelects</a> &bull; Da Nang, Vietnam &bull;
+      <a href="https://hvslot.github.io/home/vi/demos.html">Tiếng Việt</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll(".test-demo-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("sim-industry").value = btn.dataset.industry;
+          document.getElementById("sim-service").value = btn.dataset.service;
+          document.getElementById("sim-slot").value = "Tomorrow at " + btn.dataset.slot;
+          document.getElementById("live-sandbox").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("sim-submit").addEventListener("click", function () {
+        const ind = document.getElementById("sim-industry").value;
+        const srv = document.getElementById("sim-service").value;
+        const slot = document.getElementById("sim-slot").value;
+        const guest = document.getElementById("sim-guest").value;
+        const box = document.getElementById("sim-result");
+        box.style.display = "block";
+        box.innerHTML =
+          "<strong>&#10003; Sample Booking Confirmed (Ref: HVS-DEMO88)</strong><br>" +
+          "• <strong>Business:</strong> " + ind + "<br>" +
+          "• <strong>Service:</strong> " + srv + " | <strong>Slot:</strong> " + slot + "<br>" +
+          "• <strong>Guest:</strong> " + guest + " &bull; <em>Payment: Pay on Arrival (0% Commission)</em><br>" +
+          "• <strong>CRM Action:</strong> Contact card &amp; booking slot automatically saved for your team.";
+      });
+    })();
+  </script>
+</body>
+</html>
