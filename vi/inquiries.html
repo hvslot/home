@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yêu Cầu Thiết Lập HVSlot (HVS0005) | Đăng Ký Trang Đặt Lịch & CRM — HenryVoSelects</title>
-  <meta name="description" content="Gửi yêu cầu thiết lập HVSlot (HVS0005) tới HenryVoSelects. Theo dõi hướng dẫn 3 bước dành cho khách hàng để triển khai trang đặt lịch trực tuyến tùy chỉnh hoặc Combo Đặt Lịch + CRM trong 5–10 ngày làm việc." />
-  <meta name="keywords" content="Yêu cầu HVSlot, mẫu thiết lập HVS0005, yêu cầu trang đặt lịch online, thiết lập đặt lịch HenryVoSelects, yêu cầu đặt lịch SaaS Đà Nẵng" />
+  <title>Yêu Cầu Cài Đặt HVSlot | Đăng Ký Trang Đặt Lịch Trực Tuyến (HVS0005)</title>
+  <meta name="description" content="Gửi yêu cầu thiết lập Trang Đặt Lịch Trực Tuyến HVSlot và tích hợp CRM. Mẫu điền nhanh dành cho spa, nhà hàng, phòng khám, đơn vị lữ hành và doanh nghiệp dịch vụ." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hvslot.github.io/home/vi/inquiries.html" />
-  <link rel="alternate" hreflang="en" href="https://hvslot.github.io/home/inquiries.html" />
-  <link rel="alternate" hreflang="vi" href="https://hvslot.github.io/home/vi/inquiries.html" />
 
+  <!-- Canonical & Bilingual Hreflang (with x-default) -->
+  <link rel="canonical" href="https://hvslot.henryvoselects.com/vi/inquiries.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/inquiries.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/inquiries.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/inquiries.html" />
+
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Yêu Cầu Thiết Lập HVSlot | Triển Khai Trang Đặt Lịch Trực Tuyến & CRM" />
-  <meta property="og:description" content="Tư vấn ban đầu miễn phí cùng HenryVoSelects. Chia sẻ dịch vụ, giờ làm việc và gói dịch vụ mong muốn để bắt đầu trong 5–10 ngày làm việc." />
-  <meta property="og:url" content="https://www.henryvoselects.com/hvslot/inquiries" />
-  <meta property="og:site_name" content="HVSlot by HenryVoSelects" />
+  <meta property="og:title" content="Yêu Cầu Cài Đặt HVSlot | Henry Vo Selects" />
+  <meta property="og:description" content="Khởi tạo cổng đặt lịch HVSlot tùy chỉnh trong 5–10 ngày làm việc. Gửi bản mô tả doanh nghiệp trực tiếp qua WhatsApp, Email hoặc Zalo." />
+  <meta property="og:url" content="https://hvslot.henryvoselects.com/vi/inquiries.html" />
 
   <style>
     :root {
@@ -25,604 +27,329 @@
       --gold-light: #F6EBD2;
       --gold-border: #E2C98F;
       --yellow: #F4C430;
-      --yellow-hover: #E4B41E;
+      --yellow-hover: #E3B31E;
       --white: #FFFFFF;
       --bg-warm: #FAF8F5;
       --slate: #6E737B;
-      --border: #E5E2DC;
+      --border: #E6E2DA;
       --text: #2B241E;
-      --green: #1E7E48;
       --radius: 14px;
       --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-warm);
       color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
     }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 0 18px; }
-
-    /* Unified Main Menu Header */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     .site-header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 12px;
     }
-
     .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); line-height: 1.15; }
     .brand-title span { color: var(--gold); }
     .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
-
-    .main-menu { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .menu-link {
-      font-size: 0.81rem;
+    .header-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill-link {
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--espresso);
-      background: var(--bg-warm);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 999px;
       text-decoration: none;
-      transition: 0.2s ease;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
     }
-
-    .menu-link:hover, .menu-link.active {
-      border-color: var(--gold);
-      background: var(--gold-light);
-      color: var(--espresso-dark);
+    .pill-link:hover, .pill-link.active { background: var(--gold-light); border-color: var(--gold); color: var(--espresso-dark); }
+    .pill-lang { background: #FFFDF8; border-color: var(--gold-border); font-weight: 700; }
+    .hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 32px;
     }
-
-    .menu-lang {
-      background: var(--gold-light);
-      border-color: var(--gold-border);
-      color: var(--espresso-dark);
-      font-weight: 700;
-    }
-
-    /* Hero */
-    .hero { text-align: center; padding: 34px 0 22px; }
-
     .hero-badge {
       display: inline-block;
       background: var(--gold-light);
       color: var(--espresso-dark);
       border: 1px solid var(--gold-border);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 5px 14px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-
-    .hero h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
-      font-weight: 800;
-      color: var(--espresso-dark);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .hero p { max-width: 710px; margin: 0 auto; font-size: 0.98rem; color: var(--slate); }
-
-    /* Client Preparation Guide */
+    .hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800; color: var(--espresso-dark); margin-bottom: 10px; }
+    .hero p { font-size: 1rem; color: var(--slate); max-width: 760px; }
+    .section { padding: 34px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
     .guide-card {
       background: var(--white);
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 26px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
-
-    .guide-kicker {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .guide-card h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
+    .guide-card h3 { font-size: 1rem; color: var(--espresso-dark); margin-bottom: 6px; }
+    .guide-card p { font-size: 0.88rem; color: var(--slate); }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-border);
+      background: var(--gold-light);
       color: var(--espresso-dark);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-
-    .guide-card > p {
-      font-size: 0.9rem;
-      color: var(--slate);
-      margin-bottom: 16px;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .guide-item {
-      background: var(--bg-warm);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 14px 15px;
-    }
-
-    .guide-item strong {
-      display: block;
-      font-size: 0.93rem;
-      color: var(--espresso-dark);
-      margin-bottom: 4px;
-    }
-
-    .guide-item span {
-      font-size: 0.84rem;
-      color: var(--slate);
-    }
-
-    /* Form Card */
-    .form-card {
+    .chip:hover { background: var(--yellow); }
+    .form-box {
       background: var(--white);
       border: 1.5px solid var(--gold-border);
       border-radius: var(--radius);
-      padding: 28px 26px;
+      padding: 28px;
       box-shadow: var(--shadow);
-      margin-bottom: 30px;
     }
-
-    .form-head {
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .form-head h2 { font-size: 1.3rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 4px; }
-    .form-head p { font-size: 0.89rem; color: var(--slate); }
-
-    .chips-label { font-size: 0.8rem; font-weight: 700; color: var(--espresso-dark); margin-bottom: 8px; }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .chip {
-      background: var(--bg-warm);
-      border: 1px solid var(--gold-border);
-      color: var(--espresso-dark);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .chip:hover { background: var(--gold-light); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .field { margin-bottom: 15px; }
-    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--espresso-dark); margin-bottom: 5px; }
-    .req { color: #C0392B; }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 700; color: var(--espresso-dark); }
     input, select, textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-family: inherit;
-      background: var(--white);
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    textarea { min-height: 96px; resize: vertical; }
-
-    .submit-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
+    .submit-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 18px;
+      padding: 12px 18px;
       border-radius: 10px;
-      font-size: 0.93rem;
+      font-size: 0.88rem;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: 0.2s ease;
+      flex: 1;
+      min-width: 200px;
     }
-
     .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
     .btn-primary:hover { background: var(--yellow-hover); }
     .btn-secondary { background: var(--espresso); color: var(--white); }
-    .btn-secondary:hover { background: var(--espresso-dark); }
-
-    .form-note {
+    .btn-outline { background: var(--white); color: var(--espresso-dark); border: 1.5px solid var(--gold-border); }
+    footer {
+      background: var(--espresso-dark);
+      color: #D8CFC4;
+      padding: 32px 0;
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--slate);
-      margin-top: 12px;
+      font-size: 0.86rem;
+      margin-top: 24px;
     }
-
-    .confirm-box {
-      display: none;
-      margin-top: 20px;
-      background: #FFFDF7;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .confirm-box.show { display: block; }
-
-    .ref-tag {
-      display: inline-block;
-      background: var(--espresso);
-      color: var(--yellow);
-      font-family: monospace;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 6px;
-      margin: 6px 0 10px;
-    }
-
-    .summary-pre {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.84rem;
-      white-space: pre-wrap;
-      margin-bottom: 12px;
-    }
-
-    .confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    /* Post-Submission Steps & FAQ */
-    .section-block {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .section-block h2 { font-size: 1.25rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 12px; }
-
-    .steps-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .step-box { background: var(--bg-warm); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .step-box strong { display: block; font-size: 0.9rem; color: var(--espresso-dark); margin-bottom: 4px; }
-    .step-box span { font-size: 0.82rem; color: var(--slate); }
-
-    .faq-stack { display: flex; flex-direction: column; gap: 10px; }
-    details { background: var(--bg-warm); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; }
-    details[open] { border-color: var(--gold); background: #FFFDF8; }
-    summary { font-weight: 700; font-size: 0.92rem; color: var(--espresso-dark); cursor: pointer; }
-    details p { margin-top: 8px; font-size: 0.86rem; color: var(--slate); }
-
-    footer { text-align: center; padding: 14px 0 32px; font-size: 0.82rem; color: var(--slate); }
-    footer a { color: var(--espresso); font-weight: 700; text-decoration: none; }
-
-    @media (max-width: 820px) {
-      .guide-grid, .steps-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 640px) {
-      .guide-grid, .grid-2, .submit-row, .steps-4 { grid-template-columns: 1fr; }
-    }
+    footer strong { color: var(--white); }
+    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+    @media (max-width: 860px) { .grid-3, .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
-  <!-- Unified Main Menu -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="https://hvslot.github.io/home/vi/" class="brand">
+      <a href="https://hvslot.henryvoselects.com/vi/" class="brand">
         <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
           <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
           <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
-          <text x="11" y="26" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
-          <text x="23" y="26" fill="#C89D44" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
-          <rect x="11" y="33" width="26" height="6" rx="3" fill="#F4C430"/>
+          <text x="11" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="24" y="27" fill="#F4C430" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="5" rx="2.5" fill="#C89D44"/>
         </svg>
         <div>
-          <div class="brand-title">HV<span>Slot</span> <small style="font-size:0.75rem;color:#6E737B;font-weight:700;">HVS0005</small></div>
-          <div class="brand-sub">Cổng Yêu Cầu Thiết Lập • Bởi HenryVoSelects</div>
+          <div class="brand-title">HV<span>Slot</span></div>
+          <div class="brand-sub">Quản lý bởi HenryVoSelects &bull; HVS0005</div>
         </div>
       </a>
 
-      <nav class="main-menu" aria-label="Menu Chính">
-        <a href="https://hvslot.github.io/home/vi/" class="menu-link">Trang Chủ HVSlot</a>
-        <a href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html" class="menu-link">Bảng Giá & Gói Dịch Vụ</a>
-        <a href="https://hvslot.github.io/home/vi/inquiries.html" class="menu-link active">Yêu Cầu Thiết Lập</a>
-        <a href="https://www.henryvoselects.com/vi/dich-vu-cai-dat-trang-dat-lich-hvslot-hvs0005" target="_top" class="menu-link">Giới Thiệu Chi Tiết</a>
-        <a href="https://hvslot.github.io/home/inquiries.html" class="menu-link menu-lang">🇬🇧 English</a>
-        <a href="https://wa.me/84899945679" target="_blank" rel="noopener" class="menu-link">WhatsApp: +84 899 945 679</a>
+      <nav class="header-links" aria-label="Main Menu">
+        <a href="https://hvslot.henryvoselects.com/vi/" class="pill-link">Trang Chủ</a>
+        <a href="https://hvslot.henryvoselects.com/vi/hvslot-pricing-and-plans.html" class="pill-link">Bảng Giá & Combo</a>
+        <a href="https://hvslot.henryvoselects.com/vi/inquiries.html" class="pill-link active">Gửi Yêu Cầu</a>
+        <a href="https://www.henryvoselects.com/vi/dich-vu-cai-dat-trang-dat-lich-hvslot-hvs0005" target="_top" class="pill-link">Giới Thiệu Chi Tiết</a>
+        <a href="https://hvslot.henryvoselects.com/inquiries.html" class="pill-link pill-lang">🇬🇧 English</a>
+        <a href="https://wa.me/84899945679" target="_blank" rel="noopener" class="pill-link">WhatsApp: +84 899 945 679</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">Tư Vấn Ban Đầu Miễn Phí • 0% Hoa Hồng Đặt Lịch</div>
-      <h1>Yêu Cầu Thiết Lập HVSlot & Hướng Dẫn Gửi Thông Tin</h1>
+      <div class="hero-badge">Bộ Phận Tiếp Nhận Khách Hàng &bull; HVS0005</div>
+      <h1>Yêu Cầu Cài Đặt &amp; Tùy Chỉnh Trang Đặt Lịch HVSlot</h1>
       <p>
-        Sẵn sàng triển khai trang đặt lịch trực tuyến tùy chỉnh hoặc <strong>Combo Đặt Lịch + CRM</strong>? Hãy làm theo 3 mẹo nhanh dưới đây và gửi thông tin chi tiết của bạn để nhận đề xuất cá nhân hóa từ Henry Vo.
+        Hãy cho chúng tôi biết về dịch vụ, giờ hoạt động và cấu hình tên miền mong muốn của bạn. Mỗi yêu cầu đều nhận được một mã theo dõi <code>HVS-XXXXXX</code> độc nhất và phản hồi trực tiếp từ Henry Vo trong vòng 1 ngày làm việc.
       </p>
     </div>
   </section>
 
-  <main class="container">
-
-    <!-- Client Submission Guide -->
-    <section class="guide-card" aria-labelledby="guide-heading">
-      <div class="guide-kicker">Hướng Dẫn Chuẩn Bị Thông Tin Khách Hàng</div>
-      <h2 id="guide-heading">3 Điều Cần Chuẩn Bị Cho Quá Trình Ra Mắt Nhanh Chóng Trong 5–10 Ngày Làm Việc</h2>
-      <p>Bạn không cần phải hoàn thiện mọi chi tiết ngay hôm nay—việc chia sẻ ba điểm sau đây giúp chúng tôi đề xuất cấu hình tinh gọn nhất và thời gian bàn giao chính xác:</p>
-
-      <div class="guide-grid">
-        <div class="guide-item">
-          <strong>1. Dịch Vụ, Giá Cả & Khung Giờ</strong>
-          <span>Cho chúng tôi biết khách hàng đặt dịch vụ gì (liệu pháp, giờ bàn ăn, tour, hoặc đặt trước sản phẩm), giờ mở cửa hàng ngày và giới hạn quy mô nhóm khách.</span>
+  <main class="section">
+    <div class="container">
+      <!-- 3-Point Client Preparation Guide -->
+      <div class="grid-3">
+        <div class="guide-card">
+          <h3>Bước 1: Chuẩn Bị Danh Sách Dịch Vụ</h3>
+          <p>Liệt kê từ 3 đến 15 dịch vụ hoặc gói cốt lõi kèm thời lượng (ví dụ: 60 phút) và mức giá tiêu chuẩn bằng USD hoặc VND.</p>
         </div>
-        <div class="guide-item">
-          <strong>2. Tùy Chọn Liên Kết & Ngôn Ngữ</strong>
-          <span>Chọn tên miền phụ HVSlot nhanh chóng (<code>hvslot.github.io/home/thuonghieucuaban</code>) hoặc tên miền riêng của bạn, cùng các trang đã được dịch (Tiếng Việt, Tiếng Hàn, Tiếng Nhật, v.v.).</span>
+        <div class="guide-card">
+          <h3>Bước 2: Chọn Tên Miền &amp; CRM</h3>
+          <p>Khởi chạy nhanh trên <code>hvslot.henryvoselects.com/thuonghieucuaban</code> ($110) hoặc liên kết tên miền riêng ($220), kèm tùy chọn đồng bộ CRM ($330).</p>
         </div>
-        <div class="guide-item">
-          <strong>3. Quy Mô Nhóm & Nhu Cầu CRM</strong>
-          <span>Cho chúng tôi biết nếu bạn muốn thông tin đặt lịch được lưu tự động vào ứng dụng CRM (lý tưởng cho đội ngũ dưới 10 người dùng) hoặc gửi trực tiếp qua WhatsApp, Zalo và Email.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Full Setup Inquiry Form -->
-    <form id="hvslot-inquiry-form" class="form-card">
-      <div class="form-head">
-        <h2>Gửi Yêu Cầu Thiết Lập HVSlot Của Bạn</h2>
-        <p>Tư vấn ban đầu hoàn toàn miễn phí 100%. Tạo mã tham chiếu <code>HVS-XXXXXX</code> của bạn và gửi qua WhatsApp, Email Công Việc hoặc Zalo.</p>
-      </div>
-
-      <div class="chips-label">Ghi chú mẫu nhanh theo ngành nghề:</div>
-      <div class="chips-wrap" id="industry-chips">
-        <button type="button" class="chip" data-ind="Spa, Wellness, Scalp Care or Salon" data-note="Chúng tôi cung cấp các gói massage & chăm sóc da đầu (60–90 phút), mở cửa từ 09:00–21:00 hàng ngày. Cần trang đặt lịch tiếng Anh + Tiếng Việt + Tiếng Hàn.">💆 Spa & Sức Khỏe</button>
-        <button type="button" class="chip" data-ind="Restaurant, Cafe, Bar or F&B" data-note="Cần đặt bàn ăn trưa & tối (quy mô 1–12 khách), tùy chọn trong nhà/ngoài trời, và xác nhận không cần đặt cọc online.">🍽️ Nhà Hàng / F&B</button>
-        <button type="button" class="chip" data-ind="Hotel, Villa, Homestay, Tour or Rental" data-note="Cần khe thời gian đặt trực tiếp cho dịch vụ đưa đón sân bay, tour trong ngày hoặc thuê biệt thự với tính năng theo dõi qua WhatsApp & CRM.">🏨 Khách Sạn / Tour / Đưa Đón</button>
-        <button type="button" class="chip" data-ind="Clinic, Dental or Private Consultation" data-note="Cần khe lịch hẹn khám bệnh theo loại dịch vụ với các câu hỏi khảo sát tiếng Anh + Tiếng Việt và đồng bộ thông tin liên hệ CRM.">🩺 Phòng Khám / Tư Vấn</button>
-        <button type="button" class="chip" data-ind="Custom Pre-Order / Product Delivery Slots" data-note="Cần trang đặt trước sản phẩm nơi khách hàng chọn mặt hàng, số lượng và khung giờ giao/nhận hàng với hình thức thanh toán khi nhận hàng.">📦 Cửa Hàng Đặt Trước</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="owner-name">Họ Tên & Vai Trò Của Bạn <span class="req">*</span></label>
-          <input type="text" id="owner-name" placeholder="VD: Linh Nguyễn — Chủ / Quản Lý" required />
-        </div>
-        <div class="field">
-          <label for="owner-phone">Điện Thoại / WhatsApp / Zalo <span class="req">*</span></label>
-          <input type="text" id="owner-phone" placeholder="VD: +84 905 123 456" required />
+        <div class="guide-card">
+          <h3>Bước 3: Vận Hành Trong 5–10 Ngày</h3>
+          <p>Chúng tôi xây dựng trang đặt lịch song ngữ Anh + Việt, kết nối thông báo qua WhatsApp/Email và bàn giao toàn quyền kiểm soát.</p>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label for="owner-email">Email Công Việc <span class="req">*</span></label>
-          <input type="email" id="owner-email" placeholder="ban@doanhnghiepcuaban.com" required />
+      <div class="form-box">
+        <div style="margin-bottom:10px;font-size:0.84rem;font-weight:700;color:var(--espresso-dark);">
+          Mẫu Điền Nhanh Theo Ngành (1 Lần Nhấp):
         </div>
-        <div class="field">
-          <label for="business-name">Tên Doanh Nghiệp / Thương Hiệu <span class="req">*</span></label>
-          <input type="text" id="business-name" placeholder="VD: Rosie Wellness Spa Đà Nẵng" required />
+        <div class="chips-row">
+          <button type="button" class="chip" data-sample="Spa & Wellness: Gói mát-xa 60m/90m, tùy chọn giới tính kỹ thuật viên, giờ mở cửa 9:00 Sáng - 10:00 Tối.">Spa &amp; Wellness</button>
+          <button type="button" class="chip" data-sample="Nhà hàng / F&B: Đặt bàn ăn trưa & tối, số lượng khách (2-12 khách), ghi chú khu vực ngồi trong nhà/ngoài trời.">Nhà hàng / F&amp;B</button>
+          <button type="button" class="chip" data-sample="Khách sạn / Tour Du Lịch: Đón sân bay, tour nửa ngày & cả ngày, số lượng người lớn/trẻ em, địa chỉ đón tại khách sạn.">Khách sạn / Tour</button>
+          <button type="button" class="chip" data-sample="Nha Khoa / Phòng Khám: Lịch tư vấn, chọn bác sĩ, khung giờ sáng/chiều, đánh dấu ca khám khẩn cấp.">Nha Khoa / Phòng Khám</button>
+          <button type="button" class="chip" data-sample="Cửa Hàng Đặt Trước: Đặt trước sản phẩm tùy chỉnh, trọng lượng/số lượng gói, giao hàng tận nơi so với nhận tại cửa hàng.">Cửa Hàng Đặt Trước</button>
         </div>
-      </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label for="business-type">Lĩnh Vực Kinh Doanh <span class="req">*</span></label>
-          <select id="business-type">
-            <option value="Spa, Wellness, Scalp Care or Salon">Spa, Sức Khỏe, Chăm Sóc Tóc hoặc Salon</option>
-            <option value="Restaurant, Cafe, Bar or F&B">Nhà Hàng, Cafe, Bar hoặc F&B</option>
-            <option value="Hotel, Villa, Homestay, Tour or Rental">Khách Sạn, Biệt Thự, Homestay, Tour hoặc Cho Thuê</option>
-            <option value="Clinic, Dental or Private Consultation">Phòng Khám, Nha Khoa hoặc Tư Vấn Riêng</option>
-            <option value="Custom Pre-Order / Product Delivery Slots">Đặt Trước Sản Phẩm / Khe Giao Hàng Tùy Chỉnh</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="city-area">Thành Phố / Quốc Gia <span class="req">*</span></label>
-          <input type="text" id="city-area" value="Đà Nẵng, Việt Nam" required />
-        </div>
-      </div>
+        <form id="hvslot-inquiry-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inq-name">Họ và Tên *</label>
+              <input type="text" id="inq-name" placeholder="Ví dụ: Henry Vo" required />
+            </div>
+            <div class="form-group">
+              <label for="inq-brand">Tên Doanh Nghiệp / Thương Hiệu *</label>
+              <input type="text" id="inq-brand" placeholder="Ví dụ: Sakura Ramen Đà Nẵng" required />
+            </div>
+            <div class="form-group">
+              <label for="inq-phone">WhatsApp / Zalo / Số Điện Thoại *</label>
+              <input type="text" id="inq-phone" placeholder="Ví dụ: +84 899 945 679" required />
+            </div>
+            <div class="form-group">
+              <label for="inq-email">Email Công Việc *</label>
+              <input type="email" id="inq-email" placeholder="Ví dụ: owner@yourbrand.com" required />
+            </div>
+            <div class="form-group">
+              <label for="inq-plan">Combo 2027 Đã Chọn</label>
+              <select id="inq-plan">
+                <option value="Subdomain Booking Page (From $110)">Trang Đặt Lịch Tên Miền Phụ (Subdomain) — từ $110 (5–7 ngày)</option>
+                <option value="Custom Domain Booking Page (From $220)">Trang Đặt Lịch Tên Miền Riêng (Custom Domain) — từ $220 (5–7 ngày)</option>
+                <option value="CRM Contact Integration ($330)">Tích Hợp Liên Hệ CRM (Dưới 10 Người Dùng) — $330 (10 ngày)</option>
+                <option value="Combo 1: Subdomain + CRM Pack (From $440)">Combo 1: Tên Miền Phụ + Gói CRM — từ $440 (10 ngày)</option>
+                <option value="Combo 2: Custom Domain + CRM Pack (From $550)">Combo 2: Tên Miền Riêng + Gói CRM — từ $550 (10 ngày)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inq-maint">Tùy Chọn Bảo Trì Sau Khi Ra Mắt</label>
+              <select id="inq-maint">
+                <option value="$11/month Ongoing Management">Quản Lý Thường Xuyên $11/tháng</option>
+                <option value="$0/month + $25 per One-Time Edit">$0/tháng + $25 cho mỗi lần chỉnh sửa lẻ</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="inq-notes">Dịch Vụ, Khung Giờ, Tên Miền &amp; Yêu Cầu Đặc Biệt</label>
+              <textarea id="inq-notes" rows="4" placeholder="Mô tả dịch vụ, giờ mở cửa, ngôn ngữ mục tiêu hoặc URL trang web hiện tại của bạn..."></textarea>
+            </div>
+          </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label for="plan-interest">Gói Dịch Vụ Hoặc Combo 2027 Ưa Thích <span class="req">*</span></label>
-          <select id="plan-interest">
-            <option value="Not sure yet — Recommend best fit">Chưa chắc chắn — Đề xuất gói phù hợp nhất</option>
-            <option value="Subdomain Booking Page (From $110 | 5-7 working days)">Trang Đặt Lịch Tên Miền Phụ (Từ $110 | 5–7 ngày làm việc)</option>
-            <option value="Custom Domain Booking Page (From $330 | 10 working days)">Trang Đặt Lịch Tên Miền Riêng (Từ $330 | 10 ngày làm việc)</option>
-            <option value="CRM App Integration Add-On ($330 | 10 working days)">Gói Tích Hợp Ứng Dụng CRM ($330 | 10 ngày làm việc)</option>
-            <option value="Combo 1: Subdomain + CRM (From $440 | 10 working days)">Combo 1: Tên Miền Phụ + CRM (Từ $440 | 10 ngày làm việc)</option>
-            <option value="Combo 2: Custom Domain + CRM (From $550 | 10 working days)">Combo 2: Tên Miền Riêng + CRM (Từ $550 | 10 ngày làm việc)</option>
-            <option value="Combo 3: Multi-Language + CRM (From $490 | 10 working days)">Combo 3: Đa Ngôn Ngữ + CRM (Từ $490 | 10 ngày làm việc)</option>
-            <option value="Combo 4: Custom Enterprise / Team">Combo 4: Doanh Nghiệp / Đội Ngũ Tùy Chỉnh</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="maint-pref">Tùy Chọn Bảo Trì Định Kỳ</label>
-          <select id="maint-pref">
-            <option value="$11/month ongoing management">Quản lý duy trì $11 / tháng</option>
-            <option value="$0/month ($25 per one-time edit)">$0 / tháng ($25 cho mỗi lần chỉnh sửa lẻ)</option>
-            <option value="Decide after setup">Quyết định sau khi thiết lập</option>
-          </select>
-        </div>
+          <div class="submit-row">
+            <button type="button" id="send-wa" class="btn btn-primary">Gửi qua WhatsApp (+84 899 945 679)</button>
+            <button type="button" id="send-email" class="btn btn-secondary">Gửi qua Email (sales@henryvoselects.com)</button>
+            <button type="button" id="copy-zalo" class="btn btn-outline">Sao Chép Tóm Tắt Cho Zalo</button>
+          </div>
+        </form>
       </div>
-
-      <div class="field">
-        <label for="services-notes">Dịch Vụ, Giờ Làm Việc, Ngôn Ngữ & Các Câu Hỏi Của Bạn</label>
-        <textarea id="services-notes" placeholder="Dán liên kết Google Maps / Instagram / website của bạn, liệt kê các dịch vụ hàng đầu, quy mô đội ngũ và bất kỳ câu hỏi nào..."></textarea>
-      </div>
-
-      <div class="submit-row">
-        <button type="submit" class="btn btn-primary">Gửi Yêu Cầu qua WhatsApp →</button>
-        <button type="button" id="email-submit-btn" class="btn btn-secondary">Gửi qua Email Công Việc</button>
-      </div>
-      <div class="form-note">
-        Phản hồi trực tiếp từ chuyên gia HenryVoSelects qua WhatsApp (+84 899 945 679), Zalo hoặc Email (sales@henryvoselects.com).
-      </div>
-
-      <div id="setup-confirm" class="confirm-box" aria-live="polite">
-        <strong>✓ Bản Tóm Tắt Yêu Cầu HVSlot Của Bạn Đã Sẵn Sàng!</strong><br />
-        Mã Tham Chiếu: <span id="setup-ref" class="ref-tag">HVS-000000</span>
-        <div id="summary-preview" class="summary-pre"></div>
-        <div class="confirm-actions">
-          <a id="setup-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Mở WhatsApp (+84 899 945 679)</a>
-          <a id="setup-mail-btn" href="#" class="btn btn-secondary">Mở Email Công Việc</a>
-          <button type="button" id="copy-zalo-btn" class="menu-link" style="cursor:pointer;">Sao Chép Bản Tóm Tắt (dùng cho Zalo)</button>
-        </div>
-      </div>
-    </form>
-
-    <!-- What Happens After You Submit -->
-    <section class="section-block">
-      <h2>Điều Gì Xảy Ra Sau Khi Bạn Gửi Yêu Cầu</h2>
-      <div class="steps-4">
-        <div class="step-box">
-          <strong>1. Xem Xét Trực Tiếp Trong Ngày</strong>
-          <span>Henry xem xét các dịch vụ, lựa chọn liên kết và quy mô đội ngũ của bạn—không có phản hồi tự động từ bot.</span>
-        </div>
-        <div class="step-box">
-          <strong>2. Xác Nhận Gói & Hóa Đơn Rõ Ràng</strong>
-          <span>Chúng tôi xác nhận phạm vi chính xác (Độc lập hoặc Combo) và gửi hóa đơn thiết lập minh bạch.</span>
-        </div>
-        <div class="step-box">
-          <strong>3. Xây Dựng, Dịch Thuật & Đồng Bộ CRM</strong>
-          <span>5–7 ngày làm việc cho trang độc lập, hoặc 10 ngày làm việc cho Tên Miền Riêng / Combo CRM.</span>
-        </div>
-        <div class="step-box">
-          <strong>4. Hướng Dẫn Trực Tiếp & Ra Mắt</strong>
-          <span>Kiểm tra từng khung giờ và mục CRM cùng nhau trước khi chia sẻ liên kết của bạn lên Maps, Zalo và tiểu sử mạng xã hội.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section-block">
-      <h2>Các Câu Hỏi Thường Gặp Trước Khi Gửi Yêu Cầu</h2>
-      <div class="faq-stack">
-        <details open>
-          <summary>Tôi có phải chịu bất kỳ nghĩa vụ hay khoản phí nào khi gửi biểu mẫu yêu cầu này không?</summary>
-          <p>Không. Tư vấn ban đầu của bạn hoàn toàn miễn phí. Bạn chỉ thanh toán phí thiết lập một lần sau khi chúng tôi xác nhận phạm vi dịch vụ và bạn phê duyệt hóa đơn thiết lập.</p>
-        </details>
-        <details>
-          <summary>Tôi có thể gửi qua Zalo nếu tôi không sử dụng WhatsApp không?</summary>
-          <p>Có. Nhấp vào nút gửi bất kỳ để tạo bản tóm tắt định dạng và mã theo dõi của bạn, sau đó nhấp vào <strong>Sao Chép Bản Tóm Tắt (dùng cho Zalo)</strong> và dán trực tiếp tới số <strong>+84 899 945 679</strong> trên Zalo.</p>
-        </details>
-        <details>
-          <summary>Tôi có thể so sánh tất cả các mức giá độc lập và combo trước khi gửi không?</summary>
-          <p>Có—hãy truy cập <a href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html" style="color:var(--espresso);font-weight:700;">trang Bảng Giá & Gói Dịch Vụ</a> của chúng tôi để so sánh từng gói cạnh nhau.</p>
-        </details>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer>
     <div class="container">
-      © 2026–2027 <strong>HVSlot (HVS0005)</strong> bởi <a href="https://www.henryvoselects.com" target="_top">HenryVoSelects</a> • Đà Nẵng, Việt Nam •
-      <a href="https://hvslot.github.io/home/vi/">Trang Chủ HVSlot</a> •
-      <a href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html">Bảng Giá & Gói Dịch Vụ</a> •
-      <a href="https://hvslot.github.io/home/inquiries.html">English</a>
+      <div class="footer-links">
+        <a href="https://hvslot.henryvoselects.com/vi/">Trang Chủ</a>
+        <a href="https://hvslot.henryvoselects.com/vi/hvslot-pricing-and-plans.html">Bảng Giá & Combo</a>
+        <a href="https://hvslot.henryvoselects.com/vi/inquiries.html">Gửi Yêu Cầu</a>
+        <a href="https://www.henryvoselects.com/vi/dich-vu-cai-dat-trang-dat-lich-hvslot-hvs0005" target="_top">Giới Thiệu Chi Tiết</a>
+        <a href="https://hvslot.henryvoselects.com/inquiries.html">🇬🇧 English</a>
+      </div>
+      <p><strong>HVSlot (HVS0005) — Quản lý bởi HenryVoSelects</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Đà Nẵng, Việt Nam &bull; WhatsApp: +84 899 945 679 &bull; Email: sales@henryvoselects.com</p>
     </div>
   </footer>
 
   <script>
     (function () {
-      document.querySelectorAll("#industry-chips .chip").forEach(function (chip) {
+      document.querySelectorAll(".chip").forEach(chip => {
         chip.addEventListener("click", function () {
-          document.getElementById("business-type").value = chip.dataset.ind;
-          document.getElementById("services-notes").value = chip.dataset.note;
-          document.getElementById("owner-name").focus();
+          document.getElementById("inq-notes").value = this.dataset.sample;
         });
       });
 
-      function buildPayload() {
+      function formatPayload() {
         const ref = "HVS-" + Math.floor(100000 + Math.random() * 900000);
-        const lines = [
-          "HVSLOT SETUP INQUIRY [" + ref + "]",
-          "----------------------------------------",
-          "Name & Role: " + document.getElementById("owner-name").value.trim(),
-          "Phone / WhatsApp / Zalo: " + document.getElementById("owner-phone").value.trim(),
-          "Work Email: " + document.getElementById("owner-email").value.trim(),
-          "Business Name: " + document.getElementById("business-name").value.trim(),
-          "Industry: " + document.getElementById("business-type").value,
-          "City / Country: " + document.getElementById("city-area").value.trim(),
-          "Preferred Plan: " + document.getElementById("plan-interest").value,
-          "Maintenance Preference: " + document.getElementById("maint-pref").value,
-          "Services & Notes: " + (document.getElementById("services-notes").value.trim() || "None")
-        ];
-        return { ref: ref, text: lines.join("\n") };
+        const name = document.getElementById("inq-name").value.trim() || "(Chưa cung cấp)";
+        const brand = document.getElementById("inq-brand").value.trim() || "(Chưa cung cấp)";
+        const phone = document.getElementById("inq-phone").value.trim() || "(Chưa cung cấp)";
+        const email = document.getElementById("inq-email").value.trim() || "(Chưa cung cấp)";
+        const plan = document.getElementById("inq-plan").value;
+        const maint = document.getElementById("inq-maint").value;
+        const notes = document.getElementById("inq-notes").value.trim() || "Không có";
+
+        return (
+          "YÊU CẦU CÀI ĐẶT HVSLOT [" + ref + "]\n" +
+          "Gửi từ: https://hvslot.henryvoselects.com/vi/inquiries.html\n" +
+          "Họ tên: " + name + "\n" +
+          "Doanh nghiệp: " + brand + "\n" +
+          "Điện thoại/WhatsApp/Zalo: " + phone + "\n" +
+          "Email: " + email + "\n" +
+          "Gói: " + plan + "\n" +
+          "Bảo trì: " + maint + "\n" +
+          "Chi tiết: " + notes
+        );
       }
 
-      function handleSubmit(channel) {
-        const form = document.getElementById("hvslot-inquiry-form");
-        if (!form.reportValidity()) return;
+      document.getElementById("send-wa").addEventListener("click", function () {
+        window.open("https://wa.me/84899945679?text=" + encodeURIComponent(formatPayload()), "_blank", "noopener");
+      });
 
-        const data = buildPayload();
-        const encoded = encodeURIComponent(data.text);
-        const subject = encodeURIComponent("[" + data.ref + "] HVSlot Setup Inquiry — " + document.getElementById("business-name").value.trim());
+      document.getElementById("send-email").addEventListener("click", function () {
+        const payload = formatPayload();
+        window.location.href = "mailto:sales@henryvoselects.com?subject=" + encodeURIComponent("Yêu Cầu Cài Đặt HVSlot (HVS0005)") + "&body=" + encodeURIComponent(payload);
+      });
 
-        const waUrl = "https://wa.me/84899945679?text=" + encoded;
-        const mailUrl = "mailto:sales@henryvoselects.com?subject=" + subject + "&body=" + encoded;
-
-        document.getElementById("setup-ref").textContent = data.ref;
-        document.getElementById("summary-preview").textContent = data.text;
-        document.getElementById("setup-wa-btn").href = waUrl;
-        document.getElementById("setup-mail-btn").href = mailUrl;
-
-        const box = document.getElementById("setup-confirm");
-        box.classList.add("show");
-        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-        if (channel === "whatsapp") {
-          window.open(waUrl, "_blank", "noopener");
-        } else if (channel === "email") {
-          window.location.href = mailUrl;
+      document.getElementById("copy-zalo").addEventListener("click", async function () {
+        const text = formatPayload();
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(text);
+          this.textContent = "✓ Đã sao chép cho Zalo (+84 899 945 679)";
         }
-      }
-
-      document.getElementById("hvslot-inquiry-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        handleSubmit("whatsapp");
-      });
-
-      document.getElementById("email-submit-btn").addEventListener("click", function () {
-        handleSubmit("email");
-      });
-
-      document.getElementById("copy-zalo-btn").addEventListener("click", function () {
-        const btn = this;
-        const txt = document.getElementById("summary-preview").textContent;
-        navigator.clipboard.writeText(txt).then(function () {
-          btn.textContent = "Đã sao chép! Dán vào Zalo ✓";
-          setTimeout(function () { btn.textContent = "Sao Chép Bản Tóm Tắt (dùng cho Zalo)"; }, 2500);
-        });
       });
     })();
   </script>
