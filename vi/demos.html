@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Dùng Thử Trực Tuyến HVSlot | Mẫu Trang Đặt Lịch Tương Tác Theo Ngành Nghề — HenryVoSelects</title>
+  <meta name="description" content="Trải nghiệm các bản dùng thử trang đặt lịch trực tuyến HVSlot dành cho Spa, Gội Đầu Dưỡng Sinh & Chăm Sóc Sức Khỏe, Tiệm Nail, Nhà Hàng và Tour Du Lịch. Đặt lịch trong 30 giây, không cần đặt cọc, 0% hoa hồng." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hvslot.github.io/home/vi/demos.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.github.io/home/demos.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.github.io/home/vi/demos.html" />
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E4B41E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E5E2DC;
+      --text: #2B241E;
+      --green: #1E7E48;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .header-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--espresso);
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .pill-link:hover, .pill-link.active {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+    }
+    .pill-lang {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+      color: var(--espresso-dark);
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 36px 0 26px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 800;
+      color: var(--espresso-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 18px; font-size: 1rem; color: var(--slate); }
+
+    /* Step Strip */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .flow-step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .flow-step span {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--yellow);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .flow-step h3 { font-size: 0.9rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 3px; }
+    .flow-step p { font-size: 0.8rem; color: var(--slate); }
+
+    /* Demo Grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .demo-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .demo-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .demo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .demo-card h2 { font-size: 1.18rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 6px; }
+    .demo-card p { font-size: 0.88rem; color: var(--slate); margin-bottom: 14px; }
+
+    .mock-preview {
+      background: var(--bg-warm);
+      border: 1px solid var(--gold-border);
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.83rem;
+    }
+    .mock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .mock-head strong { color: var(--espresso-dark); }
+    .mock-lang {
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .mock-slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .slot-chip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .slot-chip.active { background: var(--espresso); color: var(--yellow); border-color: var(--espresso); }
+
+    .demo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 15px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+      flex: 1;
+      text-align: center;
+    }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
+
+    /* Interactive Sandbox Box */
+    .sandbox {
+      background: var(--white);
+      border: 2px solid var(--espresso);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+    .sandbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sandbox-head h2 { font-size: 1.25rem; color: var(--espresso-dark); }
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--espresso-dark); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--bg-warm);
+    }
+    .sandbox-result {
+      margin-top: 14px;
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--espresso-dark);
+      display: none;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--espresso-dark);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      border: 1px solid var(--gold);
+    }
+    .cta-banner h2 { font-size: 1.38rem; font-weight: 800; margin-bottom: 8px; }
+    .cta-banner p { font-size: 0.92rem; color: #E6DFD5; max-width: 640px; margin: 0 auto 18px; }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .cta-actions .btn { flex: 0 1 auto; padding: 12px 22px; }
+
+    footer { text-align: center; padding: 12px 0 32px; font-size: 0.82rem; color: var(--slate); }
+    footer a { color: var(--espresso); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .flow-strip, .demo-grid, .sandbox-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.github.io/home/vi/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="26" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="23" y="26" fill="#C89D44" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="6" rx="3" fill="#F4C430"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span> <small style="font-size:0.75rem;color:#6E737B;font-weight:700;">HVS0005</small></div>
+          <div class="brand-sub">Bản Dùng Thử Ngành Nghề &bull; Bởi HenryVoSelects</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Main Menu">
+        <a href="https://hvslot.github.io/home/vi/" class="pill-link">Trang Chủ HVSlot</a>
+        <a href="https://hvslot.github.io/home/vi/demos.html" class="pill-link active">Bản Dùng Thử</a>
+        <a href="https://hvslot.github.io/home/vi/features.html" class="pill-link">Tính Năng &amp; CRM</a>
+        <a href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html" class="pill-link">Bảng Giá &amp; Gói Dịch Vụ</a>
+        <a href="https://hvslot.github.io/home/vi/inquiries.html" class="pill-link">Gửi Yêu Cầu</a>
+        <a href="https://hvslot.github.io/home/demos.html" class="pill-link pill-lang">🇬🇧 English</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Trưng Bày Tương Tác &bull; Chạm &amp; Kiểm Tra Trên Điện Thoại</div>
+      <h1>Bản Dùng Thử Trực Tuyến HVSlot Theo Ngành Nghề</h1>
+      <p>
+        Xem chính xác cách khách hàng của bạn đặt khung giờ hoặc đặt trước dịch vụ trong 30 giây—với chính sách <strong>không cần đặt cọc online</strong>, <strong>0% hoa hồng đặt lịch</strong>, và tính năng <strong>tự động đồng bộ thông tin khách hàng về CRM</strong>.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 4-Step Customer Flow -->
+    <div class="flow-strip">
+      <div class="flow-step">
+        <span>Bước 1</span>
+        <h3>Chọn Dịch Vụ</h3>
+        <p>Menu dịch vụ minh bạch kèm thời lượng &amp; giá cả.</p>
+      </div>
+      <div class="flow-step">
+        <span>Bước 2</span>
+        <h3>Chọn Khung Giờ</h3>
+        <p>Chọn ngày và giờ thân thiện với thiết bị di động trong 1 chạm.</p>
+      </div>
+      <div class="flow-step">
+        <span>Bước 3</span>
+        <h3>Xác Nhận Không Đặt Cọc</h3>
+        <p>Không cần thẻ tín dụng—khách thanh toán khi đến nơi.</p>
+      </div>
+      <div class="flow-step">
+        <span>Bước 4</span>
+        <h3>Tự Động Đồng Bộ CRM</h3>
+        <p>Nhận thông báo tức thì qua WhatsApp/Zalo kèm thẻ khách hàng CRM.</p>
+      </div>
+    </div>
+
+    <!-- 4 Industry Demo Cards -->
+    <section class="demo-grid">
+      <!-- Demo 1 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Ngành 01 &bull; Chăm Sóc Sức Khỏe &amp; Khách Sạn</div>
+          <h2>Spa, Massage &amp; Gội Đầu Dưỡng Sinh Thảo Dược</h2>
+          <p>Lý tưởng cho các spa tại Đà Nẵng và Việt Nam phục vụ khách địa phương kết hợp khách du lịch quốc tế với menu chuẩn học thuật Anh / Việt / Hàn / Nhật.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Mẫu: An Thượng Herbal Spa</strong>
+              <span class="mock-lang">EN | VI | KO | JA</span>
+            </div>
+            <div>Dịch vụ: <strong>90 Phút Massage Trị Liệu Sâu &amp; Gội Đầu Thảo Dược ($28)</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip">10:00 SA</span>
+              <span class="slot-chip active">02:30 CH</span>
+              <span class="slot-chip">05:00 CH</span>
+              <span class="slot-chip">07:30 CH</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Spa & Gội Đầu Dưỡng Sinh" data-service="90 Phút Massage Trị Liệu Sâu & Gội Đầu Thảo Dược ($28)" data-slot="02:30 CH">Kiểm Tra Trực Tuyến</button>
+          <a href="https://hvslot.github.io/home/vi/inquiries.html" class="btn btn-secondary">Yêu Cầu Cài Đặt Spa</a>
+        </div>
+      </article>
+
+      <!-- Demo 2 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Ngành 02 &bull; Làm Đẹp &amp; Chăm Sóc Tóc</div>
+          <h2>Tiệm Nail, Salon Tóc &amp; Thẩm Mỹ Viện</h2>
+          <p>Chấm dứt việc nhắn tin qua lại tốn thời gian trên Zalo &amp; Instagram. Khách hàng tự chọn dịch vụ, kỹ thuật viên/stylist ưa thích và giờ đến.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Mẫu: Golden Lotus Nail &amp; Brow</strong>
+              <span class="mock-lang">0% Hoa Hồng</span>
+            </div>
+            <div>Dịch vụ: <strong>Sơn Gel Móng Tay + Chăm Sóc Móng Chân Spa ($22)</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip active">11:00 SA</span>
+              <span class="slot-chip">01:30 CH</span>
+              <span class="slot-chip">04:00 CH</span>
+              <span class="slot-chip">06:30 CH</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Tiệm Nail & Salon Làm Đẹp" data-service="Sơn Gel Móng Tay + Chăm Sóc Móng Chân Spa ($22)" data-slot="11:00 SA">Kiểm Tra Trực Tuyến</button>
+          <a href="https://hvslot.github.io/home/vi/inquiries.html" class="btn btn-secondary">Yêu Cầu Cài Đặt Salon</a>
+        </div>
+      </article>
+
+      <!-- Demo 3 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Ngành 03 &bull; F&amp;B &amp; Đặt Món Trước</div>
+          <h2>Đặt Bàn Nhà Hàng &amp; Món Ăn Đặc Sản Đặt Trước</h2>
+          <p>Nhận đặt bàn đoàn, yêu cầu phòng VIP, hoặc các gói món ăn đặc sản đặt trước kèm số lượng khách và ghi chú chế độ ăn uống.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Mẫu: Han River Bistro &amp; Grill</strong>
+              <span class="mock-lang">Thanh Toán Khi Đến</span>
+            </div>
+            <div>Đặt chỗ: <strong>Bàn Ăn Tối (4 Khách) + Thực Đơn Set</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip">06:00 CH</span>
+              <span class="slot-chip active">07:00 CH</span>
+              <span class="slot-chip">08:00 CH</span>
+              <span class="slot-chip">Phòng VIP</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Nhà Hàng & F&B" data-service="Bàn Ăn Tối (4 Khách) + Thực Đơn Set" data-slot="07:00 CH">Kiểm Tra Trực Tuyến</button>
+          <a href="https://hvslot.github.io/home/vi/inquiries.html" class="btn btn-secondary">Yêu Cầu Cài Đặt F&amp;B</a>
+        </div>
+      </article>
+
+      <!-- Demo 4 -->
+      <article class="demo-card">
+        <div>
+          <div class="demo-tag">Ngành 04 &bull; Du Lịch &amp; Dịch Vụ Địa Phương</div>
+          <h2>Đưa Đón Sân Bay, Xe Riêng &amp; Tour Trong Ngày</h2>
+          <p>Thu thập số hiệu chuyến bay, địa chỉ đón tại khách sạn và số lượng hành khách gọn gàng—mà không mất hoa hồng cho các nền tảng OTA bên thứ ba.</p>
+          <div class="mock-preview">
+            <div class="mock-head">
+              <strong>Mẫu: Đưa Đón Riêng Đà Nẵng</strong>
+              <span class="mock-lang">Tiền Mặt / Chuyển Khoản</span>
+            </div>
+            <div>Tuyến đường: <strong>Sân Bay DAD &rarr; Xe SUV Riêng Đi Hội An ($18)</strong></div>
+            <div class="mock-slots">
+              <span class="slot-chip">Sedan 4 Chỗ</span>
+              <span class="slot-chip active">SUV 7 Chỗ</span>
+              <span class="slot-chip">Van 16 Chỗ</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-primary test-demo-btn" data-industry="Đưa Đón Sân Bay & Tour" data-service="Sân Bay DAD -> Xe SUV Riêng Đi Hội An ($18)" data-slot="Giờ Hạ Cánh Chuyến Bay">Kiểm Tra Trực Tuyến</button>
+          <a href="https://hvslot.github.io/home/vi/inquiries.html" class="btn btn-secondary">Yêu Cầu Cài Đặt Tour</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Mini Sandbox -->
+    <section class="sandbox" id="live-sandbox">
+      <div class="sandbox-head">
+        <h2>Trình Giả Lập Đặt Lịch Khách Hàng 30 Giây (Tương Tác)</h2>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--gold);">Nhấn vào bất kỳ nút "Kiểm Tra Trực Tuyến" nào ở trên hoặc thử bên dưới</span>
+      </div>
+      <div class="sandbox-grid">
+        <div class="field">
+          <label for="sim-industry">Mẫu Doanh Nghiệp</label>
+          <input type="text" id="sim-industry" value="Spa & Gội Đầu Dưỡng Sinh" />
+        </div>
+        <div class="field">
+          <label for="sim-service">Dịch Vụ / Gói Đã Chọn</label>
+          <input type="text" id="sim-service" value="90 Phút Massage Trị Liệu Sâu & Gội Đầu Thảo Dược ($28)" />
+        </div>
+        <div class="field">
+          <label for="sim-slot">Ngày &amp; Khung Giờ Ưa Tiên</label>
+          <input type="text" id="sim-slot" value="Ngày mai lúc 02:30 CH" />
+        </div>
+        <div class="field">
+          <label for="sim-guest">Tên &amp; Liên Hệ Khách Hàng Mẫu</label>
+          <input type="text" id="sim-guest" value="Minh Anh (+84 905 xxx xxx)" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" id="sim-submit" class="btn btn-primary" style="width:100%;">Mô Phỏng Xác Nhận Đặt Lịch (Không Cần Đặt Cọc)</button>
+      </div>
+      <div class="sandbox-result" id="sim-result"></div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-banner">
+      <h2>Bạn Muốn Xây Dựng Bản Dùng Thử Với Tên Thương Hiệu &amp; Menu Của Riêng Bạn?</h2>
+      <p>Gửi danh sách dịch vụ và bảng giá cho chúng tôi. Chúng tôi sẽ cấu hình trang đặt lịch HVSlot tùy chỉnh cho bạn trong 5–7 ngày làm việc (10 ngày nếu tích hợp CRM).</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/84899945679?text=Xin%20chào%20HenryVoSelects!%20Tôi%20đã%20trải%20nghiệm%20Bản%20Dùng%20Thử%20Trực%20Tuyến%20HVSlot%20và%20muốn%20cài%20đặt%20trang%20đặt%20lịch%20cho%20doanh%20nghiệp%20của%20mình." target="_blank" rel="noopener" class="btn btn-primary">Nhắn tin qua WhatsApp (+84 899 945 679)</a>
+        <a href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html" class="btn btn-secondary">Xem Bảng Giá &amp; Combo 2027</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026–2027 <strong>HVSlot</strong> bởi <a href="https://www.henryvoselects.com/vi/dich-vu-cai-dat-trang-dat-lich-hvslot-hvs0005" target="_top">HenryVoSelects</a> &bull; Đà Nẵng, Việt Nam &bull;
+      <a href="https://hvslot.github.io/home/demos.html">English</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll(".test-demo-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("sim-industry").value = btn.dataset.industry;
+          document.getElementById("sim-service").value = btn.dataset.service;
+          document.getElementById("sim-slot").value = "Ngày mai lúc " + btn.dataset.slot;
+          document.getElementById("live-sandbox").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("sim-submit").addEventListener("click", function () {
+        const ind = document.getElementById("sim-industry").value;
+        const srv = document.getElementById("sim-service").value;
+        const slot = document.getElementById("sim-slot").value;
+        const guest = document.getElementById("sim-guest").value;
+        const box = document.getElementById("sim-result");
+        box.style.display = "block";
+        box.innerHTML =
+          "<strong>&#10003; Xác Nhận Đặt Lịch Mẫu Thành Công (Mã: HVS-DEMO88)</strong><br>" +
+          "• <strong>Doanh nghiệp:</strong> " + ind + "<br>" +
+          "• <strong>Dịch vụ:</strong> " + srv + " | <strong>Khung giờ:</strong> " + slot + "<br>" +
+          "• <strong>Khách hàng:</strong> " + guest + " &bull; <em>Thanh toán: Thanh toán khi đến nơi (0% Hoa hồng)</em><br>" +
+          "• <strong>Hành động CRM:</strong> Thẻ thông tin khách hàng &amp; khung giờ đặt đã được lưu tự động cho đội ngũ của bạn.";
+      });
+    })();
+  </script>
+</body>
+</html>
