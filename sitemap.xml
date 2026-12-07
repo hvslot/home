@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- 1. HVSlot Homepage (English) -->
+  <url>
+    <loc>https://hvslot.henryvoselects.com/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 2. HVSlot Homepage (Vietnamese) -->
+  <url>
+    <loc>https://hvslot.henryvoselects.com/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 3. Pricing & Plans (English) -->
+  <url>
+    <loc>https://hvslot.henryvoselects.com/hvslot-pricing-and-plans.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/hvslot-pricing-and-plans.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/hvslot-pricing-and-plans.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/hvslot-pricing-and-plans.html" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 4. Pricing & Plans (Vietnamese) -->
+  <url>
+    <loc>https://hvslot.henryvoselects.com/vi/hvslot-pricing-and-plans.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/hvslot-pricing-and-plans.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/hvslot-pricing-and-plans.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/hvslot-pricing-and-plans.html" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 5. Setup Inquiries Portal (English) -->
+  <url>
+    <loc>https://hvslot.henryvoselects.com/inquiries.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/inquiries.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/inquiries.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/inquiries.html" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 6. Setup Inquiries Portal (Vietnamese) -->
+  <url>
+    <loc>https://hvslot.henryvoselects.com/vi/inquiries.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.henryvoselects.com/inquiries.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.henryvoselects.com/inquiries.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.henryvoselects.com/vi/inquiries.html" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>
