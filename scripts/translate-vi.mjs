@@ -7,6 +7,8 @@ if (!GEMINI_API_KEY) {
   process.exit(1);
 }
 
+const BASE_URL = "https://hvslot.henryvoselects.com";
+
 // Collect all root English .html files passed via CLI (or scan all root .html files if "--all" is passed)
 let inputArgs = process.argv.slice(2);
 if (inputArgs.includes("--all")) {
@@ -31,13 +33,13 @@ if (files.length === 0) {
 function buildSystemPrompt(sourceFile) {
   const englishUrl =
     sourceFile === "index.html"
-      ? "https://hvslot.github.io/home/"
-      : `https://hvslot.github.io/home/${sourceFile}`;
+      ? `${BASE_URL}/`
+      : `${BASE_URL}/${sourceFile}`;
 
   const vietnameseUrl =
     sourceFile === "index.html"
-      ? "https://hvslot.github.io/home/vi/"
-      : `https://hvslot.github.io/home/vi/${sourceFile}`;
+      ? `${BASE_URL}/vi/`
+      : `${BASE_URL}/vi/${sourceFile}`;
 
   return `
 You are an expert Vietnamese SaaS, hospitality, and business-operations translator for HenryVoSelects (HVSlot).
@@ -46,7 +48,7 @@ Translate the provided English HTML document into formal, clear, academic-grade 
 STRICT RULES:
 1. Preserve ALL HTML tags, CSS styles, classes, IDs, attributes, and JavaScript logic untouched.
 2. Translate ONLY user-facing visible text, <title>, meta description/keywords/og tags, form placeholders, aria-label attributes, and user-facing strings inside inline <script> (such as WhatsApp pre-filled messages and confirmation labels).
-3. Keep brand and product names in English: "HVSlot", "HVS0005", "HenryVoSelects", "WhatsApp", "Zalo", "CRM", "SaaS", "Subdomain", "Custom Domain", "Combo 1", "Combo 2", "Combo 3", "Combo 4", and all USD prices ($110, $330, $440, $490, $550, $11, $25).
+3. Keep brand and product names in English: "HVSlot", "HVS0005", "HenryVoSelects", "WhatsApp", "Zalo", "CRM", "SaaS", "Subdomain", "Custom Domain", "Combo 1", "Combo 2", "Combo 3", "Combo 4", and all USD prices ($110, $220, $330, $440, $490, $550, $11, $25).
 4. Use accurate Vietnamese business & technical terminology:
    - "Online Booking Page" -> "Trang Đặt Lịch Trực Tuyến"
    - "Book Online, Pay on Arrival" -> "Đặt Lịch Online, Thanh Toán Khi Đến"
@@ -57,11 +59,14 @@ STRICT RULES:
 5. Update language metadata:
    - Change <html lang="en"> to <html lang="vi">.
    - Update <link rel="canonical" href="..."> to "${vietnameseUrl}".
-6. Update Main Menu & Internal Navigation Links for the Vietnamese version:
+   - Update <meta property="og:url" content="..."> to "${vietnameseUrl}".
+6. Update Main Menu & Internal Navigation Links for the Vietnamese version on ${BASE_URL}:
    - Change the language switcher link from "🇻🇳 Tiếng Việt" (pointing to /vi/...) into "🇬🇧 English" pointing to "${englishUrl}".
-   - Change href="https://hvslot.github.io/home/" to href="https://hvslot.github.io/home/vi/" (and translate label to "Trang Chủ HVSlot").
-   - Change href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" to href="https://hvslot.github.io/home/vi/hvslot-pricing-and-plans.html" (and translate label to "Bảng Giá & Gói Dịch Vụ").
-   - Change href="https://hvslot.github.io/home/inquiries.html" to href="https://hvslot.github.io/home/vi/inquiries.html" (and translate label to "Gửi Yêu Cầu").
+   - Change href="${BASE_URL}/" to href="${BASE_URL}/vi/" (and translate label to "Trang Chủ").
+   - Change href="${BASE_URL}/demos.html" to href="${BASE_URL}/vi/demos.html" (and translate label to "Giao Diện Mẫu").
+   - Change href="${BASE_URL}/features.html" to href="${BASE_URL}/vi/features.html" (and translate label to "Tính Năng & CRM").
+   - Change href="${BASE_URL}/hvslot-pricing-and-plans.html" to href="${BASE_URL}/vi/hvslot-pricing-and-plans.html" (and translate label to "Bảng Giá & Combo").
+   - Change href="${BASE_URL}/inquiries.html" to href="${BASE_URL}/vi/inquiries.html" (and translate label to "Gửi Yêu Cầu").
    - Change href="https://www.henryvoselects.com/hvslot" to href="https://www.henryvoselects.com/vi/dich-vu-cai-dat-trang-dat-lich-hvslot-hvs0005" (and translate label to "Giới Thiệu Chi Tiết").
    - Change href="https://hvslot.github.io/henryvoselects/?type=booking" to href="https://hvslot.github.io/henryvoselects/vi/?type=booking".
 7. Return ONLY raw, valid HTML with no markdown fences or extra commentary.
