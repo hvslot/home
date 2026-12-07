@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVSlot Features &amp; CRM Integration | Zero-Deposit Booking SaaS — HenryVoSelects</title>
+  <meta name="description" content="Explore HVSlot features: zero-deposit online booking, 0% commission, academic translations, and automatic CRM contact syncing for small teams under 10 users." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hvslot.github.io/home/features.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.github.io/home/features.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.github.io/home/vi/features.html" />
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E4B41E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E5E2DC;
+      --text: #2B241E;
+      --green: #1E7E48;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    .site-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .header-links { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--espresso);
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .pill-link:hover, .pill-link.active { border-color: var(--gold); background: var(--gold-light); color: var(--espresso-dark); }
+    .pill-lang { background: var(--gold-light); border-color: var(--gold-border); color: var(--espresso-dark); font-weight: 700; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 36px 0 26px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.4rem); font-weight: 800; color: var(--espresso-dark); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero p { max-width: 720px; margin: 0 auto 18px; font-size: 1rem; color: var(--slate); }
+
+    /* Feature Grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 36px; }
+    .feat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .feat-card h2 { font-size: 1.12rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 8px; }
+    .feat-card p { font-size: 0.9rem; color: var(--slate); }
+
+    /* Comparison Table */
+    .section-head { margin-bottom: 16px; }
+    .section-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
+    .section-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--espresso-dark); }
+
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.88rem; }
+    th { background: var(--espresso); color: var(--white); text-align: left; padding: 13px 16px; font-weight: 700; }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .col-hv { background: #FFFDF7; font-weight: 700; color: var(--espresso-dark); }
+
+    /* CRM Box */
+    .crm-box {
+      background: var(--white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+    .crm-box h2 { font-size: 1.3rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 8px; }
+    .crm-box p { font-size: 0.92rem; color: var(--slate); margin-bottom: 16px; }
+    .crm-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .crm-step {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .crm-step strong { display: block; color: var(--espresso-dark); font-size: 0.92rem; margin-bottom: 4px; }
+    .crm-step span { font-size: 0.83rem; color: var(--slate); }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--espresso-dark);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      border: 1px solid var(--gold);
+    }
+    .cta-banner h2 { font-size: 1.38rem; font-weight: 800; margin-bottom: 8px; }
+    .cta-banner p { font-size: 0.92rem; color: #E6DFD5; max-width: 640px; margin: 0 auto 18px; }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); border: 1px solid var(--gold-border); }
+
+    footer { text-align: center; padding: 12px 0 32px; font-size: 0.82rem; color: var(--slate); }
+    footer a { color: var(--espresso); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 780px) {
+      .feat-grid, .crm-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.github.io/home/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="26" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="23" y="26" fill="#C89D44" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="6" rx="3" fill="#F4C430"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span> <small style="font-size:0.75rem;color:#6E737B;font-weight:700;">HVS0005</small></div>
+          <div class="brand-sub">Features &amp; CRM &bull; By HenryVoSelects</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Main Menu">
+        <a href="https://hvslot.github.io/home/" class="pill-link">Home</a>
+        <a href="https://hvslot.github.io/home/demos.html" class="pill-link">Live Demos</a>
+        <a href="https://hvslot.github.io/home/features.html" class="pill-link active">Features &amp; CRM</a>
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="pill-link">Pricing &amp; Plans</a>
+        <a href="https://hvslot.github.io/home/inquiries.html" class="pill-link">Inquiries</a>
+        <a href="https://hvslot.github.io/home/vi/features.html" class="pill-link pill-lang">🇻🇳 Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Built for Daily Operations &bull; Zero Technical Headaches</div>
+      <h1>HVSlot Features &amp; CRM Syncing</h1>
+      <p>
+        Everything small and growing teams need to capture online bookings 24/7, serve both Vietnamese and international guests, and organize customer contacts without losing revenue to commissions.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 4 Core Feature Cards -->
+    <section class="feat-grid">
+      <div class="feat-card">
+        <h2>1. Zero-Deposit Online Reservations</h2>
+        <p>Customers hesitate to enter credit card details on unfamiliar links. HVSlot lets guests lock in their time slot or pre-order in 30 seconds and pay cash, card, or bank transfer upon arrival.</p>
+      </div>
+      <div class="feat-card">
+        <h2>2. 0% Commission — Keep 100% Revenue</h2>
+        <p>Unlike third-party marketplaces that take 15%–30% per booking, HVSlot is your own direct booking portal. Every reservation and every dollar belongs 100% to your business.</p>
+      </div>
+      <div class="feat-card">
+        <h2>3. Academic &amp; Industry Translations</h2>
+        <p>Serve local Vietnamese guests and international visitors (English, Korean, Japanese) with accurate industry terminology—never awkward machine-translated service menus.</p>
+      </div>
+      <div class="feat-card">
+        <h2>4. Pre-Launch Testing &amp; Human Support</h2>
+        <p>Before your page goes public, Henry Vo tests every time slot, language toggle, and notification alert directly with you via WhatsApp, Zalo, or Email.</p>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section>
+      <div class="section-head">
+        <div class="section-kicker">Why Switch to HVSlot</div>
+        <h2>HVSlot vs. Manual Chat DMs vs. Commission Apps</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature / Criterion</th>
+              <th class="col-hv">HVSlot Booking Portal</th>
+              <th>Manual Zalo / FB Inbox</th>
+              <th>Booking Marketplaces / OTAs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Commission Per Booking</strong></td>
+              <td class="col-hv">0% (Keep 100%)</td>
+              <td>0% (Manual effort)</td>
+              <td>15% – 30% per booking</td>
+            </tr>
+            <tr>
+              <td><strong>24/7 Instant Time-Slot Capture</strong></td>
+              <td class="col-hv">&#10003; Automated 24/7</td>
+              <td>Slow replies lose guests</td>
+              <td>&#10003; Automated</td>
+            </tr>
+            <tr>
+              <td><strong>Guest Payment Friction</strong></td>
+              <td class="col-hv">Zero deposit / Pay on arrival</td>
+              <td>Manual bank transfer checks</td>
+              <td>Credit card required upfront</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Data Ownership</strong></td>
+              <td class="col-hv">100% Yours + CRM Sync</td>
+              <td>Scattered in chat history</td>
+              <td>Controlled by platform</td>
+            </tr>
+            <tr>
+              <td><strong>Ongoing Cost Flexibility</strong></td>
+              <td class="col-hv">$11/mo OR $25 per edit</td>
+              <td>Staff hours</td>
+              <td>High recurring fees</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRM Integration Section -->
+    <section class="crm-box">
+      <h2>How Booking-to-CRM Syncing Works (Teams Under 10 Users)</h2>
+      <p>Available as a $330 add-on or bundled inside our <strong>2027 Combo Packages (from $440)</strong>, HVSlot connects your booking page directly to a clean CRM workspace so your front desk never misses a repeat customer.</p>
+      <div class="crm-steps">
+        <div class="crm-step">
+          <strong>1. Guest Submits Booking</strong>
+          <span>Customer selects service, date, time slot, and enters phone/WhatsApp/Zalo details.</span>
+        </div>
+        <div class="crm-step">
+          <strong>2. Auto-Create CRM Contact</strong>
+          <span>HVSlot automatically creates or updates the customer's profile and logs the appointment.</span>
+        </div>
+        <div class="crm-step">
+          <strong>3. Easy Team Follow-Up</strong>
+          <span>Up to 10 team members can view daily schedules, past visits, and special guest notes in one place.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-banner">
+      <h2>Ready to Launch Your Own Booking Link in 5–10 Working Days?</h2>
+      <p>Choose a standalone booking page from $110 or a complete Booking + CRM Combo Pack from $440.</p>
+      <div class="cta-actions">
+        <a href="https://hvslot.github.io/home/inquiries.html" class="btn btn-primary">Start Your Setup Inquiry &rarr;</a>
+        <a href="https://hvslot.github.io/home/hvslot-pricing-and-plans.html" class="btn btn-secondary">Compare 2027 Plans</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026–2027 <strong>HVSlot</strong> by <a href="https://www.henryvoselects.com" target="_top">HenryVoSelects</a> &bull; Da Nang, Vietnam &bull;
+      <a href="https://hvslot.github.io/home/vi/features.html">Tiếng Việt</a>
+    </div>
+  </footer>
+
+</body>
+</html>
