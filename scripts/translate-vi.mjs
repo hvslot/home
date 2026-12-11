@@ -1,120 +1,79 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
-const SITE_ORIGIN = "https://hvslot.com";
-const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-
-const ROOT_DIR = process.cwd();
-const VI_DIR = path.join(ROOT_DIR, "vi");
-
-const PAGE_MAP = {
-  "index.html": {
-    enUrl: `${SITE_ORIGIN}/`, viUrl: `${SITE_ORIGIN}/vi/`,
-  },
-  "hvslot-pricing-and-plans.html": {
-    enUrl: `${SITE_ORIGIN}/hvslot-pricing-and-plans.html`, viUrl: `${SITE_ORIGIN}/vi/hvslot-pricing-and-plans.html`,
-  },
-  "inquiries.html": {
-    enUrl: `${SITE_ORIGIN}/inquiries.html`, viUrl: `${SITE_ORIGIN}/vi/inquiries.html`,
-  },
-  "demos.html": {
-    enUrl: `${SITE_ORIGIN}/demos.html`, viUrl: `${SITE_ORIGIN}/vi/demos.html`,
-  },
-  "features.html": {
-    enUrl: `${SITE_ORIGIN}/features.html`, viUrl: `${SITE_ORIGIN}/vi/features.html`,
-  },
-};
-
-function getTargetFiles(args) {
-  if (args.includes("--all")) {
-    return fs
-      .readdirSync(ROOT_DIR)
-      .filter((f) => f.endsWith(".html") && f !== "vi.html");
-  }
-  return args
-    .filter((f) => f.endsWith(".html") && !f.startsWith("vi/") && f !== "vi.html")
-    .map((f) => path.basename(f));
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+if (!GEMINI_API_KEY) {
+  console.error("Missing GEMINI_API_KEY environment variable.");
+  process.exit(1);
 }
 
-async function translateHtmlToVietnamese(htmlContent, fileName) {
-  if (!API_KEY) {
-    throw new Error("Missing GEMINI_API_KEY environment variable.");
-  }
+const DOMAIN = "https://hvslot.com";
+const args = process.argv.slice(2);
+const rootFiles = args.includes("--all")
+  ? fs.readdirSync(".").filter((f) => f.endsWith(".html") && f !== "vi.html")
+  : args.filter((f) => f.endsWith(".html") && !f.startsWith("vi/") && f !== "vi.html");
 
-  const pageMeta = PAGE_MAP[fileName] || {
-    enUrl: `${SITE_ORIGIN}/${fileName}`,
-    viUrl: `${SITE_ORIGIN}/vi/${fileName}`,
-  };
+if (!rootFiles.length) {
+  console.log("No English HTML files to translate.");
+  process.exit(0);
+}
 
-  const prompt = `Translate the visible English text of this HTML page (${fileName}) into natural, accurate, industry-appropriate Vietnamese for local business owners in Vietnam (e.g., zero-deposit booking -> đặt lịch không cần đặt cọc online, 0% booking commission -> 0% hoa hồng trên mỗi lượt đặt, CRM syncing -> đồng bộ dữ liệu khách hàng tự động về CRM).
+async function translateHtml(fileName, htmlContent) {
+  const enUrl = fileName === "index.html" ? `${DOMAIN}/` : `${DOMAIN}/${fileName}`;
+  const viUrl = fileName === "index.html" ? `${DOMAIN}/vi/` : `${DOMAIN}/vi/${fileName}`;
 
-Strict rules:
-1. Return ONLY valid HTML (no markdown code fences like \`\`\`html).
-2. Preserve all HTML structure, CSS styles, inline scripts, SVG graphics, data attributes, and form logic.
-3. Set <html lang="vi">.
-4. Update <link rel="canonical" href="..."> and <meta property="og:url" content="..."> to "${pageMeta.viUrl}".
-5. Ensure hreflang tags exist and point cleanly to:
-   - hreflang="x-default" -> "${pageMeta.enUrl}"
-   - hreflang="en" -> "${pageMeta.enUrl}"
-   - hreflang="vi" -> "${pageMeta.viUrl}"
-6. Flip navigation and language switcher links between ${SITE_ORIGIN}/... and ${SITE_ORIGIN}/vi/... where appropriate, and flip the language toggle label so Vietnamese visitors can switch back to English (${pageMeta.enUrl}).
+  const prompt = `Translate this complete HTML page from English to natural, professional Vietnamese for business owners in Vietnam (SaaS & online booking terminology: "Your Own Simple Online Booking Page" -> "Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn", "book online, pay on arrival" -> "đặt lịch trực tuyến, thanh toán khi đến nơi", "0% booking commission" -> "0% hoa hồng trên mỗi lượt đặt", "CRM contact syncing" -> "đồng bộ dữ liệu khách hàng về CRM").
 
-HTML to translate:
+CRITICAL TECHNICAL RULES — FOLLOW EXACTLY:
+1. Keep all HTML structure, CSS, SVG, JavaScript logic, WhatsApp (+84 899 945 679), and Email (sales@henryvoselects.com) intact.
+2. Set <html lang="vi">.
+3. Set <link rel="canonical" href="${viUrl}" />.
+4. Keep <link rel="alternate" hreflang="x-default" href="${enUrl}" /> and <link rel="alternate" hreflang="en" href="${enUrl}" /> and <link rel="alternate" hreflang="vi" href="${viUrl}" />.
+5. Update <meta property="og:url" content="${viUrl}" />.
+6. Update the navigation and footer links to their Vietnamese equivalents on ${DOMAIN}:
+   - Change href="${DOMAIN}/" to href="${DOMAIN}/vi/" (label: "Trang Chủ HVSlot")
+   - Change href="${DOMAIN}/hvslot-pricing-and-plans.html" to href="${DOMAIN}/vi/hvslot-pricing-and-plans.html" (label: "Bảng Giá & Gói Dịch Vụ")
+   - Change href="${DOMAIN}/inquiries.html" to href="${DOMAIN}/vi/inquiries.html" (label: "Gửi Yêu Cầu")
+   - Change href="https://www.henryvoselects.com/hvslot" to href="https://www.henryvoselects.com/vi/hvslot" (label: "Tổng Quan Dịch Vụ")
+   - Change the language switcher button href="${viUrl}" ("🇻🇳 Tiếng Việt") back to href="${enUrl}" with label "🇬🇧 English".
+7. Return ONLY raw valid HTML with no markdown code fences.
+
+HTML TO TRANSLATE:
 ${htmlContent}`;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(API_KEY)}`;
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-    }),
-  });
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    }
+  );
 
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API error (${res.status}): ${errText}`);
+    throw new Error(`Gemini API error (${res.status}): ${await res.text()}`);
   }
 
   const data = await res.json();
-  let output =
-    data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-
-  // Strip accidental markdown code fences if returned
-  output = output.replace(/^```html\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+  let output = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  output = output.replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
   return output;
 }
 
-async function main() {
-  const targetFiles = getTargetFiles(process.argv.slice(2));
-  if (targetFiles.length === 0) {
-    console.log("No English HTML files to translate.");
-    return;
-  }
+fs.mkdirSync("vi", { recursive: true });
 
-  fs.mkdirSync(VI_DIR, { recursive: true });
+for (const file of rootFiles) {
+  console.log(`Translating ${file} -> vi/${file} ...`);
+  const sourceHtml = fs.readFileSync(file, "utf8");
+  const translatedHtml = await translateHtml(file, sourceHtml);
 
-  for (const fileName of targetFiles) {
-    const fullPath = path.join(ROOT_DIR, fileName);
-    if (!fs.existsSync(fullPath)) continue;
-
-    console.log(`Translating ${fileName} -> vi/${fileName}...`);
-    const sourceHtml = fs.readFileSync(fullPath, "utf8");
-    const viHtml = await translateHtmlToVietnamese(sourceHtml, fileName);
-
-    const outViFile = path.join(VI_DIR, fileName);
-    fs.writeFileSync(outViFile, viHtml, "utf8");
-    console.log(`Wrote vi/${fileName}`);
-
-    if (fileName === "index.html") {
-      fs.writeFileSync(path.join(ROOT_DIR, "vi.html"), viHtml, "utf8");
-      console.log("Synced vi.html");
-    }
+  fs.writeFileSync(path.join("vi", file), translatedHtml, "utf8");
+  if (file === "index.html") {
+    fs.writeFileSync("vi.html", translatedHtml, "utf8");
+    console.log("Synced root vi.html");
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+console.log("All Vietnamese pages generated for https://hvslot.com/");
