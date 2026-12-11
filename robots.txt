@@ -3,4 +3,4 @@ Allow: /
 Disallow: /scripts/
 Disallow: /.github/
 
-Sitemap: https://hvslot.henryvoselects.com/sitemap.xml
+Sitemap: https://hvslot.com/sitemap.xml
