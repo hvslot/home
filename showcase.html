@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVSlot Storefront Showcase — Preview &lt;brand&gt;.hvslot.com Booking Pages</title>
+  <meta name="description" content="Test interactive <brand>.hvslot.com booking and pre-order storefront templates for spas, restaurants, clinics, tours, and local retail shops. 0% booking commission." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Canonical & Bilingual Hreflang (with x-default) -->
+  <link rel="canonical" href="https://hvslot.com/showcase.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hvslot.com/showcase.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.com/showcase.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/showcase.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HVSlot Storefront Showcase — Interactive &lt;brand&gt;.hvslot.com Demos" />
+  <meta property="og:description" content="Experience how your customers book appointments, pre-order products, and chat live on <brand>.hvslot.com." />
+  <meta property="og:url" content="https://hvslot.com/showcase.html" />
+  <meta property="og:site_name" content="HVSlot — Your Own Simple Online Booking Page" />
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E3B31E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E6E2DA;
+      --text: #2B241E;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Global Header */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--espresso-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-title span { color: var(--gold); }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+    }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--espresso);
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      transition: 0.2s ease;
+    }
+    .pill-link:hover, .pill-link.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--espresso-dark);
+    }
+    .pill-signin {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--white);
+      font-weight: 700;
+    }
+    .pill-signin:hover {
+      background: var(--espresso-dark);
+      border-color: var(--espresso-dark);
+      color: var(--white);
+    }
+    .pill-lang {
+      background: #FFFDF8;
+      border-color: var(--gold-border);
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 42px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      color: var(--espresso-dark);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      max-width: 840px;
+    }
+    .hero p {
+      font-size: 1.04rem;
+      color: var(--slate);
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+    .hero code {
+      background: var(--gold-light);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--espresso-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
+    .btn-outline { background: var(--white); color: var(--espresso-dark); border: 1.5px solid var(--gold-border); }
+    .btn-outline:hover { background: var(--gold-light); }
+
+    /* Interactive Showcase Simulator */
+    .section { padding: 44px 0; }
+    .section-alt {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--espresso-dark);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.96rem;
+      color: var(--slate);
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .demo-tab {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--espresso-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .demo-tab.active, .demo-tab:hover {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--yellow);
+    }
+    .demo-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .phone-frame {
+      background: var(--white);
+      border: 2px solid var(--espresso);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(46, 31, 20, 0.14);
+    }
+    .phone-browser-bar {
+      background: var(--espresso-dark);
+      color: var(--white);
+      padding: 10px 16px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phone-url {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--yellow);
+      font-weight: 700;
+      font-family: monospace;
+      font-size: 0.76rem;
+    }
+    .phone-body { padding: 20px; }
+    .promo-banner {
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--espresso-dark);
+      margin-bottom: 14px;
+    }
+    .demo-brand-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-brand-head h3 { font-size: 1.12rem; color: var(--espresso-dark); }
+    .demo-brand-head span { font-size: 0.8rem; color: var(--slate); display: block; }
+    .demo-badge {
+      background: var(--espresso);
+      color: var(--yellow);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .demo-item-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .demo-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .demo-item.selected {
+      border-color: var(--gold);
+      background: #FFFDF8;
+    }
+    .demo-item-title { font-weight: 700; font-size: 0.88rem; color: var(--espresso-dark); }
+    .demo-item-meta { font-size: 0.76rem; color: var(--slate); }
+    .demo-item-price { font-weight: 800; font-size: 0.86rem; color: var(--espresso); text-align: right; }
+    .demo-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .slot-chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--white);
+    }
+    .slot-chip.active {
+      background: var(--espresso);
+      color: var(--yellow);
+      border-color: var(--espresso);
+    }
+    .demo-confirm-msg {
+      display: none;
+      margin-top: 12px;
+      background: #EEF8F0;
+      border: 1px solid #8CC69B;
+      color: #1D5B2C;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Right Panel Details */
+    .info-panel {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .info-panel h3 { font-size: 1.2rem; color: var(--espresso-dark); margin-bottom: 10px; }
+    .info-panel p { font-size: 0.93rem; color: var(--slate); margin-bottom: 14px; }
+    .info-panel ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .info-panel li { font-size: 0.92rem; color: var(--text); }
+
+    /* Subdomain vs Custom Domain Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-highlight { border-color: var(--gold); background: #FFFDF8; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--espresso);
+      background: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.14rem; color: var(--espresso-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--slate); margin-bottom: 16px; }
+    .card code {
+      background: var(--gold-light);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      color: var(--espresso-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--espresso-dark);
+      color: #D8CFC4;
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .demo-stage, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.com/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="24" y="27" fill="#F4C430" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="5" rx="2.5" fill="#C89D44"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span></div>
+          <div class="brand-sub">Your Own Simple Online Booking Page</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Main Menu">
+        <a href="https://hvslot.com/" class="pill-link">Home</a>
+        <a href="https://hvslot.com/about.html" class="pill-link">About</a>
+        <a href="https://hvslot.com/showcase.html" class="pill-link active">Showcase</a>
+        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="pill-link">Pricing</a>
+        <a href="https://hvslot.com/inquiries.html" class="pill-link">Inquiries</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Sign In</a>
+        <a href="https://hvslot.com/vi/showcase.html" class="pill-link pill-lang">🇻🇳 Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Interactive Storefront Showcase</div>
+      <h1>See How Guests Book &amp; Pre-Order on <code>&lt;brand&gt;.hvslot.com</code></h1>
+      <p>
+        Every HVSlot storefront is built for speed on mobile phones. Switch between four industry templates below to test how customers select services or pre-order items, pick a time window, and confirm with <strong>zero deposit</strong> and <strong>0% booking commission</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Storefront Preview -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Interactive <code>&lt;brand&gt;.hvslot.com</code> Storefront Preview</h2>
+      <p class="section-sub">Tap an industry template to preview the customer experience, then click any service and time slot inside the mobile preview.</p>
+
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab active" data-preset="spa">Spa &amp; Wellness</button>
+        <button type="button" class="demo-tab" data-preset="restaurant">Restaurant &amp; Pre-Order</button>
+        <button type="button" class="demo-tab" data-preset="clinic">Clinic &amp; Dental</button>
+        <button type="button" class="demo-tab" data-preset="tour">Tours &amp; Transfers</button>
+      </div>
+
+      <div class="demo-stage">
+        <!-- Mobile Frame -->
+        <div class="phone-frame">
+          <div class="phone-browser-bar">
+            <span>&#128274; HTTPS</span>
+            <span class="phone-url" id="demo-url">rosiespa.hvslot.com</span>
+            <span>EN / VI</span>
+          </div>
+          <div class="phone-body">
+            <div class="promo-banner" id="demo-promo">&#128204; Pinned Offer: 15% Off Morning Herbal Spa Treatments Before 1:00 PM</div>
+            <div class="demo-brand-head">
+              <div>
+                <h3 id="demo-title">Rosie Wellness Spa</h3>
+                <span id="demo-sub">An Thuong, Da Nang &bull; Pay on Arrival</span>
+              </div>
+              <div class="demo-badge" id="demo-action-badge">Appointments</div>
+            </div>
+
+            <div class="demo-item-list" id="demo-items"></div>
+
+            <div style="font-size:0.78rem;font-weight:700;color:#2E1F14;margin-bottom:6px;">Select Preferred Time Window:</div>
+            <div class="demo-slots" id="demo-slots"></div>
+
+            <button type="button" id="demo-submit" class="btn btn-primary" style="width:100%;font-size:0.86rem;">
+              Confirm Zero-Deposit Booking &rarr;
+            </button>
+            <div class="demo-confirm-msg" id="demo-confirm"></div>
+          </div>
+        </div>
+
+        <!-- Workspace Sync Explanation -->
+        <div class="info-panel">
+          <h3 id="panel-heading">What Happens Behind the Scenes in <code>app.hvslot.com</code></h3>
+          <p id="panel-desc">
+            When a guest taps confirm on your public storefront, no credit card is charged. Instead, the reservation lands immediately in your merchant workspace:
+          </p>
+          <ul id="panel-bullets">
+            <li><strong>Instant Workspace Entry:</strong> Appears in <em>Bookings &amp; Pre-Orders</em> with status <code>Pending</code>, ready for staff to confirm and assign a therapist or room.</li>
+            <li><strong>Live Guest Chat &amp; AI Concierge:</strong> Guests can ask questions right on the page; AI answers instantly and pauses automatically as soon as your staff replies.</li>
+            <li><strong>Built-In CRM Record:</strong> Guest contact details sync into <em>Customers &amp; Follow-Ups</em> for VIP tagging, WhatsApp reminders, or CSV/Google Sheets export.</li>
+            <li><strong>Dual-Currency Display:</strong> Prices display clearly in both <code>VND</code> and <code>USD</code> for local guests and international travelers.</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="btn btn-primary">Sign Up Your Brand Slug &rarr;</a>
+            <a href="https://hvslot.com/inquiries.html" class="btn btn-secondary">Request Custom Build</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subdomain vs Custom Domain -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Choose How Your Storefront Is Published</h2>
+      <p class="section-sub">Start immediately on an HVSlot subdomain or map your storefront to your own brand domain.</p>
+
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <div>
+            <span class="card-tag">Fastest Launch &bull; From $110</span>
+            <h3>HVSlot Branded Subdomain (<code>yourbrand.hvslot.com</code>)</h3>
+            <p>
+              Ideal for launching in 5–7 working days with zero domain registrar overhead. Includes SSL security, mobile storefront, AI live guest chat, and full access to <code>app.hvslot.com</code>.
+            </p>
+          </div>
+          <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-primary">See Subdomain Plan ($110) &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Full Brand Domain &bull; From $220</span>
+            <h3>Custom Domain Storefront (<code>yourbrand.com</code>)</h3>
+            <p>
+              Connect your existing domain name directly to your HVSlot storefront while still managing every appointment, pre-order, promo, and customer follow-up inside <code>app.hvslot.com</code>.
+            </p>
+          </div>
+          <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-outline">See Custom Domain Plan ($220) &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Sign Up</a>
+        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html">Owners’ Guide</a>
+        <a href="https://hvslot.com/service-terms.html">Service Terms</a>
+        <a href="https://hvslot.com/privacy-policy.html">Privacy Policy</a>
+        <a href="https://hvslot.com/acceptable-use-policy.html">Acceptable Use Policy</a>
+        <a href="https://hvslot.com/cookie-policy.html">Cookie Policy</a>
+        <a href="https://hvslot.com/refund-billing-policy.html">Refund &amp; Billing Policy</a>
+        <a href="https://hvslot.com/data-processing-policy.html">Data Processing &amp; Security</a>
+      </div>
+      <p><strong>HVSlot — Your Own Simple Online Booking Page</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Powering app.hvslot.com &amp; &lt;brand&gt;.hvslot.com &bull; Da Nang, Vietnam &bull; WhatsApp: +84 899 945 679 &bull; sales@henryvoselects.com</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const presets = {
+        spa: {
+          url: "rosiespa.hvslot.com",
+          promo: "Pinned Offer: 15% Off Morning Herbal Spa Treatments Before 1:00 PM",
+          title: "Rosie Wellness Spa",
+          sub: "An Thuong, Da Nang • Pay on Arrival",
+          badge: "Appointments",
+          items: [
+            { name: "90-Min Aromatherapy Body Massage", meta: "90 mins • Herbal tea included", price: "650,000 VND / $26" },
+            { name: "60-Min Vietnamese Herbal Hair Wash", meta: "60 mins • Scalp & neck acupressure", price: "350,000 VND / $14" },
+            { name: "Hot Stone Deep Tissue Therapy", meta: "75 mins • Private treatment room", price: "580,000 VND / $23" }
+          ],
+          slots: ["10:00 AM", "01:30 PM", "04:00 PM", "07:00 PM"]
+        },
+        restaurant: {
+          url: "sakuraramen.hvslot.com",
+          promo: "Pinned Offer: Reserve Table + Pre-Order Ramen Set for Priority Seating",
+          title: "Sakura Ramen & Kitchen",
+          sub: "Da Nang • Table Booking & Pre-Order",
+          badge: "Pre-Orders",
+          items: [
+            { name: "Signature Tonkotsu Ramen + Gyoza Set", meta: "Pre-order for dine-in or pickup", price: "195,000 VND / $8" },
+            { name: "Table Reservation (2–4 Guests)", meta: "Indoor AC or garden seating", price: "0 VND (Pay at Table)" },
+            { name: "Private Group Tasting Table (6–10 Guests)", meta: "Pre-order chef menu", price: "1,800,000 VND / $72" }
+          ],
+          slots: ["12:00 PM", "06:00 PM", "07:30 PM", "08:30 PM"]
+        },
+        clinic: {
+          url: "brightdental.hvslot.com",
+          promo: "Pinned Offer: Complimentary Digital Checkup With Whitening Appointment",
+          title: "BrightSmile Dental & Skin Clinic",
+          sub: "Hai Chau, Da Nang • Direct Appointments",
+          badge: "Appointments",
+          items: [
+            { name: "Laser Teeth Whitening Session", meta: "60 mins • English-speaking doctor", price: "2,200,000 VND / $88" },
+            { name: "Ultrasonic Scaling & Polishing", meta: "45 mins • Same-day slot", price: "500,000 VND / $20" },
+            { name: "1-on-1 Specialist Consultation", meta: "30 mins • In-clinic or WhatsApp", price: "250,000 VND / $10" }
+          ],
+          slots: ["09:00 AM", "11:00 AM", "02:30 PM", "04:30 PM"]
+        },
+        tour: {
+          url: "danangtransfer.hvslot.com",
+          promo: "Pinned Offer: Fixed-Rate Private Airport Pickup — Pay Driver Cash on Arrival",
+          title: "Da Nang – Hoi An Private Transfers",
+          sub: "24/7 Flight Tracking • Cash on Arrival",
+          badge: "Bookings & Inquiries",
+          items: [
+            { name: "Da Nang Airport to Hoi An Hotel (4-Seat Car)", meta: "Private SUV • Flight delay protection", price: "320,000 VND / $13" },
+            { name: "Ba Na Hills Full-Day Private Car + Driver", meta: "8 hours • Flexible departure", price: "1,100,000 VND / $44" },
+            { name: "Custom Multi-Day Central Vietnam Itinerary", meta: "Direct inquiry with route quote", price: "Custom Quote" }
+          ],
+          slots: ["08:00 AM", "11:30 AM", "03:00 PM", "09:15 PM"]
+        }
+      };
+
+      let currentKey = "spa";
+      let selectedItemIdx = 0;
+      let selectedSlotIdx = 0;
+
+      function renderDemo(key) {
+        currentKey = key;
+        selectedItemIdx = 0;
+        selectedSlotIdx = 0;
+        const data = presets[key];
+        document.getElementById("demo-url").textContent = data.url;
+        document.getElementById("demo-promo").textContent = data.promo;
+        document.getElementById("demo-title").textContent = data.title;
+        document.getElementById("demo-sub").textContent = data.sub;
+        document.getElementById("demo-action-badge").textContent = data.badge;
+        document.getElementById("demo-confirm").style.display = "none";
+
+        const itemsWrap = document.getElementById("demo-items");
+        itemsWrap.innerHTML = "";
+        data.items.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "demo-item" + (idx === selectedItemIdx ? " selected" : "");
+          div.innerHTML =
+            '<div><div class="demo-item-title">' + item.name + '</div><div class="demo-item-meta">' + item.meta + '</div></div>' +
+            '<div class="demo-item-price">' + item.price + '</div>';
+          div.addEventListener("click", function () {
+            selectedItemIdx = idx;
+            Array.from(itemsWrap.children).forEach((el, i) => el.classList.toggle("selected", i === idx));
+            document.getElementById("demo-confirm").style.display = "none";
+          });
+          itemsWrap.appendChild(div);
+        });
+
+        const slotsWrap = document.getElementById("demo-slots");
+        slotsWrap.innerHTML = "";
+        data.slots.forEach((slot, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-chip" + (idx === selectedSlotIdx ? " active" : "");
+          btn.textContent = slot;
+          btn.addEventListener("click", function () {
+            selectedSlotIdx = idx;
+            Array.from(slotsWrap.children).forEach((el, i) => el.classList.toggle("active", i === idx));
+            document.getElementById("demo-confirm").style.display = "none";
+          });
+          slotsWrap.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll(".demo-tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".demo-tab").forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+          renderDemo(this.getAttribute("data-preset"));
+        });
+      });
+
+      document.getElementById("demo-submit").addEventListener("click", function () {
+        const data = presets[currentKey];
+        const chosenItem = data.items[selectedItemIdx].name;
+        const chosenSlot = data.slots[selectedSlotIdx];
+        const box = document.getElementById("demo-confirm");
+        box.textContent =
+          "Demo Confirmed! \"" + chosenItem + "\" at " + chosenSlot +
+          " sent to " + data.title + " workspace (app.hvslot.com). Zero deposit charged.";
+        box.style.display = "block";
+      });
+
+      renderDemo("spa");
+    })();
+  </script>
+</body>
+</html>
