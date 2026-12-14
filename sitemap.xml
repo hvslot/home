@@ -241,5 +241,44 @@
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
+<!-- 13. FAQ & Owner Comparison (EN & VI) -->
+  <url>
+    <loc>https://hvslot.com/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/faq.html" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hvslot.com/vi/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.com/faq.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/faq.html" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 14. Knowledge: Google Maps, Zalo & Social Booking Playbook (EN & VI) -->
+  <url>
+    <loc>https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/knowledge/google-maps-zalo-booking-guide.html" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hvslot.com/vi/knowledge/google-maps-zalo-booking-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/knowledge/google-maps-zalo-booking-guide.html" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
 </urlset>
