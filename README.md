@@ -1,39 +1,59 @@
-# HVSlot (`HVS0005`) — Simple Online Booking Page & CRM SaaS
+# HVSlot — Your Own Simple Online Booking Page & Local Commerce SaaS
 
-**Managed by [HenryVoSelects](https://www.henryvoselects.com/hvslot)** • **Live Subdomain:** [https://hvslot.henryvoselects.com/](https://hvslot.henryvoselects.com/)
+**Official SaaS Portal:** [https://hvslot.com/](https://hvslot.com/) • **Merchant Workspace:** [https://app.hvslot.com/](https://app.hvslot.com/) • **Consultancy Showcase:** [Henry Vo Selects](https://www.henryvoselects.com/hvslot)
 
-HVSlot (`HVS0005`) is a lightweight, mobile-first online booking and pre-order web portal built for spas, salons, restaurants, clinics, tour operators, and local or global service businesses[cite: 2, 10]. Guests reserve a time slot, table, or pre-order in 30 seconds with **zero deposit** and **pay upon arrival**, while business owners keep **100% of their revenue (0% booking commission)**[cite: 2, 10].
-
----
-
-## Live Pages & Bilingual Architecture (`EN` + `/vi/`)
-
-All pages are hosted via GitHub Pages and served over global SSL on Cloudflare at **`https://hvslot.henryvoselects.com/`**:
-
-| Page | English (Canonical / `x-default`) | Vietnamese (`/vi/`) | Google Sites Embed Target |
-| :--- | :--- | :--- | :--- |
-| **HVSlot Home & Overview** | `https://hvslot.henryvoselects.com/` | `https://hvslot.henryvoselects.com/vi/` | `henryvoselects.com/hvslot` |
-| **2027 Pricing & Plans** | `https://hvslot.henryvoselects.com/hvslot-pricing-and-plans.html` | `https://hvslot.henryvoselects.com/vi/hvslot-pricing-and-plans.html` | `henryvoselects.com/hvslot/pricing-and-plans` |
-| **Setup Inquiries Portal** | `https://hvslot.henryvoselects.com/inquiries.html` | `https://hvslot.henryvoselects.com/vi/inquiries.html` | `henryvoselects.com/hvslot/inquiries` |
+**HVSlot** is a B2B Direct Booking, Pre-Order & AI Customer Workspace SaaS built for spas, salons, restaurants, clinics, tour operators, and local or cross-border businesses. Guests reserve appointments or pre-order products online with **0% booking commission** and pay on arrival/delivery, while owners manage bookings, AI-assisted live guest chat, and CRM follow-ups from one unified workspace.
 
 ---
 
-## Repository Structure
+## Subdomain Ecosystem
+
+| Domain | Role in the HVSlot Platform |
+| :--- | :--- |
+| **`https://hvslot.com/`** | Official SaaS brand portal, storefront showcase, 2027 pricing, Owner's Guide docs, and brand onboarding (hosted from this repo on Cloudflare Pages). |
+| **`https://app.hvslot.com/`** | Merchant Workspace App where business owners and staff manage catalogs, bookings, pre-orders, AI live guest chat, CRM follow-ups, promos, and reviews. |
+| **`https://<brand>.hvslot.com/`** | Branded public booking and pre-order storefronts (e.g., `yourbrand.hvslot.com`), with optional upgrade to a custom domain. |
+
+---
+
+## Live Bilingual Pages (`EN` + `/vi/`)
+
+| Page | English (`x-default` / Canonical) | Vietnamese (`/vi/`) |
+| :--- | :--- | :--- |
+| **Platform Homepage** | `https://hvslot.com/` | `https://hvslot.com/vi/` |
+| **Platform & Workspace** | `https://hvslot.com/platform.html` | `https://hvslot.com/vi/platform.html` |
+| **Live Storefront Showcase** | `https://hvslot.com/showcase.html` | `https://hvslot.com/vi/showcase.html` |
+| **2027 Pricing & Plans** | `https://hvslot.com/hvslot-pricing-and-plans.html` | `https://hvslot.com/vi/hvslot-pricing-and-plans.html` |
+| **Official Owner's Guide** | `https://hvslot.com/knowledge/hvslot-app-owners-guide.html` | `https://hvslot.com/vi/knowledge/hvslot-app-owners-guide.html` |
+| **Brand Inquiries Portal** | `https://hvslot.com/inquiries.html` | `https://hvslot.com/vi/inquiries.html` |
+
+---
+
+## Repository Structure (`HVSlot/home`)
 
 ```text
-home/                                      # Publishes to [https://hvslot.henryvoselects.com/](https://hvslot.henryvoselects.com/)
+HVSlot/home/                               # Private Repo -> Cloudflare Pages ([https://hvslot.com/](https://hvslot.com/))
 ├── .github/
+│   ├── copilot-instructions.md            # Brand palette, subdomain & product guardrails
 │   └── workflows/
-│       └── auto-translate-vi.yml          # Auto-translates root EN .html files to /vi/
+│       └── auto-translate-vi.yml          # Auto-translates root & knowledge/ EN HTML files to /vi/
 ├── scripts/
-│   └── translate-vi.mjs                   # Bilingual translation & hreflang/link sync script
-├── index.html                             # Main English Homepage (Overview + Menu Cards + Quick Form)
-├── hvslot-pricing-and-plans.html          # 2027 Standalone & Combo Plans + Interactive Maintenance Toggle
-├── inquiries.html                         # Dedicated Client Onboarding & Quick-Fill Inquiry Portal
+│   └── translate-vi.mjs                   # Gemini API bilingual translation & hreflang sync script
+├── index.html                             # Platform Homepage
+├── platform.html                          # Storefront Actions, AI Live Chat & CRM Capabilities
+├── showcase.html                          # Interactive <brand>.hvslot.com Storefront Preview
+├── hvslot-pricing-and-plans.html          # 2027 Pricing, Combo Packs & Maintenance Toggle
+├── inquiries.html                         # Brand Request & Quick-Fill Onboarding Portal
+├── knowledge/
+│   └── hvslot-app-owners-guide.html       # Official Owner's Guide for app.hvslot.com
 ├── sitemap.xml                            # Bilingual XML Sitemap (x-default, en, vi)
-├── robots.txt                             # Search engine crawler & sitemap rules
-├── vi.html                                # Auto-synced legacy Vietnamese homepage redirect/copy
-└── vi/                                    # Auto-generated Vietnamese pages (do not edit manually)
+├── robots.txt                             # Crawler directives pointing to [https://hvslot.com/sitemap.xml](https://hvslot.com/sitemap.xml)
+├── vi.html                                # Auto-synced legacy Vietnamese homepage copy
+└── vi/                                    # Auto-generated Vietnamese mirror (do not edit manually)
     ├── index.html
+    ├── platform.html
+    ├── showcase.html
     ├── hvslot-pricing-and-plans.html
-    └── inquiries.html
+    ├── inquiries.html
+    └── knowledge/
+        └── hvslot-app-owners-guide.html
