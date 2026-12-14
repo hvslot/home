@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HVSlot (HVS0005) — Direct Booking, Pre-Order &amp; AI Customer Workspace SaaS</title>
+  <title>HVSlot — Direct Booking, Pre-Order &amp; AI Customer Workspace SaaS</title>
   <meta name="description" content="HVSlot is a B2B booking, pre-order, and AI customer workspace SaaS for local and cross-border businesses. Launch your <brand>.hvslot.com storefront, manage guests in app.hvslot.com, and pay 0% booking commission." />
   <meta name="robots" content="index, follow" />
 
@@ -15,7 +15,7 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="HVSlot (HVS0005) — Your Own Simple Online Booking Page &amp; Local Commerce SaaS" />
+  <meta property="og:title" content="HVSlot — Your Own Simple Online Booking Page &amp; Local Commerce SaaS" />
   <meta property="og:description" content="Turn local and global visitors into confirmed bookings and pre-orders with 0% commission. Powered by HVSlot (app.hvslot.com &amp; <brand>.hvslot.com)." />
   <meta property="og:url" content="https://hvslot.com/" />
   <meta property="og:site_name" content="HVSlot — Your Own Simple Online Booking Page" />
@@ -26,7 +26,6 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "HVSlot",
-    "alternateName": "HVS0005",
     "slogan": "Your Own Simple Online Booking Page",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
@@ -129,7 +128,7 @@
       font-weight: 600;
       color: var(--espresso);
       text-decoration: none;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--white);
@@ -140,32 +139,21 @@
       border-color: var(--gold);
       color: var(--espresso-dark);
     }
-    .pill-lang {
-      background: #FFFDF8;
-      border-color: var(--gold-border);
-      font-weight: 700;
-    }
-    .pill-login {
+    .pill-signin {
       background: var(--espresso);
       border-color: var(--espresso);
       color: var(--white);
       font-weight: 700;
     }
-    .pill-login:hover {
+    .pill-signin:hover {
       background: var(--espresso-dark);
       border-color: var(--espresso-dark);
       color: var(--white);
     }
-    .pill-signup {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: var(--espresso-dark);
-      font-weight: 800;
-    }
-    .pill-signup:hover {
-      background: var(--yellow-hover);
-      border-color: var(--yellow-hover);
-      color: var(--espresso-dark);
+    .pill-lang {
+      background: #FFFDF8;
+      border-color: var(--gold-border);
+      font-weight: 700;
     }
 
     /* Hero Section */
@@ -353,13 +341,20 @@
     footer {
       background: var(--espresso-dark);
       color: #D8CFC4;
-      padding: 34px 0;
+      padding: 36px 0;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     footer strong { color: var(--white); }
     footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
 
     @media (max-width: 900px) {
       .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
@@ -385,14 +380,12 @@
 
       <nav class="header-links" aria-label="Main Menu">
         <a href="https://hvslot.com/" class="pill-link active">Home</a>
-        <a href="https://hvslot.com/platform.html" class="pill-link">Platform</a>
+        <a href="https://hvslot.com/about.html" class="pill-link">About</a>
         <a href="https://hvslot.com/showcase.html" class="pill-link">Showcase</a>
-        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="pill-link">Pricing &amp; Plans</a>
-        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html" class="pill-link">Owner's Guide</a>
+        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="pill-link">Pricing</a>
         <a href="https://hvslot.com/inquiries.html" class="pill-link">Inquiries</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Sign In</a>
         <a href="https://hvslot.com/vi/" class="pill-link pill-lang">🇻🇳 Tiếng Việt</a>
-        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-login">Owner Login</a>
-        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signup">Sign Up</a>
       </nav>
     </div>
   </header>
@@ -400,15 +393,15 @@
   <!-- SaaS Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">Local Commerce &amp; Booking SaaS Platform &bull; HVS0005</div>
+      <div class="hero-badge">Local Commerce &amp; Booking SaaS Platform</div>
       <h1>Your Own Simple Online Booking Page — Powered by HVSlot SaaS</h1>
       <p>
         HVSlot gives local and cross-border businesses a branded storefront (<code>&lt;brand&gt;.hvslot.com</code>) and a unified merchant workspace (<code>app.hvslot.com</code>) to turn visitors into confirmed appointments, product pre-orders, and direct inquiries—with <strong>zero upfront deposit</strong> and <strong>0% booking commission</strong>.
       </p>
       <div class="hero-actions">
         <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="btn btn-primary">Sign Up Business Page (app.hvslot.com) &rarr;</a>
-        <a href="https://hvslot.com/platform.html" class="btn btn-secondary">Explore SaaS Platform</a>
-        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-outline">View 2027 Pricing &amp; Plans</a>
+        <a href="https://hvslot.com/about.html" class="btn btn-secondary">About HVSlot SaaS</a>
+        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-outline">View 2027 Pricing</a>
       </div>
       <div class="ecosystem-strip">
         <strong>One SaaS Architecture:</strong>
@@ -456,7 +449,7 @@
               Handle real-time guest questions with AI concierge assistance that automatically pauses whenever your staff replies, continue conversations on WhatsApp, and track Normal, VIP, or Urgent leads in your built-in CRM.
             </p>
           </div>
-          <a href="https://hvslot.com/platform.html" class="btn btn-secondary">See All Platform Tools &rarr;</a>
+          <a href="https://hvslot.com/about.html" class="btn btn-secondary">Learn About Platform Tools &rarr;</a>
         </div>
       </div>
 
@@ -480,7 +473,7 @@
           <div>
             <div class="step-num">1</div>
             <h3>Sign Up &amp; Request Your Brand Slug</h3>
-            <p>Click <strong>Sign Up</strong> to open <code>app.hvslot.com</code> using Google or your work email. Submit your business name, desired slug (<code>yourbrand.hvslot.com</code>), category, and WhatsApp number.</p>
+            <p>Open <code>app.hvslot.com</code> using Google or your work email. Submit your business name, desired slug (<code>yourbrand.hvslot.com</code>), category, and WhatsApp number.</p>
           </div>
         </div>
         <div class="card">
@@ -515,17 +508,17 @@
               Transparent setup packages starting from <strong>$110</strong> (Branded Subdomain <code>yourbrand.hvslot.com</code>), <strong>$220</strong> (Custom Domain), <strong>$330</strong> (CRM Contact Integration for teams under 10 users), and complete Combo Packs—with flexible <strong>$11/month</strong> management or <strong>$0/month + $25/edit</strong>.
             </p>
           </div>
-          <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-secondary">Open Pricing &amp; Plans &rarr;</a>
+          <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-secondary">View 2027 Pricing &rarr;</a>
         </div>
 
         <div class="card">
           <div>
-            <h3>Official App Owner's Guide (<code>app.hvslot.com</code>)</h3>
+            <h3>Official Owners’ Guide (<code>app.hvslot.com</code>)</h3>
             <p>
               Step-by-step documentation for store owners and staff covering catalog uploads, booking status workflows, AI live chat handoff, CRM follow-ups, promos, reviews, SEO/AI Search settings, and team role permissions.
             </p>
           </div>
-          <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html" class="btn btn-outline">Read Owner's Guide &rarr;</a>
+          <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html" class="btn btn-outline">Read Owners’ Guide &rarr;</a>
         </div>
       </div>
     </div>
@@ -581,17 +574,16 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="https://hvslot.com/">Home</a>
-        <a href="https://hvslot.com/platform.html">Platform</a>
-        <a href="https://hvslot.com/showcase.html">Showcase</a>
-        <a href="https://hvslot.com/hvslot-pricing-and-plans.html">Pricing &amp; Plans</a>
-        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html">Owner's Guide</a>
-        <a href="https://hvslot.com/inquiries.html">Inquiries</a>
-        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Sign Up / Owner Login</a>
-        <a href="https://www.henryvoselects.com/hvslot" target="_top">Consultancy Overview</a>
-        <a href="https://hvslot.com/vi/">🇻🇳 Tiếng Việt</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Sign Up</a>
+        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html">Owners’ Guide</a>
+        <a href="https://hvslot.com/service-terms.html">Service Terms</a>
+        <a href="https://hvslot.com/privacy-policy.html">Privacy Policy</a>
+        <a href="https://hvslot.com/acceptable-use-policy.html">Acceptable Use Policy</a>
+        <a href="https://hvslot.com/cookie-policy.html">Cookie Policy</a>
+        <a href="https://hvslot.com/refund-billing-policy.html">Refund &amp; Billing Policy</a>
+        <a href="https://hvslot.com/data-processing-policy.html">Data Processing &amp; Security</a>
       </div>
-      <p><strong>HVSlot (HVS0005) — Your Own Simple Online Booking Page</strong></p>
+      <p><strong>HVSlot — Your Own Simple Online Booking Page</strong></p>
       <p style="margin-top:4px;font-size:0.8rem;">Powering app.hvslot.com &amp; &lt;brand&gt;.hvslot.com &bull; Da Nang, Vietnam &bull; WhatsApp: +84 899 945 679 &bull; sales@henryvoselects.com</p>
     </div>
   </footer>
@@ -604,7 +596,7 @@
         const plan = document.getElementById("h-plan").value;
         const lang = document.getElementById("h-lang").value;
         const notes = document.getElementById("h-notes").value.trim() || "None";
-        const ref = "HVS-" + Math.floor(100000 + Math.random() * 900000);
+        const ref = "REQ-" + Math.floor(100000 + Math.random() * 900000);
         return (
           "HVSLOT SAAS SETUP INQUIRY [" + ref + "]\n" +
           "Source: https://hvslot.com/\n" +
