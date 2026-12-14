@@ -50,6 +50,8 @@ const PAGE_ROUTES = [
   { en: `${DOMAIN}/cookie-policy.html`, vi: `${DOMAIN}/vi/cookie-policy.html` },
   { en: `${DOMAIN}/refund-billing-policy.html`, vi: `${DOMAIN}/vi/refund-billing-policy.html` },
   { en: `${DOMAIN}/data-processing-policy.html`, vi: `${DOMAIN}/vi/data-processing-policy.html` }
+  { en: `${DOMAIN}/faq.html`, vi: `${DOMAIN}/vi/faq.html` },
+  { en: `${DOMAIN}/knowledge/google-maps-zalo-booking-guide.html`, vi: `${DOMAIN}/vi/knowledge/google-maps-zalo-booking-guide.html` },
 ];
 
 function enforceBilingualLinks(html, enUrl, viUrl) {
