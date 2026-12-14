@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About HVSlot — Local Commerce, Direct Booking &amp; AI Workspace SaaS</title>
+  <meta name="description" content="Learn how HVSlot powers local and cross-border businesses with <brand>.hvslot.com storefronts, the app.hvslot.com merchant workspace, AI live guest chat, and built-in CRM." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Canonical & Bilingual Hreflang (with x-default) -->
+  <link rel="canonical" href="https://hvslot.com/about.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hvslot.com/about.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.com/about.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/about.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About HVSlot — Direct Booking, Pre-Order &amp; AI Customer Workspace SaaS" />
+  <meta property="og:description" content="Discover HVSlot's 3-layer SaaS architecture: <brand>.hvslot.com storefronts, app.hvslot.com merchant workspace, AI guest chat, and zero-commission booking." />
+  <meta property="og:url" content="https://hvslot.com/about.html" />
+  <meta property="og:site_name" content="HVSlot — Your Own Simple Online Booking Page" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HVSlot",
+    "slogan": "Your Own Simple Online Booking Page",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://hvslot.com/about.html",
+    "installUrl": "https://app.hvslot.com/",
+    "description": "HVSlot is a B2B booking, product pre-order, AI live chat, and CRM workspace SaaS built for local and cross-border service businesses.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Henry Vo Selects",
+      "url": "https://www.henryvoselects.com/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E3B31E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E6E2DA;
+      --text: #2B241E;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Global Header */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--espresso-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-title span { color: var(--gold); }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+    }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--espresso);
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      transition: 0.2s ease;
+    }
+    .pill-link:hover, .pill-link.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--espresso-dark);
+    }
+    .pill-signin {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--white);
+      font-weight: 700;
+    }
+    .pill-signin:hover {
+      background: var(--espresso-dark);
+      border-color: var(--espresso-dark);
+      color: var(--white);
+    }
+    .pill-lang {
+      background: #FFFDF8;
+      border-color: var(--gold-border);
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 50px 0 44px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--espresso-dark);
+      border: 1px solid var(--gold-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.58rem);
+      font-weight: 800;
+      color: var(--espresso-dark);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      max-width: 840px;
+    }
+    .hero p {
+      font-size: 1.04rem;
+      color: var(--slate);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
+    .btn-outline { background: var(--white); color: var(--espresso-dark); border: 1.5px solid var(--gold-border); }
+    .btn-outline:hover { background: var(--gold-light); }
+
+    /* Sections & Cards */
+    .section { padding: 44px 0; }
+    .section-alt {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--espresso-dark);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.96rem;
+      color: var(--slate);
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-highlight { border-color: var(--gold); background: #FFFDF8; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--espresso);
+      background: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.12rem; color: var(--espresso-dark); margin-bottom: 8px; }
+    .card p, .card li { font-size: 0.92rem; color: var(--slate); }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .card code {
+      background: var(--gold-light);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      color: var(--espresso-dark);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+    th {
+      background: var(--espresso);
+      color: var(--white);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    th.col-hv { background: var(--espresso-dark); color: var(--yellow); }
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.col-hv { background: #FFFDF8; font-weight: 600; }
+
+    /* Dark Callout */
+    .verdict-box {
+      background: var(--espresso-dark);
+      color: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-top: 24px;
+    }
+    .verdict-box h3 { color: var(--yellow); font-size: 1.16rem; margin-bottom: 8px; }
+    .verdict-box p { color: #EAE3D9; font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      background: var(--espresso-dark);
+      color: #D8CFC4;
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.com/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HVSlot Logo">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="24" y="27" fill="#F4C430" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="5" rx="2.5" fill="#C89D44"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span></div>
+          <div class="brand-sub">Your Own Simple Online Booking Page</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Main Menu">
+        <a href="https://hvslot.com/" class="pill-link">Home</a>
+        <a href="https://hvslot.com/about.html" class="pill-link active">About</a>
+        <a href="https://hvslot.com/showcase.html" class="pill-link">Showcase</a>
+        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="pill-link">Pricing</a>
+        <a href="https://hvslot.com/inquiries.html" class="pill-link">Inquiries</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Sign In</a>
+        <a href="https://hvslot.com/vi/about.html" class="pill-link pill-lang">🇻🇳 Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">About the HVSlot SaaS Platform</div>
+      <h1>Built to Help Local &amp; Cross-Border Businesses Convert More Guests Directly</h1>
+      <p>
+        Created in Da Nang, Vietnam by <strong>Henry Vo Selects</strong>, HVSlot bridges the gap between messy social media DMs and bloated enterprise software. One platform gives you a branded public storefront (<code>&lt;brand&gt;.hvslot.com</code>) and a private operations workspace (<code>app.hvslot.com</code>)—with <strong>0% booking commission</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="btn btn-primary">Sign Up Business Page &rarr;</a>
+        <a href="https://hvslot.com/showcase.html" class="btn btn-secondary">Explore Live Storefront Showcase</a>
+        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="btn btn-outline">Compare 2027 Plans</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core SaaS Capabilities -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Inside the HVSlot Workspace (<code>app.hvslot.com</code>)</h2>
+      <p class="section-sub">Your owner portal is separated from your public storefront so your team stays organized while customers enjoy a clean 30-second booking flow.</p>
+
+      <div class="grid-3">
+        <div class="card card-highlight">
+          <div>
+            <span class="card-tag">Storefront Actions</span>
+            <h3>Appointments, Pre-Orders &amp; Inquiries</h3>
+            <ul>
+              <li>Enable <strong>Appointments</strong>, <strong>Product Pre-Orders</strong>, and <strong>Direct Inquiries</strong> independently.</li>
+              <li>Zero-deposit online reservation flow: guests lock a slot or pre-order online and pay upon arrival or delivery.</li>
+              <li>Dual-currency support in <strong>VND</strong> and <strong>USD</strong> with fast mobile media delivery.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div>
+            <span class="card-tag">Real-Time Conversion</span>
+            <h3>Live Guest Chat &amp; AI Concierge</h3>
+            <ul>
+              <li>Real-time guest threads highlighted whenever a human reply is needed.</li>
+              <li>AI concierge answers common service questions automatically and <strong>pauses immediately</strong> whenever staff reply.</li>
+              <li>One-click handoff to continue conversations on <strong>WhatsApp</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div>
+            <span class="card-tag">Retention &amp; Outreach</span>
+            <h3>Customers &amp; Follow-Ups CRM</h3>
+            <ul>
+              <li>Dedicated customer and sales-lead CRM separate from staff login accounts.</li>
+              <li>Tag leads as <strong>Normal</strong>, <strong>VIP</strong>, or <strong>Urgent</strong> with due dates and interaction notes.</li>
+              <li>Import from <strong>Google Contacts</strong>, sync with <strong>Google Sheets</strong>, or export CSV/PDF reports.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Storefront Growth</span>
+            <h3>Updates, Promos &amp; Reviews</h3>
+            <ul>
+              <li>Publish promotional announcements with expiry dates, action buttons, and a pinned top banner.</li>
+              <li>Collect built-in guest reviews (with owner moderation and public replies) or route guests to <strong>Google Maps</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Search Visibility</span>
+            <h3>Built-In SEO &amp; AI Search Engine</h3>
+            <ul>
+              <li>Customize your storefront search title, meta description, city/location, and keywords inside Business Settings.</li>
+              <li>Generates structured metadata so Google Search and AI assistants recommend your business accurately.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-tag">Team &amp; Multi-Brand</span>
+            <h3>Role-Based Access Control</h3>
+            <ul>
+              <li>Invite team members with <strong>Primary Owner</strong>, <strong>Brand Admin</strong>, or <strong>Staff</strong> permissions.</li>
+              <li>Switch between multiple branches or brands from one login using the Workspace Switcher.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Matrix -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Why Local Businesses Choose HVSlot Over Alternatives</h2>
+      <p class="section-sub">See how HVSlot compares against manual chat booking and high-commission marketplace apps.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature / Business Impact</th>
+              <th class="col-hv">HVSlot SaaS (<code>&lt;brand&gt;.hvslot.com</code>)</th>
+              <th>Manual Zalo / Instagram DMs</th>
+              <th>3rd-Party Booking Marketplaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Booking Commission</strong></td>
+              <td class="col-hv">0% Commission Forever (Keep 100%)</td>
+              <td>0% (High staff time cost)</td>
+              <td>15% – 30% per booking forever</td>
+            </tr>
+            <tr>
+              <td><strong>Guest Payment Friction</strong></td>
+              <td class="col-hv">Zero Deposit — Pay on Arrival / Delivery</td>
+              <td>Manual bank transfer checks</td>
+              <td>Upfront credit card required (high drop-off)</td>
+            </tr>
+            <tr>
+              <td><strong>24/7 Self-Serve Booking &amp; Pre-Orders</strong></td>
+              <td class="col-hv">Yes — Mobile storefront + AI Live Chat</td>
+              <td>No — Guests wait hours for replies</td>
+              <td>Yes — Surrounded by competitor ads</td>
+            </tr>
+            <tr>
+              <td><strong>Customer Data Ownership &amp; CRM</strong></td>
+              <td class="col-hv">100% Owned (CRM, Sheets, CSV, Contacts)</td>
+              <td>Scattered across chat threads</td>
+              <td>Locked inside marketplace platform</td>
+            </tr>
+            <tr>
+              <td><strong>Multilingual Accuracy</strong></td>
+              <td class="col-hv">Primary English + Academic/Industry Translations</td>
+              <td>Manual copy-paste translation</td>
+              <td>Generic auto-translation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="verdict-box">
+        <h3>Clear Operational Boundaries &amp; Human Support</h3>
+        <p>
+          HVSlot is intentionally designed around a zero-deposit model—meaning guests reserve online without credit-card checkout friction and pay you directly at your counter or on delivery. New brand requests start in <strong>Pending Admin Setup</strong> so our team can verify your storefront before publication, and custom operating-hour rules or multilingual setups are supported directly by real people in Da Nang via WhatsApp (<strong>+84 899 945 679</strong>) and email (<strong>sales@henryvoselects.com</strong>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <div>
+            <h3>Ready to Claim Your Brand Slug?</h3>
+            <p>Register your business on <code>app.hvslot.com</code> to reserve <code>yourbrand.hvslot.com</code> and configure your catalog, WhatsApp contact, and enabled storefront actions.</p>
+          </div>
+          <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="btn btn-primary">Sign Up on app.hvslot.com &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Want Done-For-You Setup &amp; Translations?</h3>
+            <p>Our team configures your custom layout, English + academic Vietnamese/Korean/Japanese menus, and CRM sync within 5–10 working days.</p>
+          </div>
+          <a href="https://hvslot.com/inquiries.html" class="btn btn-secondary">Request Setup Assistance &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Sign Up</a>
+        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html">Owners’ Guide</a>
+        <a href="https://hvslot.com/service-terms.html">Service Terms</a>
+        <a href="https://hvslot.com/privacy-policy.html">Privacy Policy</a>
+        <a href="https://hvslot.com/acceptable-use-policy.html">Acceptable Use Policy</a>
+        <a href="https://hvslot.com/cookie-policy.html">Cookie Policy</a>
+        <a href="https://hvslot.com/refund-billing-policy.html">Refund &amp; Billing Policy</a>
+        <a href="https://hvslot.com/data-processing-policy.html">Data Processing &amp; Security</a>
+      </div>
+      <p><strong>HVSlot — Your Own Simple Online Booking Page</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Powering app.hvslot.com &amp; &lt;brand&gt;.hvslot.com &bull; Da Nang, Vietnam &bull; WhatsApp: +84 899 945 679 &bull; sales@henryvoselects.com</p>
+    </div>
+  </footer>
+</body>
+</html>
