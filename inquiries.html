@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HVSlot Setup Inquiries | Your Own Simple Online Booking Page (HVS0005)</title>
-  <meta name="description" content="Submit your HVSlot online booking page and CRM setup inquiry. Quick-fill templates for spas, restaurants, clinics, tours, and service businesses." />
+  <title>HVSlot Brand Onboarding & Inquiries — Launch Your Storefront</title>
+  <meta name="description" content="Submit your HVSlot SaaS onboarding request for <brand>.hvslot.com, custom domain setup, academic translations, or CRM integration via WhatsApp, Email, or Zalo." />
   <meta name="robots" content="index, follow" />
 
   <!-- Canonical & Bilingual Hreflang (with x-default) -->
@@ -15,8 +15,8 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="HVSlot Setup Inquiries | Your Own Simple Online Booking Page" />
-  <meta property="og:description" content="Start your custom HVSlot booking portal in 5–10 working days. Send your business brief directly via WhatsApp, Email, or Zalo." />
+  <meta property="og:title" content="HVSlot Brand Onboarding & Setup Inquiries" />
+  <meta property="og:description" content="Prepare your business details in 3 minutes and launch your <brand>.hvslot.com storefront and app.hvslot.com workspace." />
   <meta property="og:url" content="https://hvslot.com/inquiries.html" />
   <meta property="og:site_name" content="HVSlot — Your Own Simple Online Booking Page" />
 
@@ -38,13 +38,17 @@
       --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-warm);
       color: var(--text);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Global Header */
     .site-header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
@@ -56,31 +60,74 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
-      gap: 14px;
+      padding: 13px 0;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); line-height: 1.15; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--espresso-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
     .brand-title span { color: var(--gold); }
-    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); letter-spacing: 0.02em; }
-    .header-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+    }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .pill-link {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--espresso);
       text-decoration: none;
-      padding: 8px 13px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--white);
+      transition: 0.2s ease;
     }
-    .pill-link:hover, .pill-link.active { background: var(--gold-light); border-color: var(--gold); color: var(--espresso-dark); }
-    .pill-lang { background: #FFFDF8; border-color: var(--gold-border); font-weight: 700; }
+    .pill-link:hover, .pill-link.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--espresso-dark);
+    }
+    .pill-signin {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--white);
+      font-weight: 700;
+    }
+    .pill-signin:hover {
+      background: var(--espresso-dark);
+      border-color: var(--espresso-dark);
+      color: var(--white);
+    }
+    .pill-lang {
+      background: #FFFDF8;
+      border-color: var(--gold-border);
+      font-weight: 700;
+    }
+
+    /* Hero */
     .hero {
       background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
       border-bottom: 1px solid var(--border);
-      padding: 40px 0 32px;
+      padding: 46px 0 40px;
     }
     .hero-badge {
       display: inline-block;
@@ -92,36 +139,71 @@
       padding: 5px 14px;
       border-radius: 999px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 800; color: var(--espresso-dark); margin-bottom: 10px; }
-    .hero p { font-size: 1rem; color: var(--slate); max-width: 760px; }
-    .section { padding: 34px 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
-    .guide-card {
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      color: var(--espresso-dark);
+      line-height: 1.18;
+      margin-bottom: 12px;
+      max-width: 840px;
+    }
+    .hero p {
+      font-size: 1.02rem;
+      color: var(--slate);
+      max-width: 780px;
+    }
+    .hero code {
+      background: var(--gold-light);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--espresso-dark);
+    }
+
+    /* Sections & Cards */
+    .section { padding: 40px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    .prep-card {
       background: var(--white);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
     }
-    .guide-card h3 { font-size: 1rem; color: var(--espresso-dark); margin-bottom: 6px; }
-    .guide-card p { font-size: 0.88rem; color: var(--slate); }
-    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .chip {
+    .prep-card h3 { font-size: 1rem; color: var(--espresso-dark); margin-bottom: 6px; }
+    .prep-card p { font-size: 0.88rem; color: var(--slate); }
+
+    /* Quick-Fill Chips */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-chip {
       padding: 7px 13px;
       border-radius: 999px;
       border: 1.5px solid var(--gold-border);
-      background: var(--gold-light);
+      background: #FFFDF8;
       color: var(--espresso-dark);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.15s ease;
     }
-    .chip:hover { background: var(--yellow); }
+    .preset-chip:hover {
+      background: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    /* Form */
     .form-box {
       background: var(--white);
-      border: 1.5px solid var(--gold-border);
+      border: 1.5px solid var(--gold);
       border-radius: var(--radius);
       padding: 28px;
       box-shadow: var(--shadow);
@@ -139,7 +221,7 @@
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    .submit-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -151,25 +233,50 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      flex: 1;
-      min-width: 200px;
+      transition: 0.2s ease;
     }
     .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
     .btn-primary:hover { background: var(--yellow-hover); }
     .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
     .btn-outline { background: var(--white); color: var(--espresso-dark); border: 1.5px solid var(--gold-border); }
+    .btn-outline:hover { background: var(--gold-light); }
+    .submit-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 12px;
+      background: #EEF8F0;
+      border: 1px solid #8CC69B;
+      color: #1D5B2C;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
     footer {
       background: var(--espresso-dark);
       color: #D8CFC4;
-      padding: 32px 0;
+      padding: 36px 0;
       text-align: center;
-      font-size: 0.86rem;
-      margin-top: 24px;
+      font-size: 0.85rem;
     }
     footer strong { color: var(--white); }
     footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
-    @media (max-width: 860px) { .grid-3, .form-grid { grid-template-columns: 1fr; } }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .form-grid, .submit-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -190,166 +297,192 @@
       </a>
 
       <nav class="header-links" aria-label="Main Menu">
-        <a href="https://hvslot.com/" class="pill-link">HVSlot Home</a>
-        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="pill-link">Pricing &amp; Plans</a>
+        <a href="https://hvslot.com/" class="pill-link">Home</a>
+        <a href="https://hvslot.com/about.html" class="pill-link">About</a>
+        <a href="https://hvslot.com/showcase.html" class="pill-link">Showcase</a>
+        <a href="https://hvslot.com/hvslot-pricing-and-plans.html" class="pill-link">Pricing</a>
         <a href="https://hvslot.com/inquiries.html" class="pill-link active">Inquiries</a>
-        <a href="https://www.henryvoselects.com/hvslot" target="_top" class="pill-link">Main Overview</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Sign In</a>
         <a href="https://hvslot.com/vi/inquiries.html" class="pill-link pill-lang">🇻🇳 Tiếng Việt</a>
-        <a href="https://wa.me/84899945679" target="_blank" rel="noopener" class="pill-link">WhatsApp: +84 899 945 679</a>
       </nav>
     </div>
   </header>
 
+  <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">Client Onboarding Desk &bull; HVS0005</div>
-      <h1>HVSlot Setup &amp; Custom Booking Inquiries</h1>
+      <div class="hero-badge">SaaS Onboarding & Done-For-You Setup Portal</div>
+      <h1>Request Your HVSlot Storefront & Workspace Setup</h1>
       <p>
-        Tell us about your services, opening hours, and preferred domain setup. Every inquiry receives a unique <code>HVS-XXXXXX</code> tracking code and a personal reply within 1 working day.
+        Want to self-register immediately? <a href="https://app.hvslot.com/" target="_blank" rel="noopener" style="color:#4A3525;font-weight:800;">Sign up directly on app.hvslot.com</a> to reserve your brand slug, or submit the guided onboarding form below for done-for-you storefront configuration, academic translations, and CRM integration.
       </p>
     </div>
   </section>
 
-  <main class="section">
+  <!-- Preparation & Guided Form -->
+  <section class="section">
     <div class="container">
-      <!-- 3-Point Client Preparation Guide -->
       <div class="grid-3">
-        <div class="guide-card">
-          <h3>Step 1: Prepare Your Service List</h3>
-          <p>List 3 to 15 core services or packages with duration (e.g., 60 mins) and standard prices in USD or VND.</p>
+        <div class="prep-card">
+          <h3>1. Choose Your Brand Slug</h3>
+          <p>Pick a short, memorable slug for <code>yourbrand.hvslot.com</code> (or share your existing custom domain name).</p>
         </div>
-        <div class="guide-card">
-          <h3>Step 2: Choose Domain &amp; CRM</h3>
-          <p>Launch fast on <code>hvslot.com/yourbrand</code> ($110) or map your own domain ($220), with optional CRM sync ($330).</p>
+        <div class="prep-card">
+          <h3>2. List Services & Currency</h3>
+          <p>Prepare your top services, durations, or pre-order items with prices in <strong>VND</strong> and/or <strong>USD</strong>.</p>
         </div>
-        <div class="guide-card">
-          <h3>Step 3: Go Live in 5–10 Days</h3>
-          <p>We build your bilingual English + Vietnamese booking page, connect WhatsApp/Email alerts, and hand over full control.</p>
+        <div class="prep-card">
+          <h3>3. Pick Languages & Care</h3>
+          <p>Select English + academic Vietnamese/Korean/Japanese translations and choose $11/mo or $25/edit care.</p>
         </div>
       </div>
 
-      <div class="form-box">
-        <div style="margin-bottom:10px;font-size:0.84rem;font-weight:700;color:var(--espresso-dark);">
-          1-Click Industry Quick-Fill Examples:
-        </div>
-        <div class="chips-row">
-          <button type="button" class="chip" data-sample="Spa & Wellness: 60m/90m massage packages, therapist gender preference, opening hours 9:00 AM - 10:00 PM.">Spa &amp; Wellness</button>
-          <button type="button" class="chip" data-sample="Restaurant / F&B: Lunch & dinner table reservations, party size (2-12 guests), indoor/outdoor seating notes.">Restaurant / F&amp;B</button>
-          <button type="button" class="chip" data-sample="Hotel / Day Tour: Airport pickup, half-day & full-day tours, number of adults/children, hotel pickup address.">Hotel / Tour</button>
-          <button type="button" class="chip" data-sample="Dental / Clinic: Consultation slots, doctor selection, morning/afternoon windows, urgent visit flag.">Dental / Clinic</button>
-          <button type="button" class="chip" data-sample="Pre-Order Shop: Custom product pre-orders, pack weight/quantity, local delivery vs. store pickup.">Pre-Order Shop</button>
-        </div>
-
-        <form id="hvslot-inquiry-form">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="inq-name">Full Name *</label>
-              <input type="text" id="inq-name" placeholder="e.g., Henry Vo" required />
-            </div>
-            <div class="form-group">
-              <label for="inq-brand">Business / Brand Name *</label>
-              <input type="text" id="inq-brand" placeholder="e.g., Sakura Ramen Da Nang" required />
-            </div>
-            <div class="form-group">
-              <label for="inq-phone">WhatsApp / Zalo / Phone *</label>
-              <input type="text" id="inq-phone" placeholder="e.g., +84 899 945 679" required />
-            </div>
-            <div class="form-group">
-              <label for="inq-email">Work Email *</label>
-              <input type="email" id="inq-email" placeholder="e.g., owner@yourbrand.com" required />
-            </div>
-            <div class="form-group">
-              <label for="inq-plan">Selected 2027 Plan</label>
-              <select id="inq-plan">
-                <option value="Branded HVSlot Booking Page (From $110)">Branded HVSlot Booking Page (hvslot.com/yourbrand) — from $110 (5–7 days)</option>
-                <option value="Custom Domain Booking Page (From $220)">Custom Domain Booking Page — from $220 (5–7 days)</option>
-                <option value="CRM Contact Integration ($330)">CRM Contact Integration (Under 10 Users) — $330 (10 days)</option>
-                <option value="Combo 1: HVSlot Link + CRM Pack (From $440)">Combo 1: HVSlot Link + CRM Pack — from $440 (10 days)</option>
-                <option value="Combo 2: Custom Domain + CRM Pack (From $550)">Combo 2: Custom Domain + CRM Pack — from $550 (10 days)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="inq-maint">Post-Launch Maintenance Preference</label>
-              <select id="inq-maint">
-                <option value="$11/month Ongoing Management">$11/month Ongoing Management</option>
-                <option value="$0/month + $25 per One-Time Edit">$0/month + $25 per One-Time Edit</option>
-              </select>
-            </div>
-            <div class="form-group full">
-              <label for="inq-notes">Services, Time Slots, Domain &amp; Special Requirements</label>
-              <textarea id="inq-notes" rows="4" placeholder="Describe your services, opening hours, target languages, or existing website URL..."></textarea>
-            </div>
-          </div>
-
-          <div class="submit-row">
-            <button type="button" id="send-wa" class="btn btn-primary">Submit via WhatsApp (+84 899 945 679)</button>
-            <button type="button" id="send-email" class="btn btn-secondary">Submit via Email (sales@henryvoselects.com)</button>
-            <button type="button" id="copy-zalo" class="btn btn-outline">Copy Summary for Zalo</button>
-          </div>
-        </form>
+      <div class="preset-bar">
+        <span style="font-size:0.82rem;font-weight:800;color:#2E1F14;">1-Click Industry Quick-Fill:</span>
+        <button type="button" class="preset-chip" data-preset="spa">Spa & Wellness</button>
+        <button type="button" class="preset-chip" data-preset="fb">Restaurant & Pre-Order</button>
+        <button type="button" class="preset-chip" data-preset="clinic">Clinic & Dental</button>
+        <button type="button" class="preset-chip" data-preset="tour">Tours & Transfers</button>
+        <button type="button" class="preset-chip" data-preset="retail">Local Retail Pre-Order</button>
       </div>
+
+      <form id="full-inquiry-form" class="form-box">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="f-name">Your Name & Business Name *</label>
+            <input type="text" id="f-name" placeholder="e.g., Lan Nguyen — Rosie Wellness Spa" required />
+          </div>
+          <div class="form-group">
+            <label for="f-slug">Desired Brand Slug or Custom Domain *</label>
+            <input type="text" id="f-slug" placeholder="e.g., rosiespa.hvslot.com" required />
+          </div>
+          <div class="form-group">
+            <label for="f-contact">WhatsApp / Zalo / Work Email *</label>
+            <input type="text" id="f-contact" placeholder="e.g., +84 905 123 456 / owner@rosiespa.com" required />
+          </div>
+          <div class="form-group">
+            <label for="f-plan">2027 Plan or Combo Package</label>
+            <select id="f-plan">
+              <option value="Branded Subdomain Storefront (<brand>.hvslot.com) — from $110">Branded Subdomain Storefront (<brand>.hvslot.com) — from $110</option>
+              <option value="Custom Domain Storefront — from $220">Custom Domain Storefront — from $220</option>
+              <option value="CRM Contact Integration (Under 10 Users) — $330">CRM Contact Integration (Under 10 Users) — $330</option>
+              <option value="Combo 1: Subdomain + CRM Pack — from $440">Combo 1: Subdomain + CRM Pack — from $440</option>
+              <option value="Combo 2: Custom Domain + CRM Pack — from $550">Combo 2: Custom Domain + CRM Pack — from $550</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-lang">Storefront Languages Needed</label>
+            <select id="f-lang">
+              <option value="English + Vietnamese (Recommended)">English + Vietnamese (Recommended)</option>
+              <option value="English Only">English Only</option>
+              <option value="English + Vietnamese + Korean">English + Vietnamese + Korean</option>
+              <option value="English + Vietnamese + Korean + Japanese">English + Vietnamese + Korean + Japanese</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-care">Post-Launch Care Preference</label>
+            <select id="f-care">
+              <option value="$11 / month Ongoing Management">$11 / month Ongoing Management</option>
+              <option value="$0 / month + $25 per One-Time Edit">$0 / month + $25 per One-Time Edit</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="f-notes">Services, Pre-Order Items, Operating Hours & Team Size</label>
+            <textarea id="f-notes" rows="4" placeholder="List your main services/products, VND or USD prices, opening hours, and enabled actions (Appointments, Pre-Orders, Inquiries)..."></textarea>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="button" id="send-wa" class="btn btn-primary">Send via WhatsApp (+84 899 945 679)</button>
+          <button type="button" id="send-email" class="btn btn-secondary">Send via Email (sales@henryvoselects.com)</button>
+          <button type="button" id="copy-zalo" class="btn btn-outline">Copy Request for Zalo (+84 899 945 679)</button>
+        </div>
+        <div id="copy-msg" class="copy-feedback"></div>
+      </form>
     </div>
-  </main>
+  </section>
 
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="https://hvslot.com/">HVSlot Home</a>
-        <a href="https://hvslot.com/hvslot-pricing-and-plans.html">Pricing &amp; Plans</a>
-        <a href="https://hvslot.com/inquiries.html">Inquiries</a>
-        <a href="https://www.henryvoselects.com/hvslot" target="_top">Main Overview</a>
-        <a href="https://hvslot.com/vi/inquiries.html">🇻🇳 Tiếng Việt</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Sign Up</a>
+        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html">Owners’ Guide</a>
+        <a href="https://hvslot.com/service-terms.html">Service Terms</a>
+        <a href="https://hvslot.com/privacy-policy.html">Privacy Policy</a>
+        <a href="https://hvslot.com/acceptable-use-policy.html">Acceptable Use Policy</a>
+        <a href="https://hvslot.com/cookie-policy.html">Cookie Policy</a>
+        <a href="https://hvslot.com/refund-billing-policy.html">Refund & Billing Policy</a>
+        <a href="https://hvslot.com/data-processing-policy.html">Data Processing & Security</a>
       </div>
-      <p><strong>HVSlot (HVS0005) — Your Own Simple Online Booking Page</strong></p>
-      <p style="margin-top:4px;font-size:0.8rem;">Da Nang, Vietnam &bull; WhatsApp: +84 899 945 679 &bull; Email: sales@henryvoselects.com</p>
+      <p><strong>HVSlot — Your Own Simple Online Booking Page</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Powering app.hvslot.com & <brand>.hvslot.com • Da Nang, Vietnam • WhatsApp: +84 899 945 679 • sales@henryvoselects.com</p>
     </div>
   </footer>
 
   <script>
     (function () {
-      document.querySelectorAll(".chip").forEach(chip => {
+      const quickTemplates = {
+        spa: "Enabled Actions: Appointments + Inquiries\nHours: 09:00 AM – 10:00 PM daily\nServices: 90-min Body Massage (650k VND / $26), Herbal Hair Wash (350k VND / $14), Hot Stone Therapy (580k VND / $23).",
+        fb: "Enabled Actions: Appointments (Table Booking) + Product Pre-Orders\nHours: 11:00 AM – 10:30 PM\nMenu: Signature Ramen Set (195k VND / $8), Group Tasting Table (1.8M VND / $72).",
+        clinic: "Enabled Actions: Appointments + Direct Inquiries\nHours: 08:30 AM – 07:00 PM (Mon–Sat)\nServices: Teeth Whitening ($88), Scaling & Polishing ($20), Specialist Consultation ($10).",
+        tour: "Enabled Actions: Appointments + Pre-Orders + Inquiries\nHours: 24/7 Airport Pickup & Day Tours\nServices: Da Nang Airport to Hoi An Car (320k VND / $13), Ba Na Hills Private Car (1.1M VND / $44).",
+        retail: "Enabled Actions: Product Pre-Orders + Direct Inquiries\nHours: 09:00 AM – 09:00 PM\nItems: Custom Gift Boxes, Artisan Coffee Beans, Scheduled Pickup or Cash-on-Delivery."
+      };
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
         chip.addEventListener("click", function () {
-          document.getElementById("inq-notes").value = this.dataset.sample;
+          const key = this.getAttribute("data-preset");
+          document.getElementById("f-notes").value = quickTemplates[key] || "";
         });
       });
 
-      function formatPayload() {
-        const ref = "HVS-" + Math.floor(100000 + Math.random() * 900000);
-        const name = document.getElementById("inq-name").value.trim() || "(Not provided)";
-        const brand = document.getElementById("inq-brand").value.trim() || "(Not provided)";
-        const phone = document.getElementById("inq-phone").value.trim() || "(Not provided)";
-        const email = document.getElementById("inq-email").value.trim() || "(Not provided)";
-        const plan = document.getElementById("inq-plan").value;
-        const maint = document.getElementById("inq-maint").value;
-        const notes = document.getElementById("inq-notes").value.trim() || "None";
-
+      function buildPayload() {
+        const name = document.getElementById("f-name").value.trim() || "(Not entered)";
+        const slug = document.getElementById("f-slug").value.trim() || "(Not entered)";
+        const contact = document.getElementById("f-contact").value.trim() || "(Not entered)";
+        const plan = document.getElementById("f-plan").value;
+        const lang = document.getElementById("f-lang").value;
+        const care = document.getElementById("f-care").value;
+        const notes = document.getElementById("f-notes").value.trim() || "None";
+        const code = "REQ-" + Math.floor(100000 + Math.random() * 900000);
         return (
-          "HVSLOT SETUP INQUIRY [" + ref + "]\n" +
-          "Submitted via: https://hvslot.com/inquiries.html\n" +
-          "Name: " + name + "\n" +
-          "Business: " + brand + "\n" +
-          "Phone/WhatsApp/Zalo: " + phone + "\n" +
-          "Email: " + email + "\n" +
+          "HVSLOT SAAS ONBOARDING REQUEST [" + code + "]\n" +
+          "Portal: https://hvslot.com/inquiries.html\n" +
+          "Name & Business: " + name + "\n" +
+          "Brand Slug / Domain: " + slug + "\n" +
+          "Contact: " + contact + "\n" +
           "Plan: " + plan + "\n" +
-          "Maintenance: " + maint + "\n" +
+          "Languages: " + lang + "\n" +
+          "Post-Launch Care: " + care + "\n" +
           "Details: " + notes
         );
       }
 
       document.getElementById("send-wa").addEventListener("click", function () {
-        window.open("https://wa.me/84899945679?text=" + encodeURIComponent(formatPayload()), "_blank", "noopener");
+        const msg = encodeURIComponent(buildPayload());
+        window.open("https://wa.me/84899945679?text=" + msg, "_blank", "noopener");
       });
 
       document.getElementById("send-email").addEventListener("click", function () {
-        const payload = formatPayload();
-        window.location.href = "mailto:sales@henryvoselects.com?subject=" + encodeURIComponent("HVSlot Setup Inquiry (HVS0005)") + "&body=" + encodeURIComponent(payload);
+        const body = encodeURIComponent(buildPayload());
+        window.location.href =
+          "mailto:sales@henryvoselects.com?subject=" +
+          encodeURIComponent("HVSlot SaaS Onboarding Request") +
+          "&body=" +
+          body;
       });
 
-      document.getElementById("copy-zalo").addEventListener("click", async function () {
-        const text = formatPayload();
-        if (navigator.clipboard) {
-          await navigator.clipboard.writeText(text);
-          this.textContent = "✓ Copied for Zalo (+84 899 945 679)";
+      document.getElementById("copy-zalo").addEventListener("click", function () {
+        const text = buildPayload();
+        const feedback = document.getElementById("copy-msg");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            feedback.textContent = "Copied! Paste this request directly to HVSlot on Zalo (+84 899 945 679).";
+            feedback.style.display = "block";
+          });
+        } else {
+          feedback.textContent = "Ready to send to Zalo (+84 899 945 679).";
+          feedback.style.display = "block";
         }
       });
     })();
