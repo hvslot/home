@@ -1,3 +1,46 @@
+# --- Search engines ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# --- AI crawlers (allowed on purpose, for AI answer engines) ---
+User-agent: GPTBot
+Allow: /
+Disallow: /scripts/
+Disallow: /.github/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /scripts/
+Disallow: /.github/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /scripts/
+Disallow: /.github/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /scripts/
+Disallow: /.github/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /scripts/
+Disallow: /.github/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# --- Everyone else ---
 User-agent: *
 Allow: /
 Allow: /assets/
