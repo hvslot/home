@@ -8,7 +8,7 @@ if (!GEMINI_API_KEY) {
 }
 
 const DOMAIN = "https://hvslot.com";
-const MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
+const MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function collectHtmlFiles(dir = ".") {
@@ -184,14 +184,17 @@ async function translateHtml(relPath, htmlContent) {
       const errText = await res.text();
       console.warn(`[${model}] Attempt ${attempt} failed (${res.status}) for ${relPath}: ${errText}`);
 
-      if ((res.status === 429 || res.status === 503) && attempt < 3) {
+      if (
+        (res.status === 429 || res.status === 503) &&
+        attempt < 3
+      ) {
         const waitMs = attempt * 25000;
         console.log(`Waiting ${waitMs / 1000}s before retry...`);
         await sleep(waitMs);
         continue;
       }
 
-      if (res.status === 404) {
+      if (res.status === 404 || res.status === 429 || res.status === 503) {
         break;
       }
 
