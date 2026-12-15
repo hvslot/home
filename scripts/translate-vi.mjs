@@ -8,7 +8,7 @@ if (!GEMINI_API_KEY) {
 }
 
 const DOMAIN = "https://hvslot.com";
-const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function collectHtmlFiles(dir = ".") {
