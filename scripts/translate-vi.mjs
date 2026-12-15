@@ -8,6 +8,8 @@ if (!GEMINI_API_KEY) {
 }
 
 const DOMAIN = "https://hvslot.com";
+const MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function collectHtmlFiles(dir = ".") {
   let results = [];
@@ -18,7 +20,13 @@ function collectHtmlFiles(dir = ".") {
         continue;
       }
       results = results.concat(collectHtmlFiles(relPath));
-    } else if (entry.isFile() && entry.name.endsWith(".html") && relPath !== "vi.html") {
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith(".html") &&
+      relPath !== "vi.html" &&
+      relPath !== "404.html" &&
+      !entry.name.startsWith("_")
+    ) {
       results.push(relPath);
     }
   }
@@ -30,7 +38,15 @@ const targetFiles = args.includes("--all")
   ? collectHtmlFiles(".")
   : args
       .map((f) => f.replace(/\\/g, "/"))
-      .filter((f) => f.endsWith(".html") && !f.startsWith("vi/") && f !== "vi.html" && fs.existsSync(f));
+      .filter(
+        (f) =>
+          f.endsWith(".html") &&
+          !f.startsWith("vi/") &&
+          f !== "vi.html" &&
+          f !== "404.html" &&
+          !path.basename(f).startsWith("_") &&
+          fs.existsSync(f)
+      );
 
 if (!targetFiles.length) {
   console.log("No English HTML files to translate.");
@@ -42,16 +58,16 @@ const PAGE_ROUTES = [
   { en: `${DOMAIN}/about.html`, vi: `${DOMAIN}/vi/about.html` },
   { en: `${DOMAIN}/showcase.html`, vi: `${DOMAIN}/vi/showcase.html` },
   { en: `${DOMAIN}/hvslot-pricing-and-plans.html`, vi: `${DOMAIN}/vi/hvslot-pricing-and-plans.html` },
+  { en: `${DOMAIN}/faq.html`, vi: `${DOMAIN}/vi/faq.html` },
   { en: `${DOMAIN}/inquiries.html`, vi: `${DOMAIN}/vi/inquiries.html` },
   { en: `${DOMAIN}/knowledge/hvslot-app-owners-guide.html`, vi: `${DOMAIN}/vi/knowledge/hvslot-app-owners-guide.html` },
+  { en: `${DOMAIN}/knowledge/google-maps-zalo-booking-guide.html`, vi: `${DOMAIN}/vi/knowledge/google-maps-zalo-booking-guide.html` },
   { en: `${DOMAIN}/service-terms.html`, vi: `${DOMAIN}/vi/service-terms.html` },
   { en: `${DOMAIN}/privacy-policy.html`, vi: `${DOMAIN}/vi/privacy-policy.html` },
   { en: `${DOMAIN}/acceptable-use-policy.html`, vi: `${DOMAIN}/vi/acceptable-use-policy.html` },
   { en: `${DOMAIN}/cookie-policy.html`, vi: `${DOMAIN}/vi/cookie-policy.html` },
   { en: `${DOMAIN}/refund-billing-policy.html`, vi: `${DOMAIN}/vi/refund-billing-policy.html` },
   { en: `${DOMAIN}/data-processing-policy.html`, vi: `${DOMAIN}/vi/data-processing-policy.html` }
-  { en: `${DOMAIN}/faq.html`, vi: `${DOMAIN}/vi/faq.html` },
-  { en: `${DOMAIN}/knowledge/google-maps-zalo-booking-guide.html`, vi: `${DOMAIN}/vi/knowledge/google-maps-zalo-booking-guide.html` },
 ];
 
 function enforceBilingualLinks(html, enUrl, viUrl) {
@@ -100,11 +116,8 @@ function enforceBilingualLinks(html, enUrl, viUrl) {
   return out;
 }
 
-async function translateHtml(relPath, htmlContent) {
-  const enUrl = relPath === "index.html" ? `${DOMAIN}/` : `${DOMAIN}/${relPath}`;
-  const viUrl = relPath === "index.html" ? `${DOMAIN}/vi/` : `${DOMAIN}/vi/${relPath}`;
-
-  const prompt = `Translate this complete HTML page from English to natural, professional Vietnamese for business owners in Vietnam (SaaS & online booking terminology:
+function buildPrompt(relPath, enUrl, viUrl, htmlContent) {
+  return `Translate this complete HTML page from English to natural, professional Vietnamese for business owners in Vietnam (SaaS & online booking terminology:
 - "Your Own Simple Online Booking Page" -> "Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn"
 - "Book Online, Pay on Arrival" -> "Đặt Lịch Trực Tuyến, Thanh Toán Khi Đến Nơi"
 - "0% booking commission" -> "0% hoa hồng trên mỗi lượt đặt"
@@ -126,10 +139,12 @@ CRITICAL TECHNICAL RULES — FOLLOW EXACTLY:
    - About -> Giới Thiệu
    - Showcase -> Mẫu Giao Diện
    - Pricing -> Bảng Giá
+   - FAQ -> Câu Hỏi Thường Gặp
    - Inquiries -> Gửi Yêu Cầu
    - Sign In -> Đăng Nhập
    - Sign Up -> Đăng Ký
    - Owners’ Guide -> Hướng Dẫn Chủ Tiệm
+   - Growth Guide -> Hướng Dẫn Tăng Khách
    - Service Terms -> Điều Khoản Dịch Vụ
    - Privacy Policy -> Chính Sách Bảo Mật
    - Acceptable Use Policy -> Chính Sách Sử Dụng Hợp Lệ
@@ -141,41 +156,72 @@ CRITICAL TECHNICAL RULES — FOLLOW EXACTLY:
 
 HTML TO TRANSLATE:
 ${htmlContent}`;
-
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
-      })
-    }
-  );
-
-  if (!res.ok) {
-    throw new Error(`Gemini API error (${res.status}): ${await res.text()}`);
-  }
-
-  const data = await res.json();
-  let output = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-  output = output.replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
-  return enforceBilingualLinks(output, enUrl, viUrl);
 }
 
-for (const relPath of targetFiles) {
-  console.log(`Translating ${relPath} -> vi/${relPath} ...`);
+async function translateHtml(relPath, htmlContent) {
+  const enUrl = relPath === "index.html" ? `${DOMAIN}/` : `${DOMAIN}/${relPath}`;
+  const viUrl = relPath === "index.html" ? `${DOMAIN}/vi/` : `${DOMAIN}/vi/${relPath}`;
+  const prompt = buildPrompt(relPath, enUrl, viUrl, htmlContent);
+
+  for (const model of MODELS) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        }
+      );
+
+      if (res.ok) {
+        const data = await res.json();
+        let output = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        output = output.replace(/^```html\s*/i, "").replace(/```\s*$/i, "").trim();
+        if (!output.includes("<html")) {
+          throw new Error(`Empty or invalid HTML returned by ${model} for ${relPath}`);
+        }
+        return enforceBilingualLinks(output, enUrl, viUrl);
+      }
+
+      const errText = await res.text();
+      console.warn(`[${model}] Attempt ${attempt} failed (${res.status}) for ${relPath}: ${errText}`);
+
+      if ((res.status === 429 || res.status === 503) && attempt < 3) {
+        const waitMs = attempt * 25000;
+        console.log(`Waiting ${waitMs / 1000}s before retry...`);
+        await sleep(waitMs);
+        continue;
+      }
+
+      if (res.status === 404) {
+        break;
+      }
+
+      throw new Error(`Gemini API error (${res.status}) on ${model} for ${relPath}: ${errText}`);
+    }
+  }
+
+  throw new Error(`All configured Gemini models failed for ${relPath}`);
+}
+
+for (let i = 0; i < targetFiles.length; i++) {
+  const relPath = targetFiles[i];
+  console.log(`[${i + 1}/${targetFiles.length}] Translating ${relPath} -> vi/${relPath} ...`);
   const sourceHtml = fs.readFileSync(relPath, "utf8");
   const translatedHtml = await translateHtml(relPath, sourceHtml);
 
   const outPath = path.join("vi", relPath);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, translatedHtml, "utf8");
+  console.log(`Saved ${outPath}`);
 
-  if (relPath === "index.html") {
-    fs.writeFileSync("vi.html", translatedHtml, "utf8");
-    console.log("Synced root vi.html");
+  if (i < targetFiles.length - 1) {
+    console.log("Pausing 12s before next file...");
+    await sleep(12000);
   }
 }
 
-console.log("All Vietnamese pages generated for https://hvslot.com/");
+console.log("All Vietnamese pages generated successfully for https://hvslot.com/");
