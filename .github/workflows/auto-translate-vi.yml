@@ -42,7 +42,7 @@ jobs:
             echo "args=$FILES" >> $GITHUB_OUTPUT
           fi
 
-      - name: Run Gemini Academic Vietnamese Translation
+      - name: Run Gemini Vietnamese Translation
         if: steps.target.outputs.args != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
