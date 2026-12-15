@@ -73,39 +73,34 @@ const PAGE_ROUTES = [
 function enforceBilingualLinks(html, enUrl, viUrl) {
   let out = html;
 
-  // Enforce Vietnamese html lang, canonical, and og:url
   out = out.replace(/<html\s+lang="[^"]*"/i, '<html lang="vi"');
   out = out.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    /<link[^>]*rel="canonical"[^>]*>/i,
     `<link rel="canonical" href="${viUrl}" />`
   );
   out = out.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    /<meta[^>]*property="og:url"[^>]*>/i,
     `<meta property="og:url" content="${viUrl}" />`
   );
-
-  // Enforce bidirectional hreflang tags
   out = out.replace(
-    /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/i,
+    /<link[^>]*hreflang="x-default"[^>]*>/i,
     `<link rel="alternate" hreflang="x-default" href="${enUrl}" />`
   );
   out = out.replace(
-    /<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/?>/i,
+    /<link[^>]*hreflang="en"[^>]*>/i,
     `<link rel="alternate" hreflang="en" href="${enUrl}" />`
   );
   out = out.replace(
-    /<link\s+rel="alternate"\s+hreflang="vi"\s+href="[^"]*"\s*\/?>/i,
+    /<link[^>]*hreflang="vi"[^>]*>/i,
     `<link rel="alternate" hreflang="vi" href="${viUrl}" />`
   );
 
-  // Flip all internal navigation & footer links from EN to VI (excluding hreflang tags)
   for (const route of PAGE_ROUTES) {
     const escapedEn = route.en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const linkRegex = new RegExp(`(<a\\b[^>]*\\bhref=")${escapedEn}(")`, "gi");
     out = out.replace(linkRegex, `$1${route.vi}$2`);
   }
 
-  // Flip the language toggle button back to English
   const escapedVi = viUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const langBtnRegex = new RegExp(
     `(<a\\b[^>]*class="[^"]*pill-lang[^"]*"[^>]*\\bhref=")${escapedVi}("[^>]*>)[\\s\\S]*?(</a>)`,
@@ -116,7 +111,7 @@ function enforceBilingualLinks(html, enUrl, viUrl) {
   return out;
 }
 
-function buildPrompt(relPath, enUrl, viUrl, htmlContent) {
+function buildPrompt(enUrl, viUrl, htmlContent) {
   return `Translate this complete HTML page from English to natural, professional Vietnamese for business owners in Vietnam (SaaS & online booking terminology:
 - "Your Own Simple Online Booking Page" -> "Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn"
 - "Book Online, Pay on Arrival" -> "Đặt Lịch Trực Tuyến, Thanh Toán Khi Đến Nơi"
@@ -161,7 +156,7 @@ ${htmlContent}`;
 async function translateHtml(relPath, htmlContent) {
   const enUrl = relPath === "index.html" ? `${DOMAIN}/` : `${DOMAIN}/${relPath}`;
   const viUrl = relPath === "index.html" ? `${DOMAIN}/vi/` : `${DOMAIN}/vi/${relPath}`;
-  const prompt = buildPrompt(relPath, enUrl, viUrl, htmlContent);
+  const prompt = buildPrompt(enUrl, viUrl, htmlContent);
 
   for (const model of MODELS) {
     for (let attempt = 1; attempt <= 3; attempt++) {
