@@ -7,6 +7,8 @@ on:
     paths:
       - "**.html"
       - "routes.json"
+      - "scripts/**"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,23 +17,24 @@ jobs:
   sync-sitemap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: node scripts/sync-sitemap.mjs
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          
-- run: node scripts/sync-en-headers.mjs
-      - run: node scripts/sync-sitemap.mjs
-      - run: |
+
+      - name: Sync English hreflang tags and lang-switch.js
+        run: node scripts/sync-en-headers.mjs
+
+      - name: Generate bilingual sitemap.xml
+        run: node scripts/sync-sitemap.mjs
+
+      - name: Commit and push updated files
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
           git diff --staged --quiet || git commit -m "chore: sync bilingual hreflang, lang-switch.js, and sitemap"
-          git push
-git add sitemap.xml
-          git diff --staged --quiet || git commit -m "chore: sync bilingual sitemap.xml"
           git push
