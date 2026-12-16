@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới Thiệu Nền Tảng HVSlot SaaS — Kiến Trúc &amp; Tính Năng Vận Hành</title>
+  <meta name="description" content="Khám phá kiến trúc nền tảng HVSlot SaaS: trang đặt lịch trực tuyến <brand>.hvslot.com, không gian quản trị app.hvslot.com, trợ lý AI Live Guest Chat và CRM theo dõi khách hàng." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://hvslot.com/vi/gioi-thieu.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hvslot.com/about.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.com/about.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/gioi-thieu.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Giới Thiệu HVSlot SaaS — Kiến Trúc Đặt Lịch &amp; Quản Trị Khách Hàng" />
+  <meta property="og:description" content="Tìm hiểu cách HVSlot kết hợp giao diện đặt lịch không cần cọc, trò chuyện AI thời gian thực và hệ thống CRM gọn nhẹ cho doanh nghiệp dịch vụ." />
+  <meta property="og:url" content="https://hvslot.com/vi/gioi-thieu.html" />
+  <meta property="og:site_name" content="HVSlot — Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn" />
+
+  <link rel="stylesheet" href="/assets/css/hvslot.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "Giới Thiệu Nền Tảng HVSlot SaaS",
+    "inLanguage": "vi",
+    "url": "https://hvslot.com/vi/gioi-thieu.html",
+    "description": "Tổng quan kiến trúc kỹ thuật, triết lý vận hành 0% hoa hồng và bộ công cụ quản trị khách hàng trên HVSlot.",
+    "mainEntity": {
+      "@type": "SoftwareApplication",
+      "name": "HVSlot",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://hvslot.com/vi/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E3B31E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E6E2DA;
+      --text: #2B241E;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .site-header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); line-height: 1.15; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); }
+    .header-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-link { font-size: 0.82rem; font-weight: 600; color: var(--espresso); text-decoration: none; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); transition: 0.2s ease; }
+    .pill-link:hover, .pill-link.active { background: var(--gold-light); border-color: var(--gold); color: var(--espresso-dark); }
+    .pill-signin { background: var(--espresso); border-color: var(--espresso); color: var(--white); font-weight: 700; }
+    .pill-signin:hover { background: var(--espresso-dark); color: var(--white); }
+    .pill-lang { background: #FFFDF8; border-color: var(--gold-border); font-weight: 700; }
+
+    .hero { background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%); border-bottom: 1px solid var(--border); padding: 48px 0 42px; }
+    .hero-badge { display: inline-block; background: var(--gold-light); color: var(--espresso-dark); border: 1px solid var(--gold-border); font-size: 0.76rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; color: var(--espresso-dark); line-height: 1.18; margin-bottom: 14px; max-width: 860px; }
+    .hero p { font-size: 1.02rem; color: var(--slate); max-width: 800px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 10px; font-size: 0.9rem; font-weight: 800; text-decoration: none; cursor: pointer; border: none; transition: 0.2s ease; }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-secondary { background: var(--espresso); color: var(--white); }
+    .btn-secondary:hover { background: var(--espresso-dark); }
+    .btn-outline { background: var(--white); color: var(--espresso-dark); border: 1.5px solid var(--gold-border); }
+    .btn-outline:hover { background: var(--gold-light); }
+
+    .section { padding: 44px 0; }
+    .section-alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-kicker { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); margin-bottom: 6px; }
+    .section-title { font-size: 1.48rem; font-weight: 800; color: var(--espresso-dark); margin-bottom: 8px; }
+    .section-sub { font-size: 0.96rem; color: var(--slate); margin-bottom: 24px; max-width: 800px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .card-highlight { border-color: var(--gold); background: #FFFDF8; }
+    .card h3 { font-size: 1.12rem; color: var(--espresso-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--slate); }
+    .card ul { margin-top: 10px; padding-left: 18px; font-size: 0.9rem; color: var(--text); }
+    .card li { margin-bottom: 6px; }
+    code { background: var(--gold-light); padding: 2px 7px; border-radius: 6px; font-weight: 700; color: var(--espresso-dark); font-size: 0.85em; }
+
+    .table-wrap { overflow-x: auto; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.91rem; }
+    th { background: var(--espresso); color: var(--white); font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+
+    .verdict-box { background: var(--espresso-dark); color: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 26px; margin-top: 24px; }
+    .verdict-box h3 { color: var(--yellow); font-size: 1.16rem; margin-bottom: 8px; }
+    .verdict-box p { color: #EAE3D9; font-size: 0.94rem; }
+
+    footer { background: var(--espresso-dark); color: #D8CFC4; padding: 36px 0; text-align: center; font-size: 0.85rem; }
+    footer strong { color: var(--white); }
+    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+
+    @media (max-width: 900px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.com/vi/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo HVSlot">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="24" y="27" fill="#F4C430" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="5" rx="2.5" fill="#C89D44"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span></div>
+          <div class="brand-sub">Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Menu Chính">
+        <a href="https://hvslot.com/vi/" class="pill-link">Trang Chủ</a>
+        <a href="https://hvslot.com/vi/gioi-thieu.html" class="pill-link active">Giới Thiệu</a>
+        <a href="https://hvslot.com/vi/mau-giao-dien.html" class="pill-link">Mẫu Giao Diện</a>
+        <a href="https://hvslot.com/vi/bang-gia.html" class="pill-link">Bảng Giá</a>
+        <a href="https://hvslot.com/vi/gui-yeu-cau.html" class="pill-link">Gửi Yêu Cầu</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Đăng Nhập</a>
+        <a href="https://hvslot.com/about.html" class="pill-link pill-lang">🇬🇧 English</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Về HVSlot SaaS &amp; Henry Vo Selects</div>
+      <h1>Xây Dựng Cho Các Cơ Sở Dịch Vụ Tinh Gọn Cần Chốt Lịch Nhanh, Không Cần Hệ Thống Cồng Kềnh</h1>
+      <p>
+        Được phát triển và vận hành trực tiếp bởi <strong>Henry Vo Selects</strong> tại Đà Nẵng, Việt Nam — dựa trên hơn 10 năm kinh nghiệm thực chiến trong bán hàng, vận hành dịch vụ và kết nối khách hàng địa phương lẫn quốc tế — <strong>HVSlot</strong> giúp các chủ cơ sở loại bỏ sự thất thoát khách hàng từ quy trình nhắn tin thủ công hay các nền tảng thu hoa hồng cao.
+      </p>
+      <div class="hero-actions">
+        <a href="https://hvslot.com/vi/mau-giao-dien.html" class="btn btn-primary">Xem Mẫu Giao Diện Storefront</a>
+        <a href="https://hvslot.com/vi/bang-gia.html" class="btn btn-secondary">Xem Bảng Giá Triển Khai 2027</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core SaaS Capabilities -->
+  <section class="section">
+    <div class="container">
+      <div class="section-kicker">Năng Lực Nền Tảng Cốt Lõi</div>
+      <h2 class="section-title">Bộ Công Cụ Vận Hành Toàn Diện Trong <code>app.hvslot.com</code></h2>
+      <p class="section-sub">Mỗi thương hiệu trên HVSlot được cấp một không gian quản trị đám mây bảo mật SSL/HTTPS, tối ưu hóa tốc độ tải trên mạng di động toàn cầu.</p>
+
+      <div class="grid-3">
+        <div class="card card-highlight">
+          <h3>1. Luồng Chuyển Đổi Storefront Đa Tác Vụ</h3>
+          <p>Hỗ trợ đầy đủ 3 luồng tương tác trực tiếp từ khách hàng trên <code>&lt;brand&gt;.hvslot.com</code>:</p>
+          <ul>
+            <li><strong>Đặt lịch hẹn (Appointments):</strong> Chọn dịch vụ, khung giờ và số lượng khách.</li>
+            <li><strong>Đặt trước sản phẩm (Pre-Orders):</strong> Đặt món mang đi, gói liệu trình hoặc hàng hóa.</li>
+            <li><strong>Gửi yêu cầu (Direct Inquiries):</strong> Tiếp nhận tư vấn lịch trình riêng hoặc sự kiện.</li>
+          </ul>
+        </div>
+
+        <div class="card card-highlight">
+          <h3>2. Live Guest Chat &amp; Trợ Lý AI (AI Concierge)</h3>
+          <p>Tương tác với khách truy cập ngay trên trang đặt lịch mà không để khách rời đi:</p>
+          <ul>
+            <li><strong>Phản hồi AI tự động:</strong> Giải đáp bảng giá, giờ mở cửa, địa chỉ 24/7.</li>
+            <li><strong>Staff Takeover thông minh:</strong> AI tự động tạm dừng ngay khi nhân viên tham gia trả lời.</li>
+            <li><strong>Chuyển tiếp WhatsApp:</strong> Tiếp tục chăm sóc khách trên ứng dụng nhắn tin quen thuộc.</li>
+          </ul>
+        </div>
+
+        <div class="card card-highlight">
+          <h3>3. CRM Khách Hàng &amp; Chăm Sóc Theo Dõi</h3>
+          <p>Tập trung hóa dữ liệu khách hàng thay vì để phân mảnh trong tin nhắn cá nhân của nhân viên:</p>
+          <ul>
+            <li><strong>Phân loại ưu tiên:</strong> Gắn thẻ <code>Thường</code>, <code>VIP</code>, <code>Khẩn cấp</code> và lịch hẹn nhắc việc.</li>
+            <li><strong>Đồng bộ dữ liệu linh hoạt:</strong> Nhập danh bạ từ Google Contacts, đồng bộ Google Sheets.</li>
+            <li><strong>Xuất báo cáo:</strong> Tải danh sách lịch hẹn và khách hàng định dạng <code>CSV</code> hoặc <code>PDF</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4. Danh Mục Dịch Vụ &amp; Hạ Tầng Media R2</h3>
+          <p>Quản lý danh mục linh hoạt với hai đơn vị tiền tệ <code>VND</code> và <code>USD</code>. Hỗ trợ tải hình ảnh chất lượng cao (tối đa 10 MB/tệp; khuyến nghị logo 512×512 px dưới 500 KB và ảnh dịch vụ dưới 2 MB) giúp trang tải tức thì.</p>
+        </div>
+
+        <div class="card">
+          <h3>5. Khuyến Mãi Ghim Trang &amp; Quản Trị Đánh Giá</h3>
+          <p>Đăng các chương trình ưu đãi theo thời hạn (<em>Updates &amp; Promos</em>) ghim nổi bật trên đầu trang Storefront, kết hợp hiển thị đánh giá nội bộ và liên kết đánh giá Google Maps để gia tăng độ tin cậy.</p>
+        </div>
+
+        <div class="card">
+          <h3>6. Phân Quyền Đội Ngũ &amp; Chuẩn Hóa SEO / AI Search</h3>
+          <p>Phân quyền rõ ràng theo 3 vai trò: <strong>Chủ sở hữu chính (Primary Owner)</strong>, <strong>Quản trị thương hiệu (Brand Admin)</strong> và <strong>Nhân viên (Staff)</strong>, đi kèm cấu trúc Metadata chuẩn SEO và AI Search.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Boundaries & Transparency -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-kicker">Tính Minh Bạch Kỹ Thuật</div>
+      <h2 class="section-title">Phạm Vi Vận Hành &amp; Nguyên Tắc Thiết Kế Của HVSlot</h2>
+      <p class="section-sub">Chúng tôi công khai rõ các tiêu chuẩn vận hành của nền tảng để chủ cơ sở lựa chọn đúng giải pháp ngay từ đầu.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu Chí Hệ Thống</th>
+              <th>Cách HVSlot Vận Hành</th>
+              <th>Lợi Ích Thực Tế Cho Chủ Cơ Sở</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mô hình thanh toán</strong></td>
+              <td>Đặt lịch trực tuyến trước — Thanh toán tại quầy hoặc khi nhận hàng (<code>Zero-Deposit</code>). Không tích hợp cổng thu thẻ online.</td>
+              <td>Loại bỏ rào cản e ngại nhập thẻ tín dụng của khách Việt và khách du lịch quốc tế, tăng tỷ lệ hoàn tất đặt lịch.</td>
+            </tr>
+            <tr>
+              <td><strong>Quy trình kích hoạt thương hiệu</strong></td>
+              <td>Thương hiệu mới khởi tạo ở trạng thái <strong>Chờ Quản Trị Viên Kích Hoạt (Pending Admin Setup)</strong> trước khi mở công khai.</td>
+              <td>Đảm bảo mọi trang Storefront đều được rà soát chuẩn định dạng, chống spam và bảo vệ uy tín tên miền chung <code>hvslot.com</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Dịch thuật chuyên ngành</strong></td>
+              <td>Giao diện tiếng Việt chuẩn tự nhiên kết hợp tiếng Anh, tiếng Hàn, tiếng Nhật biên dịch đúng thuật ngữ ngành.</td>
+              <td>Tránh hiểu nhầm dịch vụ chuyên biệt (như gội đầu dưỡng sinh, massage trị liệu mô sâu, nha khoa, thực đơn ẩm thực).</td>
+            </tr>
+            <tr>
+              <td><strong>Chính sách hoa hồng</strong></td>
+              <td><strong>0% hoa hồng</strong> trên toàn bộ lượt đặt lịch và đơn đặt trước.</td>
+              <td>Doanh nghiệp giữ trọn 100% doanh thu và làm chủ hoàn toàn dữ liệu khách hàng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="verdict-box">
+        <h3>Sẵn Sàng Trải Nghiệm Thực Tế Hoặc Nhận Tư Vấn Triển Khai?</h3>
+        <p>
+          Bạn có thể đăng ký trực tiếp tài khoản quản trị trên <code>app.hvslot.com</code> ngay hôm nay, hoặc liên hệ trực tiếp Henry Vo qua WhatsApp/Zalo <strong>+84 899 945 679</strong> để được tư vấn gói triển khai phù hợp nhất cho mô hình của bạn.
+        </p>
+        <div class="hero-actions" style="margin-top:16px;">
+          <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="btn btn-primary">Đăng Nhập / Đăng Ký (app.hvslot.com)</a>
+          <a href="https://hvslot.com/vi/gui-yeu-cau.html" class="btn btn-outline">Mở Cổng Gửi Yêu Cầu Setup &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Đăng Ký</a>
+        <a href="https://hvslot.com/vi/cau-hoi-thuong-gap.html">Câu Hỏi Thường Gặp</a>
+        <a href="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html">Hướng Dẫn Chủ Tiệm</a>
+        <a href="https://hvslot.com/vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html">Hướng Dẫn Tăng Khách</a>
+        <a href="https://hvslot.com/vi/dieu-khoan-dich-vu.html">Điều Khoản Dịch Vụ</a>
+        <a href="https://hvslot.com/vi/chinh-sach-bao-mat.html">Chính Sách Bảo Mật</a>
+        <a href="https://hvslot.com/vi/chinh-sach-su-dung-hop-le.html">Chính Sách Sử Dụng Hợp Lệ</a>
+        <a href="https://hvslot.com/vi/chinh-sach-cookie.html">Chính Sách Cookie</a>
+        <a href="https://hvslot.com/vi/chinh-sach-hoan-tien-thanh-toan.html">Chính Sách Hoàn Tiền &amp; Thanh Toán</a>
+        <a href="https://hvslot.com/vi/chinh-sach-xu-ly-du-lieu.html">Xử Lý Dữ Liệu &amp; Bảo Mật</a>
+      </div>
+      <p><strong>HVSlot — Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Vận hành app.hvslot.com &amp; &lt;brand&gt;.hvslot.com &bull; Đà Nẵng, Việt Nam &bull; WhatsApp: +84 899 945 679 &bull; sales@henryvoselects.com</p>
+    </div>
+  </footer>
+  <script src="/assets/js/lang-switch.js" defer></script>
+</body>
+</html>
