@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Chủ Tiệm &amp; Vận Hành app.hvslot.com — Tài Liệu HVSlot</title>
+  <meta name="description" content="Cẩm nang hướng dẫn sử dụng không gian quản trị app.hvslot.com dành cho chủ cơ sở và nhân viên: quản lý lịch hẹn, AI Live Chat, CRM chăm sóc khách hàng, khuyến mãi, SEO/AI Search và phân quyền." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Hướng Dẫn Chủ Tiệm & Vận Hành app.hvslot.com — HVSlot" />
+  <meta property="og:description" content="Tài liệu chi tiết từng bước giúp chủ cơ sở và nhân viên làm chủ toàn bộ quy trình vận hành trên Merchant Workspace app.hvslot.com." />
+  <meta property="og:url" content="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html" />
+  <meta property="og:site_name" content="HVSlot — Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn" />
+
+  <link rel="stylesheet" href="/assets/css/hvslot.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "inLanguage": "vi",
+    "headline": "Hướng Dẫn Chủ Tiệm & Vận Hành Không Gian Quản Trị app.hvslot.com",
+    "description": "Tài liệu hướng dẫn từng bước cho chủ cơ sở và nhân viên sử dụng app.hvslot.com để quản lý đặt lịch, trò chuyện AI với khách, CRM theo dõi khách hàng, khuyến mãi, đánh giá và phân quyền đội ngũ.",
+    "url": "https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Henry Vo Selects"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E3B31E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E6E2DA;
+      --text: #2B241E;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.68;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .site-header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); line-height: 1.15; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); }
+    .header-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-link { font-size: 0.82rem; font-weight: 600; color: var(--espresso); text-decoration: none; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); transition: 0.2s ease; }
+    .pill-link:hover { background: var(--gold-light); border-color: var(--gold); color: var(--espresso-dark); }
+    .pill-signin { background: var(--espresso); border-color: var(--espresso); color: var(--white); font-weight: 700; }
+    .pill-signin:hover { background: var(--espresso-dark); color: var(--white); }
+    .pill-lang { background: #FFFDF8; border-color: var(--gold-border); font-weight: 700; }
+
+    .hero { background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%); border-bottom: 1px solid var(--border); padding: 44px 0 38px; }
+    .breadcrumb { font-size: 0.78rem; font-weight: 700; color: var(--slate); margin-bottom: 10px; }
+    .breadcrumb a { color: var(--espresso); text-decoration: none; }
+    .hero-badge { display: inline-block; background: var(--gold-light); color: var(--espresso-dark); border: 1px solid var(--gold-border); font-size: 0.76rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); font-weight: 800; color: var(--espresso-dark); line-height: 1.2; margin-bottom: 12px; max-width: 860px; }
+    .hero p { font-size: 1rem; color: var(--slate); max-width: 800px; }
+
+    .doc-wrap { max-width: 920px; margin: 36px auto; padding: 0 20px; }
+    .doc-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .doc-card h2 {
+      font-size: 1.3rem;
+      color: var(--espresso-dark);
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--gold-light);
+    }
+    .doc-card h2:first-child { margin-top: 0; }
+    .doc-card p { font-size: 0.94rem; margin-bottom: 12px; }
+    .doc-card ul, .doc-card ol { padding-left: 20px; margin-bottom: 14px; font-size: 0.93rem; }
+    .doc-card li { margin-bottom: 7px; }
+    code { background: var(--gold-light); padding: 2px 7px; border-radius: 6px; font-weight: 700; color: var(--espresso-dark); font-size: 0.85em; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: var(--espresso); color: var(--white); font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+
+    .note-box {
+      background: #FFFDF8;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 22px;
+    }
+    .note-box h3 { font-size: 1.04rem; color: var(--espresso-dark); margin-bottom: 8px; }
+
+    footer { background: var(--espresso-dark); color: #D8CFC4; padding: 36px 0; text-align: center; font-size: 0.85rem; }
+    footer strong { color: var(--white); }
+    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.com/vi/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo HVSlot">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="24" y="27" fill="#F4C430" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="5" rx="2.5" fill="#C89D44"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span></div>
+          <div class="brand-sub">Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Menu Chính">
+        <a href="https://hvslot.com/vi/" class="pill-link">Trang Chủ</a>
+        <a href="https://hvslot.com/vi/gioi-thieu.html" class="pill-link">Giới Thiệu</a>
+        <a href="https://hvslot.com/vi/mau-giao-dien.html" class="pill-link">Mẫu Giao Diện</a>
+        <a href="https://hvslot.com/vi/bang-gia.html" class="pill-link">Bảng Giá</a>
+        <a href="https://hvslot.com/vi/gui-yeu-cau.html" class="pill-link">Gửi Yêu Cầu</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Đăng Nhập</a>
+        <a href="https://hvslot.com/knowledge/hvslot-app-owners-guide.html" class="pill-link pill-lang">🇬🇧 English</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="https://hvslot.com/vi/">HVSlot</a> / Kiến Thức Vận Hành / Hướng Dẫn Chủ Tiệm</div>
+      <div class="hero-badge">Tài Liệu Kỹ Thuật Merchant Workspace</div>
+      <h1>Hướng Dẫn Chủ Tiệm &amp; Đội Ngũ Vận Hành <code>app.hvslot.com</code></h1>
+      <p>
+        Tài liệu hướng dẫn từng bước cách khởi tạo thương hiệu, quản lý lịch hẹn và đơn đặt trước, vận hành trợ lý AI Live Chat, chăm sóc khách hàng trên CRM và phân quyền nhân sự trên <code>app.hvslot.com</code>.
+      </p>
+    </div>
+  </section>
+
+  <main class="doc-wrap">
+    <article class="doc-card">
+      <h2>1. Khởi Tạo Thương Hiệu &amp; Thiết Lập Ban Đầu</h2>
+      <ul>
+        <li><strong>Đăng nhập Workspace:</strong> Truy cập <a href="https://app.hvslot.com/" target="_blank" rel="noopener"><code>app.hvslot.com</code></a> và đăng nhập bằng tài khoản Google hoặc Email doanh nghiệp của bạn.</li>
+        <li><strong>Khai báo thông tin thương hiệu:</strong> Nhập tên cơ sở, đường dẫn định danh mong muốn (<code>&lt;brand&gt;.hvslot.com</code>), mô tả ngắn, địa chỉ, số WhatsApp nhận thông báo và loại tiền tệ (<code>VND</code> hoặc <code>USD</code>).</li>
+        <li><strong>Tải hình ảnh &amp; Logo lên hạ tầng R2:</strong> Hệ thống hỗ trợ dung lượng tối đa 10 MB/tệp; khuyến nghị dùng Logo kích thước <code>512×512 px</code> (dưới 500 KB) và ảnh dịch vụ/sản phẩm dưới 2 MB để trang tải mượt mà trên 4G/5G.</li>
+        <li><strong>Trạng thái phê duyệt kích hoạt:</strong> Hồ sơ mới tạo sẽ ở trạng thái <strong>Chờ Quản Trị Viên Kích Hoạt (Pending Admin Setup)</strong> cho đến khi quản trị viên nền tảng HVSlot kiểm duyệt và bật trạng thái công khai.</li>
+      </ul>
+
+      <h2>2. Quản Lý Lịch Hẹn, Đơn Đặt Trước &amp; Yêu Cầu Khách Hàng</h2>
+      <ul>
+        <li><strong>Tra cứu &amp; lọc trạng thái:</strong> Trong mục <strong>Bookings &amp; Pre-Orders</strong>, tìm kiếm nhanh theo tên khách, số điện thoại, tên dịch vụ hoặc mã tham chiếu, hoặc lọc theo trạng thái: <em>Chờ xác nhận (Pending)</em>, <em>Xác nhận lại (Reconfirmed)</em>, <em>Đã xác nhận (Confirmed)</em>, <em>Hoàn thành (Completed)</em>, <em>Đã hủy (Cancelled)</em> và <em>Khách tiềm năng (Lead)</em>.</li>
+        <li><strong>Xử lý từng lịch hẹn:</strong> Mở chi tiết một lượt đặt để cập nhật trạng thái, phân công nhân viên/phòng/bàn phục vụ hoặc ghi lý do dời lịch. Ngay trong phiếu đặt lịch, bạn có thể:
+          <ul>
+            <li>Gửi tin nhắn xác nhận hoặc nhắc lịch 1 chạm qua <strong>WhatsApp</strong>.</li>
+            <li>Thêm <strong>ghi chú nội bộ (Staff Notes)</strong> hoặc gửi phản hồi cho khách.</li>
+            <li>Sao chép tóm tắt lịch hẹn, in phiếu tiếp nhận hoặc lưu thành tệp <strong>PDF</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Cảnh báo thời gian thực &amp; Xuất dữ liệu:</strong> Bật chuông thông báo và thông báo đẩy trên trình duyệt để lễ tân không bỏ sót đơn mới. Sử dụng thanh xuất báo cáo hàng tháng để tải tệp <strong>CSV</strong>, hoặc đồng bộ trực tiếp sang <strong>Google Drive</strong> và <strong>Google Sheets</strong> khi đã kết nối tài khoản Google.</li>
+      </ul>
+
+      <h2>3. Vận Hành Live Guest Chat &amp; Trợ Lý AI (AI Concierge)</h2>
+      <ul>
+        <li><strong>Hội thoại trực tiếp thời gian thực:</strong> Mở mục <strong>Live Guest Chat</strong> (hoặc bấm nút trò chuyện nhanh trên màn hình) để nhắn tin trực tiếp với khách đang xem trang Storefront.</li>
+        <li><strong>Cơ chế chuyển giao AI &rarr; Nhân viên (Staff Takeover):</strong> Bạn có thể bật hoặc tạm dừng trợ lý AI trên từng cuộc hội thoại. Đặc biệt, ngay khi nhân viên gửi tin nhắn trả lời trong luồng chat, hệ thống AI sẽ <strong>tự động tạm dừng</strong> cho vị khách đó để nhân viên tiếp quản tự nhiên — hoặc chuyển tiếp cuộc trò chuyện sang <strong>WhatsApp</strong>.</li>
+      </ul>
+
+      <h2>4. Quản Lý Khách Hàng &amp; Chăm Sóc Theo Dõi (CRM)</h2>
+      <ul>
+        <li><strong>Danh bạ khách hàng tập trung:</strong> Mục <strong>Customers &amp; Follow-Ups</strong> là sổ quản lý khách hàng và khách tiềm năng riêng biệt (tách bạch với danh sách tài khoản đăng nhập của nhân viên). Bạn có thể thêm khách thủ công hoặc nhập danh bạ từ <strong>Google Contacts</strong>.</li>
+        <li><strong>Theo dõi lịch chăm sóc:</strong> Gắn trạng thái xử lý, mức độ ưu tiên (<strong>Thường / Normal</strong>, <strong>VIP</strong>, hoặc <strong>Khẩn cấp / Urgent</strong>), kênh liên hệ ưu tiên, ngày hẹn nhắc việc và ghi chú tương tác cho từng khách hàng.</li>
+        <li><strong>Đồng bộ &amp; Bảo mật dữ liệu:</strong> Mở nhanh WhatsApp hoặc Email ngay từ hồ sơ khách, đồng bộ sang <strong>Google Contacts / Google Sheets</strong> hoặc xuất danh sách <strong>CSV</strong>. Chỉ cấp quyền truy cập danh bạ khách cho những nhân sự thực sự cần thiết.</li>
+      </ul>
+
+      <h2>5. Duy Trì Storefront, Khuyến Mãi, Đánh Giá &amp; SEO / AI Search</h2>
+      <ul>
+        <li><strong>Danh mục &amp; Hình ảnh R2:</strong> Cập nhật giá bán, đánh dấu dịch vụ nổi bật và thay mới hình ảnh trên giao diện Storefront bất kỳ lúc nào.</li>
+        <li><strong>Cập nhật &amp; Khuyến mãi (Updates &amp; Promos):</strong> Tạo chương trình ưu đãi theo thời hạn, gắn nút hành động trực tiếp (Đặt lịch hẹn, Đặt trước sản phẩm, Gửi yêu cầu hoặc Liên kết ngoài), đặt ngày tự động hết hạn và ghim 1 ưu đãi quan trọng nhất lên đầu trang.</li>
+        <li><strong>Quản trị đánh giá (Guest Reviews):</strong> Chọn sử dụng hệ thống đánh giá tích hợp sẵn của HVSlot (Chủ sở hữu và Quản trị thương hiệu duyệt hiển thị và phản hồi công khai) hoặc điều hướng khách thẳng sang trang <strong>Google Maps</strong> của cơ sở.</li>
+        <li><strong>Tối ưu SEO &amp; AI Search:</strong> Tùy chỉnh tiêu đề tìm kiếm, mô tả meta, khu vực địa lý và từ khóa ngành nghề, sau đó lưu đồng bộ cả thẻ dữ liệu SEO lẫn dữ liệu có cấu trúc dành cho công cụ tìm kiếm AI.</li>
+      </ul>
+
+      <h2>6. Phân Quyền Đội Ngũ &amp; Chuyển Đổi Đa Chi Nhánh</h2>
+      <p>Mở mục <strong>Team &amp; Brand Admins</strong> để mời nhân sự bằng tên, địa chỉ email và vai trò tương ứng. Nhân sự cần đăng nhập <code>app.hvslot.com</code> bằng đúng email đã được mời:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vai Trò (Role)</th>
+              <th>Phạm Vi Quyền Hạn Trong Workspace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chủ Sở Hữu Chính (Primary Owner)</strong></td>
+              <td>Toàn quyền kiểm soát không gian làm việc, bao gồm mời/xóa thành viên và quản lý quyền sở hữu thương hiệu.</td>
+            </tr>
+            <tr>
+              <td><strong>Quản Trị Thương Hiệu (Brand Admin)</strong></td>
+              <td>Quản lý lịch hẹn, trò chuyện khách hàng, danh mục, khuyến mãi, đánh giá và cài đặt thương hiệu; không thể xóa Chủ sở hữu chính.</td>
+            </tr>
+            <tr>
+              <td><strong>Nhân Viên (Staff)</strong></td>
+              <td>Tập trung xử lý <strong>Bookings &amp; Pre-Orders</strong> và <strong>Live Guest Chat</strong>. Danh mục và cài đặt chỉ ở chế độ xem; không quản lý nhân sự.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nếu tài khoản của bạn quản lý nhiều chi nhánh hoặc nhiều thương hiệu, hãy sử dụng bộ chọn <strong>Workspace Switcher</strong> ở thanh trên cùng để chuyển đúng thương hiệu trước khi thao tác.</p>
+
+      <div class="note-box">
+        <h3>Lưu Ý Vận Hành Quan Trọng</h3>
+        <ul>
+          <li><strong>Mô hình đặt lịch không cần cọc:</strong> HVSlot tối ưu hóa luồng đặt chỗ nhanh để khách thanh toán khi đến nơi hoặc khi nhận hàng. Hệ thống không xử lý thu thẻ tín dụng trực tuyến.</li>
+          <li><strong>Hỗ trợ kỹ thuật trực tiếp:</strong> Khi cần mở công khai thương hiệu mới hoặc tùy chỉnh quy tắc khung giờ đặc thù ngoài giao diện cài đặt, vui lòng liên hệ đội ngũ HVSlot qua WhatsApp <strong>+84 899 945 679</strong> hoặc email <strong>sales@henryvoselects.com</strong>.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Đăng Ký</a>
+        <a href="https://hvslot.com/vi/cau-hoi-thuong-gap.html">Câu Hỏi Thường Gặp</a>
+        <a href="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html">Hướng Dẫn Chủ Tiệm</a>
+        <a href="https://hvslot.com/vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html">Hướng Dẫn Tăng Khách</a>
+        <a href="https://hvslot.com/vi/dieu-khoan-dich-vu.html">Điều Khoản Dịch Vụ</a>
+        <a href="https://hvslot.com/vi/chinh-sach-bao-mat.html">Chính Sách Bảo Mật</a>
+        <a href="https://hvslot.com/vi/chinh-sach-su-dung-hop-le.html">Chính Sách Sử Dụng Hợp Lệ</a>
+        <a href="https://hvslot.com/vi/chinh-sach-cookie.html">Chính Sách Cookie</a>
+        <a href="https://hvslot.com/vi/chinh-sach-hoan-tien-thanh-toan.html">Chính Sách Hoàn Tiền &amp; Thanh Toán</a>
+        <a href="https://hvslot.com/vi/chinh-sach-xu-ly-du-lieu.html">Xử Lý Dữ Liệu &amp; Bảo Mật</a>
+      </div>
+      <p><strong>HVSlot — Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Vận hành app.hvslot.com &amp; &lt;brand&gt;.hvslot.com &bull; Đà Nẵng, Việt Nam &bull; WhatsApp: +84 899 945 679 &bull; sales@henryvoselects.com</p>
+    </div>
+  </footer>
+  <script src="/assets/js/lang-switch.js" defer></script>
+</body>
+</html>
