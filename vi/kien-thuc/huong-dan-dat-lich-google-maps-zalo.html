@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Gắn Link Đặt Lịch HVSlot Lên Google Maps, Zalo &amp; Mạng Xã Hội</title>
+  <meta name="description" content="Cẩm nang thực chiến cho chủ tiệm tại Việt Nam: 4 vị trí gắn đường link <brand>.hvslot.com lên Google Maps, Zalo OA, Facebook, Instagram và QR tại quầy để tăng khách đặt lịch tự động." />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://hvslot.com/vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" />
+  <link rel="alternate" hreflang="en" href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" />
+  <link rel="alternate" hreflang="vi" href="https://hvslot.com/vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Hướng Dẫn Tăng Khách Đặt Lịch Qua Google Maps, Zalo & QR Tại Quầy" />
+  <meta property="og:description" content="4 điểm chạm giúp chủ Spa, Salon, Nhà hàng và Phòng khám biến khách tìm kiếm trên Google Maps và Zalo thành lịch hẹn xác nhận trong 30 giây." />
+  <meta property="og:url" content="https://hvslot.com/vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html" />
+  <meta property="og:site_name" content="HVSlot — Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn" />
+
+  <link rel="stylesheet" href="/assets/css/hvslot.css" />
+
+  <style>
+    :root {
+      --espresso: #4A3525;
+      --espresso-dark: #2E1F14;
+      --gold: #C89D44;
+      --gold-light: #F6EBD2;
+      --gold-border: #E2C98F;
+      --yellow: #F4C430;
+      --yellow-hover: #E3B31E;
+      --white: #FFFFFF;
+      --bg-warm: #FAF8F5;
+      --slate: #6E737B;
+      --border: #E6E2DA;
+      --text: #2B241E;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(74, 53, 37, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-warm);
+      color: var(--text);
+      line-height: 1.68;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .site-header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-title { font-size: 1.24rem; font-weight: 800; color: var(--espresso-dark); line-height: 1.15; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--slate); }
+    .header-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-link { font-size: 0.82rem; font-weight: 600; color: var(--espresso); text-decoration: none; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); transition: 0.2s ease; }
+    .pill-link:hover { background: var(--gold-light); border-color: var(--gold); color: var(--espresso-dark); }
+    .pill-signin { background: var(--espresso); border-color: var(--espresso); color: var(--white); font-weight: 700; }
+    .pill-signin:hover { background: var(--espresso-dark); color: var(--white); }
+    .pill-lang { background: #FFFDF8; border-color: var(--gold-border); font-weight: 700; }
+
+    .hero { background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%); border-bottom: 1px solid var(--border); padding: 44px 0 38px; }
+    .breadcrumb { font-size: 0.78rem; font-weight: 700; color: var(--slate); margin-bottom: 10px; }
+    .breadcrumb a { color: var(--espresso); text-decoration: none; }
+    .hero-badge { display: inline-block; background: var(--gold-light); color: var(--espresso-dark); border: 1px solid var(--gold-border); font-size: 0.76rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); font-weight: 800; color: var(--espresso-dark); line-height: 1.2; margin-bottom: 12px; max-width: 860px; }
+    .hero p { font-size: 1rem; color: var(--slate); max-width: 800px; }
+
+    .doc-wrap { max-width: 920px; margin: 36px auto; padding: 0 20px; }
+    .doc-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--yellow);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 22px 0 6px;
+    }
+    .step-badge:first-child { margin-top: 0; }
+    .doc-card h2 { font-size: 1.26rem; color: var(--espresso-dark); margin-bottom: 8px; }
+    .doc-card p { font-size: 0.94rem; margin-bottom: 12px; }
+    .doc-card ul, .doc-card ol { padding-left: 20px; margin-bottom: 14px; font-size: 0.93rem; }
+    .doc-card li { margin-bottom: 7px; }
+    code { background: var(--gold-light); padding: 2px 7px; border-radius: 6px; font-weight: 700; color: var(--espresso-dark); font-size: 0.85em; }
+
+    .script-box {
+      background: #FFFDF8;
+      border: 1.5px dashed var(--gold);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin: 10px 0 16px;
+      font-size: 0.92rem;
+      color: var(--espresso-dark);
+    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 800; text-decoration: none; cursor: pointer; border: none; transition: 0.2s ease; }
+    .btn-primary { background: var(--yellow); color: var(--espresso-dark); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-outline { background: var(--white); color: var(--espresso-dark); border: 1.5px solid var(--gold-border); }
+    .btn-outline:hover { background: var(--gold-light); }
+
+    .verdict-box { background: var(--espresso-dark); color: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 24px; margin-top: 24px; }
+    .verdict-box h3 { color: var(--yellow); font-size: 1.14rem; margin-bottom: 8px; }
+    .verdict-box p { color: #EAE3D9; font-size: 0.93rem; }
+
+    footer { background: var(--espresso-dark); color: #D8CFC4; padding: 36px 0; text-align: center; font-size: 0.85rem; }
+    footer strong { color: var(--white); }
+    footer a { color: var(--yellow); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://hvslot.com/vi/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo HVSlot">
+          <rect x="2" y="2" width="44" height="44" rx="11" fill="#4A3525"/>
+          <rect x="3" y="3" width="42" height="42" rx="10" stroke="#C89D44" stroke-width="2"/>
+          <text x="11" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14">H</text>
+          <text x="24" y="27" fill="#F4C430" font-family="Arial, sans-serif" font-weight="800" font-size="14">V</text>
+          <rect x="11" y="33" width="26" height="5" rx="2.5" fill="#C89D44"/>
+        </svg>
+        <div>
+          <div class="brand-title">HV<span>Slot</span></div>
+          <div class="brand-sub">Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn</div>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="Menu Chính">
+        <a href="https://hvslot.com/vi/" class="pill-link">Trang Chủ</a>
+        <a href="https://hvslot.com/vi/gioi-thieu.html" class="pill-link">Giới Thiệu</a>
+        <a href="https://hvslot.com/vi/mau-giao-dien.html" class="pill-link">Mẫu Giao Diện</a>
+        <a href="https://hvslot.com/vi/bang-gia.html" class="pill-link">Bảng Giá</a>
+        <a href="https://hvslot.com/vi/gui-yeu-cau.html" class="pill-link">Gửi Yêu Cầu</a>
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener" class="pill-link pill-signin">Đăng Nhập</a>
+        <a href="https://hvslot.com/knowledge/google-maps-zalo-booking-guide.html" class="pill-link pill-lang">🇬🇧 English</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="https://hvslot.com/vi/">HVSlot</a> / Kiến Thức Vận Hành / Hướng Dẫn Tăng Khách</div>
+      <div class="hero-badge">Cẩm Nang Thực Chiến Cho Chủ Tiệm Tại Việt Nam</div>
+      <h1>4 Vị Trí Gắn Link Đặt Lịch HVSlot Lên Google Maps, Zalo &amp; Mạng Xã Hội</h1>
+      <p>
+        Chào anh/chị chủ tiệm — khi trang <code>&lt;brand&gt;.hvslot.com</code> đã sẵn sàng, việc đặt đúng đường link này vào 4 điểm chạm quen thuộc dưới đây sẽ giúp cả khách Việt lẫn du khách quốc tế tự chốt lịch trong 30 giây mà lễ tân không cần trực tin nhắn liên tục.
+      </p>
+    </div>
+  </section>
+
+  <main class="doc-wrap">
+    <article class="doc-card">
+      <div class="step-badge">Kênh 1 &bull; Nguồn Khách Tìm Kiếm Chủ Động Cao Nhất</div>
+      <h2>1. Gắn Vào Hồ Sơ Doanh Nghiệp Google (Google Maps)</h2>
+      <p>
+        Khi khách địa phương hoặc khách du lịch tìm kiếm Spa, tiệm gội đầu dưỡng sinh, salon, nha khoa hay quán ăn trên Google Maps, họ thường ưu tiên cơ sở cho phép xem bảng giá và đặt lịch trực tiếp thay vì phải gọi điện hỏi giờ trống.
+      </p>
+      <ol>
+        <li>Mở trình quản lý <strong>Trang doanh nghiệp trên Google (Google Business Profile)</strong> của quán trên điện thoại hoặc máy tính.</li>
+        <li>Chọn <strong>Chỉnh sửa hồ sơ &rarr; Thông tin liên hệ &rarr; Trang web</strong> (hoặc mục <strong>Đặt lịch / Bookings</strong> nếu ngành nghề của quán có hiển thị nút này).</li>
+        <li>Dán đường link chính thức của quán: <code>https://&lt;brand&gt;.hvslot.com</code>.</li>
+        <li>Lưu thay đổi — khách tìm thấy quán trên Google Maps có thể bấm thẳng vào menu dịch vụ, chọn khung giờ và đặt chỗ không cần đặt cọc.</li>
+      </ol>
+
+      <div class="step-badge">Kênh 2 &bull; Chốt Lịch Nhanh Trong Giờ Cao Điểm</div>
+      <h2>2. Cài Tin Nhắn Trả Lời Nhanh 1 Chạm Trên Zalo &amp; WhatsApp</h2>
+      <p>
+        Vào khung giờ đông khách buổi chiều hoặc cuối tuần, chỉ cần lễ tân phản hồi chậm 15–20 phút là khách dễ chuyển sang tiệm khác. Anh/chị nên lưu sẵn 2 mẫu tin nhắn nhanh (Quick Reply) trong <strong>Zalo Business / Zalo OA</strong> và <strong>WhatsApp Business</strong> để nhân viên gửi chỉ với 1 lần chạm:
+      </p>
+      <div class="script-box">
+        <strong>Mẫu Trả Lời Nhanh Tiếng Việt (Dùng cho Zalo / Messenger):</strong><br />
+        “Dạ chào anh/chị! Tiệm vẫn còn khung giờ trống hôm nay ạ. Anh/chị bấm chọn dịch vụ và giờ hẹn tại link này để giữ chỗ ngay trong 30 giây (không cần đặt cọc trước): <strong>https://&lt;brand&gt;.hvslot.com</strong> — cần hỗ trợ thêm anh/chị cứ nhắn em nhé!”
+      </div>
+      <div class="script-box">
+        <strong>Mẫu Trả Lời Nhanh Tiếng Anh (Dùng cho WhatsApp / Khách Quốc Tế):</strong><br />
+        “Hi there! We’d love to welcome you. You can pick your exact service and time slot in 30 seconds here—no deposit required, pay when you arrive: <strong>https://&lt;brand&gt;.hvslot.com</strong>”
+      </div>
+
+      <div class="step-badge">Kênh 3 &bull; Chuyển Đổi Khách Từ Mạng Xã Hội</div>
+      <h2>3. Nút “Đặt Ngay” Trên Fanpage Facebook, Bio Instagram &amp; TikTok</h2>
+      <ul>
+        <li><strong>Fanpage Facebook:</strong> Bấm nút <strong>“+ Thêm nút hành động” (hoặc Chỉnh sửa nút)</strong> ngay dưới ảnh bìa &rarr; chọn <strong>Đặt ngay (Book Now)</strong> &rarr; dán <code>https://&lt;brand&gt;.hvslot.com</code>.</li>
+        <li><strong>Bio Instagram &amp; TikTok:</strong> Đặt trực tiếp link <code>https://&lt;brand&gt;.hvslot.com</code> trên phần giới thiệu hồ sơ để người xem video dịch vụ hoặc món ăn bấm vào đặt chỗ ngay lập tức.</li>
+      </ul>
+
+      <div class="step-badge">Kênh 4 &bull; Giữ Chân Khách Quay Lại &amp; Tăng Đánh Giá</div>
+      <h2>4. Đặt Bảng Mã QR Nhỏ Tại Quầy Lễ Tân Hoặc Bàn Phục Vụ</h2>
+      <p>
+        In một bảng mica QR nhỏ đặt tại quầy thu ngân hoặc trên bàn dẫn về <code>https://&lt;brand&gt;.hvslot.com</code>:
+      </p>
+      <ul>
+        <li><strong>Đặt lịch lại cho tuần sau:</strong> Khách hài lòng sau liệu trình chỉ cần quét mã QR lúc thanh toán để tự đặt trước khung giờ cho lần ghé tiếp theo.</li>
+        <li><strong>Điều hướng đánh giá 5 sao:</strong> Trong <code>app.hvslot.com</code>, anh/chị có thể cấu hình nút đánh giá trên Storefront để mời khách để lại nhận xét tích hợp hoặc dẫn thẳng sang trang đánh giá <strong>Google Maps</strong> của quán.</li>
+      </ul>
+
+      <div class="verdict-box">
+        <h3>Chưa Có Trang Đặt Lịch Riêng Cho Cơ Sở Của Bạn?</h3>
+        <p>
+          Đội ngũ HVSlot sẽ hỗ trợ thiết lập hoàn chỉnh trang <code>&lt;brand&gt;.hvslot.com</code>, biên dịch menu chuẩn thuật ngữ ngành và kiểm tra toàn bộ các kênh kết nối cùng anh/chị trước khi mở đón khách.
+        </p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="https://hvslot.com/vi/gui-yeu-cau.html" class="btn btn-primary">Gửi Yêu Cầu Thiết Lập &rarr;</a>
+          <a href="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html" class="btn btn-outline">Xem Hướng Dẫn Chủ Tiệm</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://app.hvslot.com/" target="_blank" rel="noopener">Đăng Ký</a>
+        <a href="https://hvslot.com/vi/cau-hoi-thuong-gap.html">Câu Hỏi Thường Gặp</a>
+        <a href="https://hvslot.com/vi/kien-thuc/huong-dan-chu-tiem.html">Hướng Dẫn Chủ Tiệm</a>
+        <a href="https://hvslot.com/vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html">Hướng Dẫn Tăng Khách</a>
+        <a href="https://hvslot.com/vi/dieu-khoan-dich-vu.html">Điều Khoản Dịch Vụ</a>
+        <a href="https://hvslot.com/vi/chinh-sach-bao-mat.html">Chính Sách Bảo Mật</a>
+        <a href="https://hvslot.com/vi/chinh-sach-su-dung-hop-le.html">Chính Sách Sử Dụng Hợp Lệ</a>
+        <a href="https://hvslot.com/vi/chinh-sach-cookie.html">Chính Sách Cookie</a>
+        <a href="https://hvslot.com/vi/chinh-sach-hoan-tien-thanh-toan.html">Chính Sách Hoàn Tiền &amp; Thanh Toán</a>
+        <a href="https://hvslot.com/vi/chinh-sach-xu-ly-du-lieu.html">Xử Lý Dữ Liệu &amp; Bảo Mật</a>
+      </div>
+      <p><strong>HVSlot — Trang Đặt Lịch Trực Tuyến Gọn Nhẹ Của Riêng Bạn</strong></p>
+      <p style="margin-top:4px;font-size:0.8rem;">Vận hành app.hvslot.com &amp; &lt;brand&gt;.hvslot.com &bull; Đà Nẵng, Việt Nam &bull; WhatsApp: +84 899 945 679 &bull; sales@henryvoselects.com</p>
+    </div>
+  </footer>
+  <script src="/assets/js/lang-switch.js" defer></script>
+</body>
+</html>
