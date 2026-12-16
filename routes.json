@@ -1,0 +1,16 @@
+[
+  { "en": "index.html", "vi": "vi/index.html", "priority": "1.0" },
+  { "en": "about.html", "vi": "vi/gioi-thieu.html", "priority": "0.9" },
+  { "en": "showcase.html", "vi": "vi/mau-giao-dien.html", "priority": "0.9" },
+  { "en": "hvslot-pricing-and-plans.html", "vi": "vi/bang-gia.html", "priority": "0.9" },
+  { "en": "faq.html", "vi": "vi/cau-hoi-thuong-gap.html", "priority": "0.85" },
+  { "en": "inquiries.html", "vi": "vi/gui-yeu-cau.html", "priority": "0.85" },
+  { "en": "knowledge/hvslot-app-owners-guide.html", "vi": "vi/kien-thuc/huong-dan-chu-tiem.html", "priority": "0.85" },
+  { "en": "knowledge/google-maps-zalo-booking-guide.html", "vi": "vi/kien-thuc/huong-dan-dat-lich-google-maps-zalo.html", "priority": "0.85" },
+  { "en": "service-terms.html", "vi": "vi/dieu-khoan-dich-vu.html", "priority": "0.5" },
+  { "en": "privacy-policy.html", "vi": "vi/chinh-sach-bao-mat.html", "priority": "0.5" },
+  { "en": "acceptable-use-policy.html", "vi": "vi/chinh-sach-su-dung-hop-le.html", "priority": "0.5" },
+  { "en": "cookie-policy.html", "vi": "vi/chinh-sach-cookie.html", "priority": "0.5" },
+  { "en": "refund-billing-policy.html", "vi": "vi/chinh-sach-hoan-tien-thanh-toan.html", "priority": "0.5" },
+  { "en": "data-processing-policy.html", "vi": "vi/chinh-sach-xu-ly-du-lieu.html", "priority": "0.5" }
+]
